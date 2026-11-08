@@ -12,7 +12,7 @@
 
 | Layer | Role in paper | Where to get it | Access |
 |-------|---------------|-----------------|--------|
-| Population by zone | Rate denominator | [data.gov.qa – population, area, density by zone](https://www.data.gov.qa/explore/dataset/population-area-and-population-density-per-square-kilometers-by-zone/); Census 2020 maps in [Qatar Atlas (NPC/PSA)](https://gis.psa.gov.qa/QatarAtlas/index) | Open data portal download / interactive atlas |
+| Population by zone | Rate denominator | [data.gov.qa population, area, density by zone](https://www.data.gov.qa/explore/dataset/population-area-and-population-density-per-square-kilometers-by-zone/); Census 2020 maps in [Qatar Atlas (NPC/PSA)](https://gis.psa.gov.qa/QatarAtlas/index) | Open data portal download / interactive atlas |
 | Zone polygons | Reporting units | [gisqatar Zones FeatureServer](https://services.gisqatar.org.qa/server/rest/services/Vector/Zones/FeatureServer/0) | Query/export via ArcGIS REST (check use terms) |
 | Park / green polygons | Provision numerator | [Park_etc_Polygon layer](https://services.gisqatar.org.qa/server/rest/services/Vector/Qatar_StreetMap_Hybrid_E/MapServer/21) (`GFCODE` includes `TGARPARK`) | REST query; not the author’s 2015 inventory |
 | Vacant land / land cover | Candidate park sites | Qatar Atlas land use / land cover themes; remote-sensing products named in related Hashem work (not bundled with this article) | Portal view; full raster stacks may need research access |

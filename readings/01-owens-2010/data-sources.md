@@ -5,7 +5,7 @@
 
 ## Can we get the data?
 
-**Yes.** The study layers are public or have public successors. Exact 2008–2010 vintage files may differ from today’s portal products; methods still teach cleanly with current Vermont + Census 2000 (or a later census) extracts.
+**Yes.** The study layers are public or have public successors. Exact 2008-2010 vintage files may differ from today's portal products; methods still teach cleanly with current Vermont + Census 2000 (or a later census) extracts.
 
 ## Direct downloads / catalogs
 

@@ -11,7 +11,7 @@
 
 | Layer / table | Role in report | Where to get it | Access |
 |---------------|----------------|-----------------|--------|
-| Built-up / urban land metrics | Density on urban land | [Atlas of Urban Expansion – data](http://www.atlasofurbanexpansion.org/data) (Areas and Densities CSV/XLSX; per-city GIS packages). Lincoln Institute book/portal lineage | Free tables and many city GIS downloads |
+| Built-up / urban land metrics | Density on urban land | [Atlas of Urban Expansion data](http://www.atlasofurbanexpansion.org/data) (Areas and Densities CSV/XLSX; per-city GIS packages). Lincoln Institute book/portal lineage | Free tables and many city GIS downloads |
 | Historical urban extents | Expansion story | [Atlas historical data](http://www.atlasofurbanexpansion.org/historical-data) | Free |
 | Population / urbanization | Numerators | UN World Urbanization Prospects (report cites 2009 revision; use current WUP for updates) | Free |
 | Compact-city indicator discussion | Framing | OECD report DOI [10.1787/9789264167865-en](https://doi.org/10.1787/9789264167865-en); Chapter 3 also as [Measuring the performance of a compact city](https://doi.org/10.1787/9789264167865-8-en) | OA PDF already in this folder |
