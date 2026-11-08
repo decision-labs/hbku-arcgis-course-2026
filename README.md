@@ -41,6 +41,7 @@ Swap to housing / land use or services-access if HBKU names a different priority
 |------|----------------|
 | `COURSE-OUTLINE.md` | Sendable 5-day outline (refine for HBKU) |
 | `DELIVERABLES.md` | Who owns what (Reshma vs Shoaib) and draft deadlines |
+| `readings/` | Policy/GIS papers: index, OA PDFs where legal, GIS workflow notes |
 | `day-01` … `day-05` | Day packs: links to that day’s lab, slides, notes |
 | `labs/` | Step-by-step lab documents (one per day) |
 | `slides/` | Lean instructor decks |
@@ -50,9 +51,10 @@ Swap to housing / land use or services-access if HBKU names a different priority
 | `data/csv/` | Tables for joins |
 | `data/README.md` | Sources, CRS, field notes |
 
-## Status (8 Nov 2026)
+## Status (9 Nov 2026)
 
 - Repo created. Outline and folder skeleton in place.
+- `readings/` added: six policy/GIS papers with workflow notes; OA PDFs where legally downloadable (see `readings/README.md`).
 - No exercise data yet. No labs or slides yet.
 - Fee and HR paperwork live in chief-of-staff notes (internal). Do not put pricing in this repo.
 - Separate thread: Logan / Evren Spring enrichment (4 hours). Do not merge materials.
