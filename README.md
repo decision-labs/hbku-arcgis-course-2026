@@ -41,7 +41,7 @@ Swap to housing / land use or services-access if HBKU names a different priority
 |------|----------------|
 | `COURSE-OUTLINE.md` | Sendable 5-day outline (refine for HBKU) |
 | `DELIVERABLES.md` | Who owns what (Reshma vs Shoaib) and draft deadlines |
-| `readings/` | Policy/GIS papers: index, OA PDFs where legal, GIS workflow notes |
+| `readings/` | Policy/GIS papers: index, OA PDFs where legal, GIS workflow diagrams, data-source notes |
 | `day-01` … `day-05` | Day packs: links to that day’s lab, slides, notes |
 | `labs/` | Step-by-step lab documents (one per day) |
 | `slides/` | Lean instructor decks |

@@ -8,6 +8,30 @@
 
 How remote are places in Nepal from key services when travel time accounts for terrain, roads, land cover, and season, and how does that accessibility vary by province, municipality, and geography?
 
+## GIS flow
+
+```mermaid
+flowchart TB
+  dem[DEM / slope]
+  roads[Road network + condition]
+  landcover[Land cover]
+  facilities[Service facility points]
+  survey[HRVS reported times]
+  admin[Admin boundaries]
+
+  dem --> friction[Build 30 m friction / cost surface]
+  roads --> friction
+  landcover --> friction
+  friction --> costDist[Cost Distance to each facility set]
+  facilities --> costDist
+  costDist --> seasonal[Dry and monsoon variants]
+  survey --> validate[Validate model times]
+  seasonal --> validate
+  seasonal --> summarize[Travel-time bands by admin unit]
+  admin --> summarize
+  summarize --> maps[Accessibility maps and charts]
+```
+
 ## Data layers
 
 | Layer | Role |

@@ -8,6 +8,34 @@
 
 How do residential density, road-intersection (street connectivity), and mixed land use differ between two Penang neighbourhoods (Pulau Tikus and Tanjung Tokong), and what does that imply for walkability to community facilities?
 
+## GIS flow
+
+```mermaid
+flowchart TB
+  areas[Neighbourhood units NA1-NA3]
+  landuse[Penang land-use map]
+  roads[Road network]
+  facilities[Community facility points]
+  gtv[Aerial / Google / OSM ground truth]
+
+  gtv --> landuse
+  areas --> buffer[400 m walk buffer]
+  landuse --> density[Thematic residential density]
+  buffer --> density
+  roads --> intersections[Count 3-4 way intersections]
+  buffer --> intersections
+  facilities --> mixed[Select facilities in buffer]
+  landuse --> housingMix[Map housing types]
+  buffer --> mixed
+  buffer --> housingMix
+
+  density --> compare[Compare Pulau Tikus vs Tanjung Tokong]
+  intersections --> compare
+  mixed --> compare
+  housingMix --> compare
+  compare --> claim[Walkability planning claim]
+```
+
 ## Data layers
 
 | Layer | Role |

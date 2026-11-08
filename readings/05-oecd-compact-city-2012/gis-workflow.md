@@ -10,6 +10,30 @@ What is a “compact city” for comparative policy, which spatial indicators ca
 
 This is a policy assessment report with GIS-backed indicators, not a single ArcGIS case study.
 
+## GIS flow
+
+```mermaid
+flowchart TB
+  metro[OECD metro / admin boundaries]
+  builtup[Built-up / urban land mask]
+  population[Population counts]
+  transit[Transit networks / stations]
+  services[Local services and homes]
+
+  metro --> extent[Define urban extent]
+  builtup --> extent
+  extent --> density[Population on urban land]
+  population --> density
+  extent --> proximity[Containment / density gradient / commute]
+  transit --> access[Share near transit; modal share]
+  population --> access
+  services --> match[Match homes to local services]
+  density --> compare[Compare metros + link to policy instruments]
+  proximity --> compare
+  access --> compare
+  match --> compare
+```
+
 ## Data layers (indicator construction)
 
 | Layer / input | Role |

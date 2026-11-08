@@ -8,6 +8,24 @@
 
 Where and how strongly are Nairobi’s five largest ethnic groups (Kikuyu, Luhya, Kisii, Luo, Kamba) residentially segregated at the location level, and which clusters should urban policy target?
 
+## GIS flow
+
+```mermaid
+flowchart TB
+  census[KNBS 2019 10% sample ethnicity]
+  locations[Nairobi location polygons]
+
+  census --> join[Aggregate / join counts to locations]
+  locations --> join
+  join --> shares[Group shares by location]
+  shares --> id[Index of Dissimilarity]
+  shares --> moran[Local Moran cluster-outlier]
+  id --> tables[Segregation tables]
+  moran --> maps[HH / LL / HL / LH maps]
+  tables --> policy[Target locations for inclusive policy]
+  maps --> policy
+```
+
 ## Data layers
 
 | Layer | Role |

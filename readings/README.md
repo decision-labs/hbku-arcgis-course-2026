@@ -15,7 +15,23 @@ PDFs sit in each paper folder when we could download them legally. Paywalled ite
 | 5 | OECD 2012. *Compact City Policies*. [doi](https://doi.org/10.1787/9789264167865-en) | OA PDF in folder | [`05-oecd-compact-city-2012/`](05-oecd-compact-city-2012/) | Policy language for density, proximity, access; indicator framing | Day 1 (concepts) |
 | 6 | Ngolanye et al. 2024. Ethnic segregation, Nairobi. Comput Urban Sci. [doi](https://doi.org/10.1007/s43762-024-00154-w) | OA PDF in folder (KU IR copy; also Springer OA) | [`06-ngolanye-2024/`](06-ngolanye-2024/) | Join census to zones; Local Moran’s I cluster maps for policy targeting | Day 3-4 |
 
-Each folder has `gis-workflow.md` (question, layers, steps, outputs, policy claim, day fit, caveats) and `ACCESS.md` (how we obtained or could not obtain the PDF).
+Each folder has `gis-workflow.md` (question, Mermaid GIS flow, layers, steps, outputs, policy claim, day fit, caveats), `ACCESS.md` (how we obtained or could not obtain the PDF), and `data-sources.md` (where the study layers live). Index of downloads and redistribution: [`DATA-SOURCES.md`](DATA-SOURCES.md).
+
+## Shared GIS pattern (all six)
+
+```mermaid
+flowchart TB
+  question[Policy question]
+  layers[Assemble layers]
+  joinOrBuffer[Join / buffer / overlay / cost]
+  measure[Rate or indicator]
+  map[Map + caveat]
+  claim[Policy claim]
+
+  question --> layers --> joinOrBuffer --> measure --> map --> claim
+```
+
+Paper-specific diagrams sit under **GIS flow** in each `gis-workflow.md`.
 
 ## How to use in class
 

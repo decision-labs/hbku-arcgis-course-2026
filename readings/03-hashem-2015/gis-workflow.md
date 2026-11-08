@@ -8,6 +8,29 @@
 
 Are public parks in Greater Doha adequate and evenly distributed relative to population by administrative zone, and where could vacant land close the gap to adopted park standards?
 
+## GIS flow
+
+```mermaid
+flowchart TB
+  zones[Admin zone polygons]
+  pop[Population by zone]
+  parks[Public park polygons]
+  vacant[Vacant / land-cover parcels]
+  standard[Park standard ha per 1000]
+
+  zones --> join[Join population to zones]
+  pop --> join
+  parks --> area[Sum park hectares by zone]
+  join --> rate[ha per 1000 people]
+  area --> rate
+  standard --> flag[Flag zones below standard]
+  rate --> flag
+  flag --> map[Choropleth of provision]
+  vacant --> overlay[Select vacant parcels in deficient zones]
+  flag --> overlay
+  overlay --> shortlist[Candidate park sites]
+```
+
 ## Data layers (from abstract / keywords)
 
 | Layer (expected) | Role |

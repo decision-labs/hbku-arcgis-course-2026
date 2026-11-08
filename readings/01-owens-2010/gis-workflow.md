@@ -8,6 +8,38 @@
 
 Do standard US Census geographic units (tract, block group, block) give a usable measure of residential density around rural schools, or do GIS buffers around the school (with census housing counts inside them) match true structure locations better?
 
+## GIS flow
+
+```mermaid
+flowchart TB
+  schools[School points]
+  census[Census 2000 tracts / BG / blocks + housing]
+  roads[Named road centerlines]
+  e911[e911 residential structures]
+
+  schools --> zoneDensity[Intersect school with census units]
+  census --> zoneDensity
+  zoneDensity --> outA[Tract / BG / block density]
+
+  schools --> circle[1 km circle buffer]
+  circle --> prorate[Select / pro-rate housing in blocks]
+  census --> prorate
+  prorate --> outB[Circle density]
+
+  roads --> roadBuf[100 m road buffer]
+  circle --> intersect[Intersect circle with road buffer]
+  roadBuf --> intersect
+  intersect --> outC[Circle ∩ road density]
+  e911 --> truth[Count structures in same footprint]
+  intersect --> truth
+  truth --> outD[e911 truth density]
+
+  outA --> compare[Regress / map vs e911]
+  outB --> compare
+  outC --> compare
+  outD --> compare
+```
+
 ## Data layers
 
 | Layer | Role |
