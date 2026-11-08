@@ -1,0 +1,31 @@
+# ArcGIS / ESRI
+*.gdb/
+*.lock
+*.sr.lock
+*.rd.lock
+*.atx
+*.spx
+info/
+*.mxd
+*.aprx
+*.aptx
+*.atbx
+*.tbx
+*.sde
+
+# Large / local data (keep README; track small CSVs deliberately)
+data/raw/*
+!data/raw/.gitkeep
+data/gdb/*
+!data/gdb/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Office temp
+~$*
+*.tmp
