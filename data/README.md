@@ -6,7 +6,8 @@ Empty until Reshma builds the week pack. Goal: one cleaned file geodatabase stud
 
 | Path | Use |
 |------|-----|
-| `raw/` | Original downloads (Atlas exports, REST extracts). Do not teach from here. |
+| `qatar-atlas/` | Verified Qatar Atlas boundary zips + dataset inventory (see that folder’s README) |
+| `raw/` | Other original downloads before cleaning. Do not teach from here. |
 | `gdb/` | Cleaned file geodatabase for the course |
 | `csv/` | Tables for joins (census indicators, keys documented) |
 
