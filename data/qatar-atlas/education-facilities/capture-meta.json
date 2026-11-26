@@ -1,0 +1,23 @@
+{
+  "source_page": "https://gis.psa.gov.qa/QatarAtlas/StatisticalSector.aspx?Left_Menu_DIV=INFR_SERVICES&Left_Menu_DIV_SubItem=MenuItem_INFR_SERVICES_0",
+  "source_app": "https://psaqatar.maps.arcgis.com/apps/webappviewer/index.html?appid=1dcc81eba9824cc3ad225fa880a4a4d6",
+  "feature_service": "https://services7.arcgis.com/mffQJB8rpVa5We20/arcgis/rest/services/Education_Facilities/FeatureServer/0",
+  "captured_at_utc": "2026-11-26T16:24:09.270207+00:00",
+  "reported_count": 762,
+  "captured_count": 762,
+  "missing_geometry": 0,
+  "batch_size": 50,
+  "coordinate_system": "WGS84 lon/lat (outSR=4326)",
+  "subcategory_counts": {
+    "Public Schools": 244,
+    "Nursery": 216,
+    "Private Schools": 179,
+    "Institute or Academy": 55,
+    "Training": 55,
+    "University Or College": 13
+  },
+  "files": {
+    "csv": "education-facilities.csv",
+    "geojson": "education-facilities.geojson"
+  }
+}
