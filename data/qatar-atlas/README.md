@@ -16,6 +16,7 @@ Public administrative boundaries and a verified inventory for the HBKU ArcGIS we
 | `boundaries/Zone.zip` | Zone shapefile (`Zone2020.*`, 91 polygons) |
 | `boundaries/District.zip` | District shapefile (`District2020.*`, 781 polygons) |
 | `education-facilities/` | 762 education POIs (CSV + GeoJSON, WGS84) from the Atlas Educational Services FeatureServer; captured 26 Nov 2026 |
+| `census-blocks-2020/` | 6,704 census block polygons (CSV + GeoJSON, WGS84) from public item `GIS_Census_Blocks_2020 ORG`; population / households / buildings; captured 26 Nov 2026 |
 | `qatar-atlas-datasets-2026-11.md` | Full inventory of My Map themes, MapServer tables, and access caveats |
 
 CRS inside the boundary zips: Qatar National Grid / QND 1995 (see `.prj`). Education facilities points are WGS84 lon/lat.

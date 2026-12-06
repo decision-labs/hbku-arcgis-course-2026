@@ -29,3 +29,8 @@ Thumbs.db
 # Office temp
 ~$*
 *.tmp
+
+# AWS private keys & RDP credentials
+*.pem
+*.rdp
+*.rtsx

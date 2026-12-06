@@ -1,0 +1,33 @@
+{
+  "item_url": "https://psaqatar.maps.arcgis.com/home/item.html?id=877d05724a28443bb761ec49b9f306f0",
+  "item_id": "877d05724a28443bb761ec49b9f306f0",
+  "title": "GIS_Census_Blocks_2020 ORG",
+  "feature_service": "https://services7.arcgis.com/mffQJB8rpVa5We20/arcgis/rest/services/GIS_Census_Blocks_2020_ORG/FeatureServer",
+  "layer_id": 18,
+  "layer_name": "GIS_Census_Blocks_2020_zoomed",
+  "native_spatial_reference": 2932,
+  "exported_spatial_reference": 4326,
+  "captured_at_utc": "2026-11-26T16:41:59.477716+00:00",
+  "reported_count": 6704,
+  "captured_count": 6704,
+  "features_with_geometry": 6704,
+  "batch_size": 50,
+  "population_sum": 2846118,
+  "total_buildings_sum": 222701,
+  "total_households_sum": 364717,
+  "municipalities": [
+    "Al Daayen ",
+    "Al Khor and Al Thakhira ",
+    "Al Rayyan ",
+    "Al Shamal ",
+    "Al Sheehaniya ",
+    "Al Wakra ",
+    "Doha ",
+    "Umm Slal "
+  ],
+  "files": {
+    "csv": "census-blocks-2020.csv",
+    "geojson": "census-blocks-2020.geojson",
+    "esri_json_wgs84": "census-blocks-2020-esri-wgs84.json"
+  }
+}
