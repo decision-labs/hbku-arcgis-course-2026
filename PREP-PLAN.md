@@ -107,7 +107,7 @@ Leave these alone: the road network, the giant schools-by-municipality CSV, and 
 Safe to say, because they are in the decks:
 
 - Population vs economic activity: R² = 0.9453. Top zones line up (57, 56, 55, 71).
-- Sector extremes on the slides: Zone 57 private about 99.3%, Zone 21 government about 71%, Zone 61 household 100%.
+- Sector figures that match the sector table: Zone 57 `Prvt_Pct` about 99.3%. Zone 21 `GovEst_Pct` about 71% (government establishment; `Govt_Pct` there is about 0.5%). The case slide says Zone 61 household is 100%. In the table, Zone 61 `Hsehld_Pct` is about 1.4%. The 100% household row is Zone 98, and `Total_Econ` there is 4. Quote Zone 61 from the cell.
 - Healthcare: 27 PHCC + 15 HMC. Within 5 km: 2,254,665 people (79.2%). Outside: 591,453 (20.8%). Total 2,846,118. Nearest-neighbor p = 0.082, so the clustering is not significant at 5%. Density vs distance R² = 0.0525.
 - Schools, only if you mention them: 141 schools, mean nearest distance 545 m, 48% of residential points within 400 m. Zone 57's huge distance is one residential point. Zone 58 is null, not zero. Zone 50 is the real sample (3,320 points, mean 1,523 m).
 
@@ -115,7 +115,7 @@ Safe to say, because they are in the decks:
 
 ### Tuesday — intensive intro, then one map (11:00–14:30)
 
-The morning is the only structured introduction they get. Wednesday and Thursday will not reteach it.
+The morning is the only structured introduction they get. Wednesday and Thursday will not reteach it. Present from `slides/day-01.md` in Deckset. The same talk is written out in `slides/day-01-narrative.md`.
 
 Two parts, about 90 minutes each, with a break between them.
 
@@ -166,14 +166,16 @@ Shared shape for all three:
 - “You are done when…” 
 - One failure note: the red link, the wrong field, or the legend still saying the raw field name
 
-**Tuesday workbook — first map.** Open `Qatar_Population_Employment_Analysis_2020.aprx`. Contents on and off for blocks vs zones. Open the attribute table and find `Population` and `POP_DENS`. Graduated colours on one of those fields. Layout: title, legend, source line. Export. Do not include a join, a new field, or the sector layer.
+**Tuesday workbook — first map.** Written: `labs/day-01-first-map.md`. Slides: `slides/day-01.md`.
 
-**Wednesday workbook — count and share.** Same project. Open the economic-sector layer. Map `Total_Econ`. Map `Prvt_Pct` with the legend in percent. Check one zone from the slides (57, 21, or 61) in the table. Short note in the margin: this layer is Web Mercator; use the percent fields; do not recalculate area. Three draft sentences at the end.
+**Wednesday workbook — count and share.** Written: `labs/day-02-count-and-share.md`. Slides: `slides/day-02.md`. Same project. Map `Total_Econ`, then `Prvt_Pct`. Check Zone 57 `Prvt_Pct`, Zone 21 `GovEst_Pct`, or Zone 61 `Hsehld_Pct` in the table. This layer is Web Mercator; use the percent fields; do not recalculate area.
 
-**Thursday workbook — outside 5 km.** Two versions, and you only finish the one the VM block allows.
+**Thursday workbook — outside 5 km.** Written: `labs/day-03-five-km.md`. Slides: `slides/day-03.md`. Both the lab path and the JPEG path are in that file. Use the one the VM block allows.
 
 - Lab version: open `Healthcare.aprx`, turn on facilities and the outside-5 km layer, read 79.2% / 20.8% off the slide or the summary table, export, write three bullets that include the straight-line caveat.
 - JPEG version: the same bullets, written against the exported map image, with the steps that need a working project removed.
+
+**Schools case.** Written: `labs/day-04-schools.md`. Slides: `slides/day-04.md`. Open the Day-03 schools project, turn on public schools, private schools, and `Doha_Zones_School_Access`, and symbolize `NEAR_DIST`. If the geodatabase is red, use the two JPEGs in that project folder. Do not run Near, and do not rebuild the 35,221 points.
 
 Out of every workbook: Ripley's K, kernel density, average nearest neighbor, regression, roads, petrol stations, and the live GIS Qatar service.
 
@@ -181,7 +183,7 @@ Out of every workbook: Ripley's K, kernel density, average nearest neighbor, reg
 
 Open the sector table. Map `Total_Econ`, then map `Prvt_Pct`. The second map is the point of the day: a share, legend in percent.
 
-Have them check one slide claim in the table (Zone 57, Zone 21, or Zone 61) so the number is theirs.
+Have them check one figure in the table (Zone 57 `Prvt_Pct`, Zone 21 `GovEst_Pct`, or Zone 61 `Hsehld_Pct`) so the number is theirs.
 
 End with three draft sentences. Limits, from slide 13 of Case 1: 2020 only, zone aggregates, the relationship is not a cause.
 
@@ -221,7 +223,7 @@ Work top to bottom. Tuesday has to be rehearsed. Thursday's project is a yes/no,
 ### Tonight, this laptop (~2 h)
 
 - [ ] Treat this file as the cut. Do not restyle Reshma’s three results decks.
-- [ ] Sketch the Tuesday principle slides from the nine-row table. Titles only is enough tonight.
+- [ ] Open `slides/day-01.md` in Deckset and read it once in rehearsal mode. The two census maps are already in the file.
 - [ ] Copy `Day-02.zip`, `Day-03.zip`, and `Day-04.zip` onto the drive you will carry.
 - [ ] Leave `Day-02_Old.zip` behind.
 - [ ] Confirm how students will click: HBKU lab PCs with ArcGIS Pro, or watching your VM only.
@@ -250,11 +252,12 @@ Work top to bottom. Tuesday has to be rehearsed. Thursday's project is a yes/no,
 
 ### Workbooks — you write these after the screenshots exist
 
-- [ ] Tuesday: open project, table, one field, legend, source, export. No join. No sector layer.
-- [ ] Wednesday: `Total_Econ`, then `Prvt_Pct`, one zone checked in the table, Web Mercator note, three draft sentences.
-- [ ] Thursday: lab version or JPEG version, matching the go/no-go from VM block 1. Not both at full length.
-- [ ] Each workbook has “You are done when…” and one failure note.
-- [ ] Principles stay out of the workbooks. If a step needs a paragraph of theory, it belongs on a slide.
+- [x] Tuesday: steps are written in `labs/day-01-first-map.md`. Screenshots still to come from the VM.
+- [x] Wednesday: steps are written in `labs/day-02-count-and-share.md`. Screenshots still to come from the VM.
+- [x] Thursday: both paths are written in `labs/day-03-five-km.md`. Use the lab path if `Healthcare.aprx` draws, and the JPEG path if it does not.
+- [x] Schools case: steps are written in `labs/day-04-schools.md`. Screenshots still to come from the VM.
+- [x] Each workbook has “You are done when…” and one failure note.
+- [x] Principles stay on the slides. The workbooks are the clicks.
 
 ### Last thing before the room
 
