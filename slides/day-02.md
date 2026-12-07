@@ -16,7 +16,7 @@ HBKU College of Public Policy · Decision Labs
 
 ## Today's flow
 
-1. Short concepts: join keys, counts, shares
+1. Short concepts: attribute joins, spatial joins, counts, shares
 2. Lab A: add the jobs table, then join on `ZONE_NO`
 3. Short concepts: what to map, and what not to claim
 4. Lab B: one indicator map and three policy bullets
@@ -52,27 +52,48 @@ A join brings those columns onto the zone polygons.
 
 ---
 
-## Join key: `ZONE_NO`
+![left fit](day-01-v2/csv-attribute-table.jpg)
 
-Zone layer: one polygon per zone.
+## Attribute join: match by key
 
-Jobs table: one row per zone.
+Match rows with the same field value.
 
-Both use `ZONE_NO`.
+Today: `ZONE_NO` in the jobs table matches `ZONE_NO` on zones.
 
-^ Say the trap aloud: do not join on municipality.
-^ One row per zone matters as much as the matching field name.
+The table stays attached to the zone polygons.
+
+Then you can map `Prvt_Pct`, or another joined indicator.
+
+^ This is today's lab method.
+^ Say the trap aloud: do not join on municipality name fields.
+
+---
+
+![left fit](day-01/spatial-join-basic-idea.png)
+
+## Spatial join: match by location
+
+Match features by where they are.
+
+Example: which zone contains each point.
+
+No shared key is required.
+
+Not today's lab, but the name will come back later this week.
+
+^ Spatial join is point-in-polygon thinking, not `ZONE_NO` matching.
+^ Name it now so it does not feel new on Day 4.
 
 ---
 
 ## Before you join
 
-- Same year: 2020
-- Same unit: zones, not blocks
-- Same key: `ZONE_NO`
-- No duplicate rows for the same zone
+- Use `ZONE_NO`, not municipality name fields
+- Same type on both sides: number with number
+- One row per zone in the jobs table
+- Same year and same unit: 2020 zones
 
-^ These four checks prevent most classroom join errors.
+^ Wrong key, type mismatch, and duplicate rows cause most join failures.
 
 ---
 

@@ -29,7 +29,7 @@ export const day2Slides: Slide[] = [
     title: 'Today’s flow',
     emphasis: 'title',
     body: [
-      '1. Short concepts: table joins, keys, counts, shares',
+      '1. Short concepts: attribute joins, spatial joins, counts, shares',
       '2. Lab A: inspect the files and join the jobs table to zones',
       '3. Short concepts: what to map, and what not to claim',
       '4. Lab B: one indicator map and three policy bullets',
@@ -65,29 +65,54 @@ export const day2Slides: Slide[] = [
     ],
   },
   {
-    id: 'join-key',
-    title: 'Join key: `ZONE_NO`',
+    id: 'attribute-join',
+    title: 'Attribute join: match by key',
     body: [
-      'Zone layer: one polygon per zone.',
-      'Jobs table: one row per zone.',
-      'Both use `ZONE_NO`.',
+      'Match rows with the same field value.',
+      'Today: `ZONE_NO` in the jobs table matches `ZONE_NO` on zones.',
+      'The table stays attached to the zone polygons.',
+      'Then you can map `Prvt_Pct`, or another joined indicator.',
     ],
+    image: {
+      src: 'slides/day-01-v2/csv-attribute-table.jpg',
+      alt: 'Example table with an id column used for an attribute join',
+      caption: 'Today the shared key is ZONE_NO.',
+    },
     notes: [
-      'Say the trap aloud: do not join on municipality.',
-      'One row per zone matters as much as the matching field name.',
+      'This is today’s lab method.',
+      'Say the trap aloud: do not join on municipality name fields.',
+    ],
+  },
+  {
+    id: 'spatial-join',
+    title: 'Spatial join: match by location',
+    body: [
+      'Match features by where they are.',
+      'Example: which zone contains each point.',
+      'No shared key is required.',
+      'Not today’s lab, but the name will come back later this week.',
+    ],
+    image: {
+      src: 'slides/day-01/spatial-join-basic-idea.png',
+      alt: 'Basic diagram showing a spatial join by location',
+      caption: 'Spatial join is location-based, not key-based.',
+    },
+    notes: [
+      'Spatial join is point-in-polygon thinking, not ZONE_NO matching.',
+      'Name it now so it does not feel new on Day 4.',
     ],
   },
   {
     id: 'checks-before-join',
     title: 'Before you join',
     body: [
-      'Same year: 2020.',
-      'Same unit: zones, not blocks.',
-      'Same key: `ZONE_NO`.',
-      'No duplicate rows for the same zone.',
+      'Use `ZONE_NO`, not municipality name fields.',
+      'Same type on both sides: number with number.',
+      'One row per zone in the jobs table.',
+      'Same year and same unit: 2020 zones.',
     ],
     notes: [
-      'These four checks prevent most classroom join errors.',
+      'Wrong key, type mismatch, and duplicate rows cause most join failures.',
     ],
   },
   {

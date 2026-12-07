@@ -16,7 +16,7 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 ## Slide 2. Today's flow
 
-**On the slide:** Short concepts on joins, counts, and shares. Lab A to add the jobs table and join on `ZONE_NO`. Short concepts on what to map, and what not to claim. Lab B for one indicator map and three policy bullets.
+**On the slide:** Short concepts on attribute joins, spatial joins, counts, and shares. Lab A to add the jobs table and join on `ZONE_NO`. Short concepts on what to map, and what not to claim. Lab B for one indicator map and three policy bullets.
 
 **You say:** The click-paths live on the exercise page. The deliverable is one map and three plain-language bullets.
 
@@ -44,27 +44,37 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 ---
 
-## Slide 5. Join key: `ZONE_NO`
+## Slide 5. Attribute join: match by key
 
-**On the slide:** Zone layer: one polygon per zone. Jobs table: one row per zone. Both use `ZONE_NO`.
+**On the slide:** `day-01-v2/csv-attribute-table.jpg` with the lines: match rows with the same field value, today `ZONE_NO` in the jobs table matches `ZONE_NO` on zones, the table stays attached to the zone polygons, then you can map `Prvt_Pct` or another joined indicator.
 
-**You say:** Say the trap aloud: do not join on municipality. One row per zone matters as much as the matching field name.
+**You say:** This is today's lab method. Say the trap aloud: do not join on municipality name fields.
 
-**Visual:** The field name `ZONE_NO` large on the slide, or a small table header screenshot later.
+**Visual:** Reuse the CSV or table screenshot from Day 1 v2.
 
 ---
 
-## Slide 6. Before you join
+## Slide 6. Spatial join: match by location
 
-**On the slide:** Same year: 2020. Same unit: zones, not blocks. Same key: `ZONE_NO`. No duplicate rows for the same zone.
+**On the slide:** `day-01/spatial-join-basic-idea.png` with the lines: match features by where they are, example: which zone contains each point, no shared key is required, not today's lab but the name will come back later this week.
 
-**You say:** These four checks prevent most classroom join errors.
+**You say:** Spatial join is point-in-polygon thinking, not `ZONE_NO` matching. Name it now so it does not feel new on Day 4.
+
+**Visual:** Reuse the basic spatial join diagram from Day 1.
+
+---
+
+## Slide 7. Before you join
+
+**On the slide:** Use `ZONE_NO`, not municipality name fields. Same type on both sides: number with number. One row per zone in the jobs table. Same year and same unit: 2020 zones.
+
+**You say:** Wrong key, type mismatch, and duplicate rows cause most join failures.
 
 **Visual:** A short checklist.
 
 ---
 
-## Slide 7. Count or share
+## Slide 8. Count or share
 
 **On the slide:** `Total_Econ` tells you where economic activity is large. `Private` is still a count. `Prvt_Pct` tells you where private-sector work is dominant.
 
@@ -74,7 +84,7 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 ---
 
-## Slide 8. A count map answers a size question
+## Slide 9. A count map answers a size question
 
 **On the slide:** `total-economy-by-zone-2020.jpg` with the short lines: dark zones on `Total_Econ` have more economic activity, and the legend is a count.
 
@@ -84,7 +94,7 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 ---
 
-## Slide 9. A share map answers a composition question
+## Slide 10. A share map answers a composition question
 
 **On the slide:** `sector-shares-by-zone-2020.png` with the lines: use `Prvt_Pct` for the final hypothesis map, and the legend is in percent.
 
@@ -94,7 +104,7 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 ---
 
-## Slide 10. What must be on the page
+## Slide 11. What must be on the page
 
 **On the slide:** Title in plain English. Legend in words. Year: 2020. Source: Qatar Census 2020 / Qatar Atlas.
 
@@ -104,7 +114,7 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 ---
 
-## Slide 11. Lab A — your turn
+## Slide 12. Lab A — your turn
 
 **On the slide:** Open the Day 2 Exercise page. Add the zones file and the jobs table. Join on `ZONE_NO`. Check that the joined layer still has 91 zones.
 
@@ -114,7 +124,7 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 ---
 
-## Slide 12. Lab B — your turn
+## Slide 13. Lab B — your turn
 
 **On the slide:** Map `Prvt_Pct`. Export one A4 layout PDF. Write three bullets: what the count shows, what the share shows, one limit.
 
