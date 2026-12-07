@@ -9,7 +9,7 @@ const base = import.meta.env.BASE_URL;
 <BaseLayout title="Day 1 data" description="Download Day 1 datasets and exercise package from Google Drive.">
   <div class="wrap">
     <p class="meta"><a href={`${base}day-1/`}>Day 1</a></p>
-    <h1>Day 1 — Data</h1>
+    <h1>Day 1: Data</h1>
     <p class="lede">
       Downloads live on Google Drive. Paste share URLs into
       <code>site/src/data/drive-links.json</code> after you upload the
@@ -18,21 +18,21 @@ const base = import.meta.env.BASE_URL;
 
     <h2>Start (participants)</h2>
     <p class="label">Datasets</p>
-    <p>Layers and tables only (prefer GeoJSON or file geodatabase — shapefiles truncate field names).</p>
+    <p>Layers and tables only (prefer GeoJSON or file geodatabase; shapefiles truncate field names).</p>
     <div class="btn-row">
       <DriveLink href={links.day01StartDatasets} label="Download Day 1 datasets" />
     </div>
 
     <p class="label">Full exercise package</p>
     <p>
-      Folder layout matching the workbook and datasets in the paths the exercise names.
+      Folder layout for the paths named on the <a href={`${base}day-1/exercise/`}>exercise page</a>.
       Unzip wherever you like. Keep the root folder name <code>Day-01</code> (for example <code>…/Day-01/Data/zones/census-zones-2020.geojson</code>).
     </p>
     <ul>
-      <li><strong>Population lab:</strong> <code>Data\blocks</code>, <code>Data\zones</code></li>
-      <li><strong>Exercise 3:</strong> <code>Exercise-3\Census_Zone_2020.geojson</code> (same as <code>Data\zones</code>)</li>
-      <li><strong>Exercise 5:</strong> <code>Exercise-5\Points.geojson</code>, <code>Exercise-5\Roads.shp</code></li>
-      <li><strong>Exercises 6 and 10 raster:</strong> <code>Exercise-10\dem\output_hh.tif</code> (COP30 DEM, not Sentinel)</li>
+      <li><strong>Population lab:</strong> <code>Data\blocks\census-blocks-2020.geojson</code>, <code>Data\zones\census-zones-2020.geojson</code></li>
+      <li><strong>Exercise 3:</strong> <code>Data\zones\census-zones-2020.geojson</code></li>
+      <li><strong>Exercise 5:</strong> <code>Data\points\points.geojson</code>, <code>Data\roads\Roads.shp</code></li>
+      <li><strong>Exercises 6 and 10:</strong> <code>Data\dem\output_hh.tif</code> (COP30 DEM)</li>
     </ul>
     <p>See <a href={`${base}day-1/exercise/`}>Exercise</a> for numbered step-by-step instructions.</p>
     <div class="btn-row">

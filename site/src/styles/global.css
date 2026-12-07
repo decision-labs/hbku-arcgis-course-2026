@@ -628,19 +628,6 @@ ul.clean {
   font-weight: 400;
 }
 
-.exercise-numbering-note {
-  margin: 1rem 0 0;
-  padding: 0.85rem 1rem;
-  border-left: 3px solid var(--teal);
-  background: var(--paper);
-  font-size: 0.95rem;
-}
-
-.exercise-numbering-note ul {
-  margin: 0.5rem 0 0;
-  padding-left: 1.25rem;
-}
-
 .exercise-toc {
   margin: 1rem 0 0;
   padding-left: 1.25rem;

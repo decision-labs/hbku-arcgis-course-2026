@@ -19,6 +19,24 @@ data/raw/*
 data/gdb/*
 !data/gdb/.gitkeep
 
+# Day pack binaries staged for Drive upload (keep READMEs)
+gdrive/**/*.tif
+gdrive/**/*.tar.gz
+gdrive/**/*.shp
+gdrive/**/*.dbf
+gdrive/**/*.shx
+gdrive/**/*.sbn
+gdrive/**/*.sbx
+gdrive/**/*.cpg
+gdrive/**/*.prj
+gdrive/**/*.geojson
+gdrive/**/*.aprx
+gdrive/**/*.jpg
+gdrive/**/*.jpeg
+.venv-day01-pack/
+rasters_COP30.tar.gz
+_new_day-01.zip
+
 # OS / editor
 .DS_Store
 Thumbs.db
@@ -34,3 +52,8 @@ Thumbs.db
 *.pem
 *.rdp
 *.rtsx
+
+# Workshop site
+site/node_modules/
+site/dist/
+site/.astro/

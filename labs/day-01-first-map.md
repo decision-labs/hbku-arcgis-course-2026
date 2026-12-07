@@ -1,76 +1,70 @@
 # Tuesday: one population map
 
+Numbered Day 1 exercise steps (Exercises 1–10) are on the course site under **Day 1 → Exercise**. This file is the afternoon population-map lab only.
+
 ## Plan
 
 1. Goal: one map of where people live in Qatar in 2020, readable by someone who missed the class.
 2. Time: about 75 minutes after the break, 12:55–14:10.
-3. Open the Day-02 project already on this machine. The file name is in the steps below.
-4. The project already points at the census blocks, the zones, and the jobs folders.
-5. Leave every jobs layer off. Leave Join, Calculate Field, and the Analysis tab alone.
-6. Turn census blocks and Zone2020 on and off in Contents.
-7. Open the attribute table. Find Population on the blocks (6,704 features) and POP_DENS on Zone2020 (91 zones).
-8. Colour one field with graduated colours. Darker means more. Choose Population on the blocks, or POP_DENS on the zones.
-9. Make your own page with a title, a legend, and the source line, then export it.
-10. Done looks like a page a stranger can read: Qatar, 2020, a legend in words, and the source line.
+3. Use the **Day 1 start pack** (datasets or full package). Do not open a solution `.aprx`.
+4. Add census blocks and zones. Leave Join, Calculate Field, and the Analysis tab alone for this exercise.
+5. Turn blocks and zones on and off in Contents.
+6. Open the attribute table. Find `Population` on the blocks (6,704 features) and `Density_2020` on the zones (91 zones).
+7. Colour one field with graduated colours. Darker means more.
+8. Make your own page with a title, a legend, and the source line, then export it.
+9. Done looks like a page a stranger can read: Qatar, 2020, a legend in words, and the source line.
 
-## Open the project
+## Open the data
 
-On this machine the folders are on the D: drive. Start in HBKU, then Day-02. Open the case folder named Case Study 1 – Population and Employment Patterns. Inside it, open the folder Qatar_Population_Employment_Analysis_2020.
+1. Download the Day 1 start package from the course site or Google Drive (Data page).
+2. Unzip it wherever you keep course files. The root folder inside the package is named `Day-01`.
+3. Open File Explorer and go to your `Day-01` folder.
+4. Read `START-HERE.txt` if it is present.
+5. Open ArcGIS Pro → create a **new blank** map project.
+6. Add these layers from `Data\` inside `Day-01`:
+   - `Data\blocks\census-blocks-2020.geojson`
+   - `Data\zones\census-zones-2020.geojson`
 
-The shapes live in the Data folder beside that project folder. Census blocks are in `01_Census_Data`. Zones are in `03_Zone_Data`. Jobs are in `02_Economic_Data`.
+When the map draws, continue if Qatar looks like Qatar. Blocks and zones in this pack use Qatar National Grid, QND95 (EPSG:2932), metres.
 
-1. Open File Explorer.
-2. Go to `D:\HBKU\Day-02`.
-3. Open Case Study 1 – Population and Employment Patterns.
-4. Open Qatar_Population_Employment_Analysis_2020.
-5. Double-click `Qatar_Population_Employment_Analysis_2020.aprx`.
-6. If the window opens on a finished page, click the map view tab above that page.
-
-If this project is already open from the morning demo, start at the next section.
-
-When the map draws, continue if Qatar looks like Qatar: blocks and zones are Qatar National Grid, QND95, metres.
+If you only downloaded **start datasets** (no `Day-01` folder), create a blank project and add the `blocks/census-blocks-2020.geojson` and `zones/census-zones-2020.geojson` files from that download.
 
 ## Turn layers on and off
 
 Contents is the list of layers, usually on the left.
 
 1. If you cannot see the layer list, click the View tab, then click Contents.
-2. Find the census blocks layer and the layer named Zone2020.
-3. Click the check box on every jobs or economic-sector layer until those layers are off.
-4. Click the Zone2020 check box so that layer turns off. The blocks stay on.
-5. Click the census blocks check box so the blocks turn off.
-6. Click the Zone2020 check box so the zones turn on.
-7. Click the check box for the layer you will colour, so that layer is on.
-8. Click the check box for the other of those two layers, so that layer is off.
-
-Leave the jobs layers off for the rest of the session.
+2. Find the census blocks layer and the zones layer.
+3. Click the zones check box so that layer turns off. The blocks stay on.
+4. Click the census blocks check box so the blocks turn off.
+5. Click the zones check box so the zones turn on.
+6. Leave on only the layer you will colour.
 
 ## Open the attribute table
 
 1. In Contents, right-click the census blocks layer.
 2. Click Attribute Table.
-3. Scroll right until you see the column Population.
+3. Scroll until you see the column `Population`.
 4. Read the feature count at the lower left of the table. It is 6,704.
-5. Close the table. Click the X on its tab.
-6. In Contents, right-click Zone2020.
+5. Close the table.
+6. In Contents, right-click the zones layer.
 7. Click Attribute Table.
-8. Scroll right until you see POP_DENS.
-9. Find AREA_SQKM in the same table.
-10. Read the feature count at the lower left. It is 91.
-11. Close the table.
+8. Find `Density_2020` and `Area_SqKM` (full names — this pack is GeoJSON, not shapefile).
+9. Read the feature count. It is 91.
+10. Close the table.
 
-Zone2020 has density and area. It has no population total. The count lives on the blocks, in the column Population.
+Blocks carry the count in `Population`. Zones carry `Density_2020` (people per square kilometre) and `Area_SqKM`. Join key later in the week: blocks `ZONENO2020` ↔ zones `ZONE_NO`.
 
 ## Colour one field
 
-Choose one field. On the census blocks, use Population. On Zone2020, use POP_DENS. Darker means more.
+Choose one field. On the census blocks, use `Population`. On the zones, use `Density_2020`. Darker means more.
 
 1. In Contents, right-click the layer that is turned on.
 2. Click Symbology.
 3. Click the Primary symbology dropdown.
 4. Click Graduated Colors.
 5. Click the Field dropdown.
-6. Click Population if the layer is the blocks. Click POP_DENS if the layer is Zone2020.
+6. Click `Population` if the layer is the blocks. Click `Density_2020` if the layer is the zones.
 7. Set Normalization to None.
 8. Open the Color scheme menu and click a ramp that runs from light to dark.
 9. Look at the map. If the dark colours sit on the small numbers, open the Color scheme menu again and click the reverse control at the bottom of that menu.
@@ -83,7 +77,7 @@ Choose one field. On the census blocks, use Population. On Zone2020, use POP_DEN
 
 ## Make your own page
 
-A finished layout may already be in the project. Leave that page as it is. Build a new page for your map.
+Do not rely on a finished layout from a solution project. Build a new page for your map.
 
 1. Click the Insert tab.
 2. Click New Layout.
@@ -100,9 +94,9 @@ A finished layout may already be in the project. Leave that page as it is. Build
 13. On the Insert tab, click Text again.
 14. Click below the map.
 15. Type this line: Source: Qatar Census 2020, National Planning Council.
-16. In Contents, under the layer you coloured, click the heading that reads Population or POP_DENS.
+16. In Contents, under the layer you coloured, click the heading that reads Population or Density_2020.
 17. Click that heading again so you can type.
-18. If you mapped Population, type people, or type total population. If you mapped POP_DENS, type people per square kilometre.
+18. If you mapped Population, type people, or type total population. If you mapped Density_2020, type people per square kilometre.
 19. Press Enter.
 20. Click Save.
 
@@ -119,7 +113,7 @@ If the page is still unfinished near 14:00, watch the export on the instructor s
 
 ## If you see a red exclamation mark
 
-A red exclamation mark means Pro lost the folder path. The data is still in the Data folders next to the project. Do not rebuild the analysis.
+A red exclamation mark means Pro lost the folder path. In Pro, browse to your unzipped `Day-01\Data\` folder and add the GeoJSON again. Do not open the solution package to “fix” paths.
 
 ## You are done when
 

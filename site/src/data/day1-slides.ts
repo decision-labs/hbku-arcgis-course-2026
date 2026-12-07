@@ -441,7 +441,7 @@ export const day1Slides: Slide[] = [
       caption: '10 km cells counting education facilities. Source: Qatar Atlas.',
     },
     notes: [
-      'Exercise 10 will use a DEM in place of the old Sentinel demo when that pack is ready.',
+      'Exercises 6 and 10 use the COP30 DEM in the start pack: Data\\dem\\output_hh.tif.',
       'Today: know what a raster is; do not dig into Image Analyst.',
     ],
   },
