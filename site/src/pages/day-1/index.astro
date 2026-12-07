@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Day 1" description="What a GIS stores — Tuesday workshop hub.">
+  <div class="wrap">
+    <p class="label">Tuesday, 11:00–14:30</p>
+    <h1>Day 1 — What a GIS stores</h1>
+    <p class="lede">
+      Hypothesis: where people lived in Qatar in 2020 is uneven across zones.
+    </p>
+    <ul class="clean">
+      <li>A GIS stores a place, and the facts about that place.</li>
+      <li>How ArcGIS Pro is organised.</li>
+      <li>Population by zone, as the example.</li>
+    </ul>
+
+    <nav class="hub-links" aria-label="Day 1">
+      <a href={`${base}day-1/slides/`}>Slides</a>
+      <a href={`${base}day-1/exercise/`}>Exercise</a>
+      <a href={`${base}day-1/data/`}>Data</a>
+    </nav>
+
+    <p>
+      Faculty leave with the fundamentals of GIS and ArcGIS Pro.
+    </p>
+  </div>
+</BaseLayout>

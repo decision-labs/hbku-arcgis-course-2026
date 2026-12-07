@@ -1,0 +1,27 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  secondary?: boolean;
+}
+
+const { href, label, secondary = false } = Astro.props;
+const empty = !href || href.trim() === '';
+---
+
+{
+  empty ? (
+    <span class={`btn disabled${secondary ? ' secondary' : ''}`} aria-disabled="true">
+      {label} — link coming
+    </span>
+  ) : (
+    <a
+      class={`btn${secondary ? ' secondary' : ''}`}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {label}
+    </a>
+  )
+}

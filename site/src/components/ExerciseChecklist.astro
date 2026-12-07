@@ -1,0 +1,121 @@
+---
+/**
+ * Wraps exercise sections; persists step checkboxes in localStorage (per browser).
+ * Steps use ExerciseStep with unique ids. Readable without JS; persistence needs JS.
+ */
+interface Props {
+  storageKey: string;
+}
+
+const { storageKey } = Astro.props;
+---
+
+<div class="exercise-checklist-root" data-exercise-root data-storage-key={storageKey}>
+  <div class="exercise-checklist-bar" aria-label="Exercise progress">
+    <p class="exercise-checklist-progress" aria-live="polite">
+      <span data-exercise-progress>0</span>
+      <span aria-hidden="true"> / </span>
+      <span data-exercise-total>0</span>
+      <span class="exercise-checklist-progress-label"> steps done</span>
+    </p>
+    <button type="button" class="exercise-checklist-reset" data-exercise-reset>
+      Reset progress
+    </button>
+  </div>
+  <slot />
+</div>
+
+<script>
+  (function initExerciseChecklists() {
+    const roots = document.querySelectorAll('[data-exercise-root]');
+    roots.forEach((root) => {
+      if (!(root instanceof HTMLElement)) return;
+      const key = root.dataset.storageKey;
+      if (!key) return;
+
+      const boxes = Array.from(
+        root.querySelectorAll('input[type="checkbox"][data-exercise-step]'),
+      );
+      if (boxes.length === 0) return;
+
+      const progressEl = root.querySelector('[data-exercise-progress]');
+      const totalEl = root.querySelector('[data-exercise-total]');
+      const resetBtn = root.querySelector('[data-exercise-reset]');
+
+      function readStore() {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return new Set();
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.checked)) {
+            return new Set(parsed.checked.filter((id) => typeof id === 'string'));
+          }
+        } catch {
+          /* ignore corrupt data */
+        }
+        return new Set();
+      }
+
+      function writeStore(checkedIds) {
+        try {
+          localStorage.setItem(key, JSON.stringify({ v: 1, checked: [...checkedIds] }));
+        } catch {
+          /* quota / private mode */
+        }
+      }
+
+      function boxesInSection(section) {
+        return boxes.filter((b) => section.contains(b));
+      }
+
+      function updateProgress() {
+        const done = boxes.filter((b) => b.checked).length;
+        if (progressEl) progressEl.textContent = String(done);
+        if (totalEl) totalEl.textContent = String(boxes.length);
+
+        root.querySelectorAll('[data-exercise-section]').forEach((section) => {
+          if (!(section instanceof HTMLElement)) return;
+          const sectionBoxes = boxesInSection(section);
+          if (sectionBoxes.length === 0) return;
+          const sectionDone = sectionBoxes.filter((b) => b.checked).length;
+          const progressLine = section.querySelector('[data-section-progress]');
+          const doneEl = section.querySelector('[data-section-done]');
+          const totalSectionEl = section.querySelector('[data-section-total]');
+          if (progressLine instanceof HTMLElement) progressLine.hidden = false;
+          if (doneEl) doneEl.textContent = String(sectionDone);
+          if (totalSectionEl) totalSectionEl.textContent = String(sectionBoxes.length);
+        });
+      }
+
+      const stored = readStore();
+      boxes.forEach((box) => {
+        if (!(box instanceof HTMLInputElement)) return;
+        if (box.id && stored.has(box.id)) {
+          box.checked = true;
+        }
+        box.addEventListener('change', () => {
+          const next = new Set();
+          boxes.forEach((b) => {
+            if (b instanceof HTMLInputElement && b.checked && b.id) next.add(b.id);
+          });
+          writeStore(next);
+          updateProgress();
+        });
+      });
+
+      updateProgress();
+
+      resetBtn?.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(key);
+        } catch {
+          /* ignore */
+        }
+        boxes.forEach((box) => {
+          if (box instanceof HTMLInputElement) box.checked = false;
+        });
+        updateProgress();
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,15 @@
+---
+/** One checklist row; pair with ExerciseChecklist on the page. */
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<li class="exercise-step">
+  <label class="exercise-step-label" for={id}>
+    <input type="checkbox" class="exercise-step-check" data-exercise-step id={id} name={id} />
+    <span class="exercise-step-text"><slot /></span>
+  </label>
+</li>

@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SlideDeck from '../../components/SlideDeck.astro';
+import { day1Slides } from '../../data/day1-slides';
+---
+
+<BaseLayout title="Day 1 slides" description="Day 1 presentation: geography motivation, laws of geography, GIS basics.">
+  <SlideDeck slides={day1Slides} />
+</BaseLayout>

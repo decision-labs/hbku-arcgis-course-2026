@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DriveLink from '../../components/DriveLink.astro';
+import links from '../../data/drive-links.json';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Day 3" description="Who is outside 5 km of healthcare — Thursday hub (stub).">
+  <div class="wrap">
+    <p class="label">Thursday, 10:00–14:00</p>
+    <h1>Day 3 — Who is outside 5 km of healthcare</h1>
+    <p class="lede">Hypothesis: some people live outside 5 km of a health facility.</p>
+    <div class="stub-note">
+      Slides and the full exercise page land after Day 1 is solid. Data download slots are ready now.
+    </div>
+    <h2>Start downloads</h2>
+    <div class="btn-row">
+      <DriveLink href={links.day03StartDatasets} label="Day 3 datasets" />
+      <DriveLink href={links.day03StartPackage} label="Day 3 package" secondary />
+    </div>
+    <p class="meta"><a href={base}>Back to home</a></p>
+  </div>
+</BaseLayout>

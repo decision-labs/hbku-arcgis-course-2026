@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DriveLink from '../../components/DriveLink.astro';
+import links from '../../data/drive-links.json';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Day 2" description="Counts and percentages — Wednesday hub (stub).">
+  <div class="wrap">
+    <p class="label">Wednesday, 10:00–14:00</p>
+    <h1>Day 2 — Counts and percentages</h1>
+    <p class="lede">Hypothesis: private-sector jobs dominate in some zones.</p>
+    <div class="stub-note">
+      Slides and the full exercise page land after Day 1 is solid. Data download slots are ready now.
+    </div>
+    <h2>Start downloads</h2>
+    <p>Zone start data must not include pre-computed <code>POP_DENS</code> if density is part of the exercise.</p>
+    <div class="btn-row">
+      <DriveLink href={links.day02StartDatasets} label="Day 2 datasets" />
+      <DriveLink href={links.day02StartPackage} label="Day 2 package" secondary />
+    </div>
+    <p class="meta"><a href={base}>Back to home</a></p>
+  </div>
+</BaseLayout>

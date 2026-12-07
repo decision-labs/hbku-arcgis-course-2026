@@ -1,0 +1,15 @@
+{
+  "day01StartDatasets": "https://hbku-arcgis-course-2026-day01-202612.s3.eu-central-1.amazonaws.com/day-01/start/day-01-start-datasets.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIASWPAEQR5AQADKMGX%2F20261207%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20261207T152544Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=966bbab296416ec9338f26a85a4040ab7753f36279dd3c1192ccff817bc39a86",
+  "day01StartPackage": "https://hbku-arcgis-course-2026-day01-202612.s3.eu-central-1.amazonaws.com/day-01/start/day-01-start-package.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIASWPAEQR5AQADKMGX%2F20261207%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20261207T152544Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=69a03e0ca704909798dca1061a0718153c1aa8d130a1853685e18bd55079b2ea",
+  "day01SolutionDatasets": "https://hbku-arcgis-course-2026-day01-202612.s3.eu-central-1.amazonaws.com/day-01/solution/day-01-solution-datasets.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIASWPAEQR5AQADKMGX%2F20261207%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20261207T152545Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=6639b81908dbc4dbbeb1722e99f3e4ca644d2f319a18b1cc209414fceba4aded",
+  "day01SolutionPackage": "https://hbku-arcgis-course-2026-day01-202612.s3.eu-central-1.amazonaws.com/day-01/solution/day-01-solution-package.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIASWPAEQR5AQADKMGX%2F20261207%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20261207T152545Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=57a27eca7ebfa37e225a27cddbb93e4f777331ca30e59505079b325068a2621b",
+  "day02StartDatasets": "",
+  "day02StartPackage": "",
+  "day02SolutionDatasets": "",
+  "day02SolutionPackage": "",
+  "day03StartDatasets": "",
+  "day03StartPackage": "",
+  "day03SolutionDatasets": "",
+  "day03SolutionPackage": "",
+  "featureServiceDemo": "https://services7.arcgis.com/mffQJB8rpVa5We20/arcgis/rest/services/Population_Density_by_Zone_2020_WFL1/FeatureServer/0"
+}

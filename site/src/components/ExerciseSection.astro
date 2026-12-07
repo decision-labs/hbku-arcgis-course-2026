@@ -1,0 +1,25 @@
+---
+/** Groups checklist steps under one numbered exercise heading. */
+interface Props {
+  id: string;
+  title: string;
+  number?: number | string;
+}
+
+const { id, title, number } = Astro.props;
+const label = number !== undefined ? `Exercise ${number}` : null;
+---
+
+<section class="exercise-section" data-exercise-section={id} aria-labelledby={id}>
+  <h2 class="exercise-section-heading" id={id}>
+    {label && <span class="exercise-section-num">{label}</span>}
+    <span class="exercise-section-title">{title}</span>
+  </h2>
+  <p class="exercise-section-progress" data-section-progress aria-live="polite" hidden>
+    <span data-section-done>0</span>
+    <span aria-hidden="true"> / </span>
+    <span data-section-total>0</span>
+    <span class="exercise-section-progress-label"> steps in this exercise</span>
+  </p>
+  <slot />
+</section>

@@ -1,0 +1,115 @@
+---
+import type { Slide } from '../data/day1-slides';
+
+interface Props {
+  slides: Slide[];
+}
+
+const { slides } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<div class="slides-shell" data-slide-deck>
+  <p class="meta">
+    <a href={`${base}day-1/`}>Day 1</a>
+    · Use ← → or the buttons · {slides.length} slides
+  </p>
+
+  {
+    slides.map((slide, index) => {
+      const bodyLines = slide.body?.length ?? 0;
+      const titleEmphasis = slide.emphasis === 'title';
+      const hasQuote = Boolean(slide.quote);
+      /** One law-style line under a big title (Third Law, Second Law hook, Laws bridge). */
+      const heroSubtitle =
+        titleEmphasis && bodyLines === 1 && !hasQuote && !slide.image;
+      const heroLayout = !slide.image && bodyLines < 2;
+      const bigTitleOnly = titleEmphasis && !heroLayout;
+      return (
+      <section
+        class:list={[
+          'slide-stage',
+          { 'slide-stage--hero': heroLayout },
+          { 'slide-stage--big-title': bigTitleOnly },
+          { 'slide-stage--hero-subtitle': heroSubtitle },
+        ]}
+        data-slide
+        data-index={index}
+        hidden={index !== 0}
+        aria-label={`Slide ${index + 1}: ${slide.title}`}
+      >
+        <h2>{slide.title}</h2>
+        {slide.quote && (
+          <>
+            <blockquote
+              class:list={[{ 'quote-law-line': !slide.quote.attribution }]}
+            >
+              {slide.quote.text}
+            </blockquote>
+            {slide.quote.attribution && <p class="attribution">— {slide.quote.attribution}</p>}
+          </>
+        )}
+        {slide.body && (
+          <div class="slide-body">
+            {slide.body.length === 1 ? (
+              <p>{slide.body[0]}</p>
+            ) : (
+              <ul class="clean">
+                {slide.body.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+        {slide.image && (
+          <figure>
+            <img src={`${base}${slide.image.src}`} alt={slide.image.alt} />
+            {slide.image.caption && <figcaption>{slide.image.caption}</figcaption>}
+          </figure>
+        )}
+      </section>
+    );
+    })
+  }
+
+  <div class="slide-controls">
+    <button type="button" data-prev disabled>Previous</button>
+    <span class="meta" data-counter>1 / {slides.length}</span>
+    <button type="button" data-next>Next</button>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector('[data-slide-deck]');
+  if (root) {
+    const slides = Array.from(root.querySelectorAll('[data-slide]'));
+    const prev = root.querySelector('[data-prev]');
+    const next = root.querySelector('[data-next]');
+    const counter = root.querySelector('[data-counter]');
+    let i = 0;
+
+    function show(n) {
+      i = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((el, idx) => {
+        el.hidden = idx !== i;
+      });
+      if (counter) counter.textContent = `${i + 1} / ${slides.length}`;
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === slides.length - 1;
+    }
+
+    prev?.addEventListener('click', () => show(i - 1));
+    next?.addEventListener('click', () => show(i + 1));
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        e.preventDefault();
+        show(i + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        show(i - 1);
+      }
+    });
+    show(0);
+  }
+</script>

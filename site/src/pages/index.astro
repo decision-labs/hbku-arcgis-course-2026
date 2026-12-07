@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { chatUrl, chatLabel, university } from '../data/site';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout description="Three-day HBKU CPP faculty workshop on GIS and geospatial analysis for research.">
+  <div class="wrap">
+    <img
+      class="banner"
+      src={`${base}slides/day-01-v2/satellite-doha.png`}
+      alt="Satellite view of Doha"
+    />
+    <p class="caption">Doha. Source: ESA.</p>
+
+    <h1>Short Intro to ArcGIS Pro for public policy</h1>
+    <p class="lede">{university}</p>
+    <p>
+      A three-day course for faculty to learn GIS and geospatial analysis for their research.
+      The course uses Qatar census data. The three days show how to state a research hypothesis
+      that requires geospatial data and analysis techniques, and how to check it.
+    </p>
+    <p>Each day includes a lunch break. Lunch is provided.</p>
+
+    <div class="btn-row">
+      <a class="btn" href={chatUrl} target="_blank" rel="noopener noreferrer">{chatLabel}</a>
+      <a class="btn secondary" href={`${base}files/three-day-outline.pdf`}>Outline PDF</a>
+    </div>
+
+    <h2>Instructor</h2>
+    <p><strong>Eng. Shoaib Burq</strong></p>
+    <p>BSc Computer Science / Geomatic Engineering (Honours), University of Melbourne.</p>
+    <p>
+      Shoaib Burq, <a href="https://decision-labs.com/">Decision Labs</a>, is the instructor for these three days.
+    </p>
+    <p class="meta">Contact: <a href="mailto:shoaib@decision-labs.com">shoaib@decision-labs.com</a></p>
+
+    <h2>Prerequisites</h2>
+    <ul class="clean">
+      <li>ArcGIS Pro, or an equivalent GIS package, installed and accessible for each participant.</li>
+      <li>Knowledge of basic IT concepts.</li>
+      <li>Able to open and work with Excel files.</li>
+      <li>Basic geography and basic statistics are optional.</li>
+    </ul>
+
+    <h2>Days</h2>
+    <div class="card-grid">
+      <div class="card">
+        <p class="label">Tuesday, 11:00–14:30</p>
+        <a href={`${base}day-1/`}>Day 1 — What a GIS stores</a>
+        <p>Hypothesis: where people lived in Qatar in 2020 is uneven across zones.</p>
+      </div>
+      <div class="card">
+        <p class="label">Wednesday, 10:00–14:00</p>
+        <a href={`${base}day-2/`}>Day 2 — Counts and percentages</a>
+        <p>Hypothesis: private-sector jobs dominate in some zones.</p>
+      </div>
+      <div class="card">
+        <p class="label">Thursday, 10:00–14:00</p>
+        <a href={`${base}day-3/`}>Day 3 — Who is outside 5 km of healthcare</a>
+        <p>Hypothesis: some people live outside 5 km of a health facility.</p>
+      </div>
+    </div>
+
+    <h2>Closing</h2>
+    <p>
+      A readings and papers list is provided for faculty, for self-paced research and review.
+      And a short survey on research interests.
+    </p>
+  </div>
+</BaseLayout>
