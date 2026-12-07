@@ -588,6 +588,24 @@ export const day1Slides: Slide[] = [
     ],
   },
   {
+    id: 'spatial-join',
+    title: 'Spatial join',
+    body: [
+      'Join by location, not only by matching keys.',
+      'Which zone contains this point? Which facilities fall inside this area?',
+    ],
+    image: {
+      src: 'slides/day-01/spatial-join-basic-idea.png',
+      alt: 'Diagram of points assigned to polygons through a spatial join',
+      caption:
+        'Source: Python for Geospatial Data Analysis (https://pythongis.org/part2/chapter-06/nb/06-spatial-join.html).',
+    },
+    notes: [
+      'Contrast with the prior slide: keys vs where features sit on the map.',
+      'Day 4 goes deeper. Today name the idea only.',
+    ],
+  },
+  {
     id: 'scale-extent',
     title: 'Scale, resolution, and extent',
     body: [
