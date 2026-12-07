@@ -6,20 +6,56 @@ import links from '../../data/drive-links.json';
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Day 2" description="Counts and percentages — Wednesday hub (stub).">
+<BaseLayout title="Day 2" description="Data wrangling — join a jobs table to zones, then map one indicator.">
   <div class="wrap">
     <p class="label">Wednesday, 10:00–14:00</p>
-    <h1>Day 2 — Counts and percentages</h1>
-    <p class="lede">Hypothesis: private-sector jobs dominate in some zones.</p>
-    <div class="stub-note">
-      Slides and the full exercise page land after Day 1 is solid. Data download slots are ready now.
-    </div>
+    <h1>Day 2 — Join a table to zones</h1>
+    <p class="lede">
+      Hypothesis: private-sector jobs dominate in some zones. Today’s habit is a clean
+      <code>ZONE_NO</code> join, then one readable indicator map.
+    </p>
+
+    <h2>Today’s flow</h2>
+    <ol class="clean">
+      <li>Short concepts: join keys, counts, shares, and what the hypothesis asks</li>
+      <li><strong>Lab A:</strong> add the zone layer, add the jobs table, join on <code>ZONE_NO</code></li>
+      <li>Short concepts: what counts show, what shares show, and what not to claim</li>
+      <li><strong>Lab B:</strong> map one indicator, export one layout, write three policy bullets</li>
+    </ol>
+
+    <ul class="clean">
+      <li>The start pack should open with a blank project, not a finished <code>.aprx</code>.</li>
+      <li>The public-facing output is one map, not a stack of geoprocessing steps.</li>
+      <li>Use QND95 where distance matters. Do not ship <code>D:</code> paths in participant materials.</li>
+    </ul>
+
+    <nav class="hub-links" aria-label="Day 2">
+      <a href={`${base}day-2/slides/`}>Slides</a>
+      <a href={`${base}day-2/exercise/`}>Exercise</a>
+      <a href={`${base}day-2/data/`}>Data</a>
+    </nav>
+
     <h2>Start downloads</h2>
-    <p>Zone start data must not include pre-computed <code>POP_DENS</code> if density is part of the exercise.</p>
+    <p>
+      The participant pack should contain a clean zone layer and a jobs table. The zone
+      start data must not ship with a pre-solved <code>POP_DENS</code> field if density is
+      later part of the exercise.
+    </p>
     <div class="btn-row">
       <DriveLink href={links.day02StartDatasets} label="Day 2 datasets" />
-      <DriveLink href={links.day02StartPackage} label="Day 2 package" secondary />
+      <DriveLink href={links.day02StartPackage} label="Day 2 package" />
     </div>
+
+    <h2>Solution downloads</h2>
+    <p>
+      Solution materials are for instructors or after class. They can include the finished
+      project, joined reference layers, and example exports.
+    </p>
+    <div class="btn-row">
+      <DriveLink href={links.day02SolutionDatasets} label="Solution datasets" secondary />
+      <DriveLink href={links.day02SolutionPackage} label="Solution package" secondary />
+    </div>
+
     <p class="meta"><a href={base}>Back to home</a></p>
   </div>
 </BaseLayout>

@@ -3,15 +3,21 @@ import type { Slide } from '../data/day1-slides';
 
 interface Props {
   slides: Slide[];
+  backHref?: string;
+  backLabel?: string;
 }
 
-const { slides } = Astro.props;
+const {
+  slides,
+  backHref = `${import.meta.env.BASE_URL}day-1/`,
+  backLabel = 'Day 1',
+} = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 
 <div class="slides-shell" data-slide-deck>
   <p class="meta">
-    <a href={`${base}day-1/`}>Day 1</a>
+    <a href={backHref}>{backLabel}</a>
     · Use ← → or the buttons · {slides.length} slides
   </p>
 

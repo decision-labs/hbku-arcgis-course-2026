@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExerciseChecklist from '../../components/ExerciseChecklist.astro';
+import ExerciseSection from '../../components/ExerciseSection.astro';
+import ExerciseStep from '../../components/ExerciseStep.astro';
+import { exerciseStorageKey } from '../../data/exercise-storage';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Day 2 exercises" description="Day 2 join workflow: add zones, add a jobs table, join on ZONE_NO, and export one indicator map.">
+  <div class="wrap exercise-prose">
+    <p class="meta"><a href={`${base}day-2/`}>Day 2</a></p>
+    <h1>Day 2 exercises</h1>
+    <p class="lede">
+      Download the <a href={`${base}day-2/data/`}>Day 2 start package</a>, unzip it, and keep the
+      root folder named <code>Day-02</code>. Paths below are inside that folder
+      (use backslashes in ArcGIS Pro on Windows).
+    </p>
+
+    <div class="stub-note">
+      <strong>Today’s flow.</strong> Join first, then map. The start pack should open with a blank project,
+      not a solved <code>.aprx</code>. The final output is one indicator map and three short policy bullets.
+    </div>
+
+    <div class="stub-note">
+      <strong>Field names for this lab.</strong> The source materials use <code>ZONE_NO</code>,
+      <code>Total_Econ</code>, <code>Private</code>, and <code>Prvt_Pct</code>. Keep those names in the
+      Day 2 pack so the slides, site, and classroom talk match.
+    </div>
+
+    <nav aria-label="Exercise list">
+      <p class="label">On this page</p>
+      <ol class="exercise-toc">
+        <li><a href="#setup">Shared setup</a></li>
+        <li><a href="#lab-a">Lab A: add and join</a></li>
+        <li><a href="#ex1">Exercise 1: add the zone layer</a></li>
+        <li><a href="#ex2">Exercise 2: add the jobs table</a></li>
+        <li><a href="#ex3">Exercise 3: join on <code>ZONE_NO</code></a></li>
+        <li><a href="#ex4">Exercise 4: verify the join</a></li>
+        <li><a href="#lab-b">Lab B: one indicator map</a></li>
+        <li><a href="#ex5">Exercise 5: map a count, then a share</a></li>
+        <li><a href="#ex6">Exercise 6: export one layout</a></li>
+        <li><a href="#ex7">Exercise 7: write three policy bullets</a></li>
+      </ol>
+    </nav>
+
+    <ExerciseChecklist storageKey={exerciseStorageKey(2)}>
+      <ExerciseSection id="setup" title="Shared setup">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d2-setup-1">
+            Download the Day 2 start package from the <a href={`${base}day-2/data/`}>Data page</a>.
+          </ExerciseStep>
+          <ExerciseStep id="d2-setup-2">
+            Unzip wherever you keep course files. The root folder should stay named <code>Day-02</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d2-setup-3">Read <code>Day-02\START-HERE.txt</code>.</ExerciseStep>
+          <ExerciseStep id="d2-setup-4">
+            Open ArcGIS Pro → <strong>New Project</strong> → <strong>Map</strong>. Save it in your workshop folder.
+            Do not begin from a finished Day 2 <code>.aprx</code>.
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <section id="lab-a" class="exercise-lab-banner" aria-labelledby="lab-a-title">
+        <h2 id="lab-a-title">Lab A — add and join</h2>
+        <p>
+          Start when the slides say <strong>Lab A — your turn</strong>. Goal: put the zone polygons and the jobs
+          table in the same map project, then join them on <code>ZONE_NO</code>.
+        </p>
+      </section>
+
+      <ExerciseSection id="ex1" number={1} title="Add the zone layer">
+        <p><strong>Data:</strong> <code>Data\zones\zone-2020.geojson</code></p>
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d2-ex1-1">Map → Add Data → browse to your <code>Day-02</code> folder.</ExerciseStep>
+          <ExerciseStep id="d2-ex1-2">Add <code>Data\zones\zone-2020.geojson</code>.</ExerciseStep>
+          <ExerciseStep id="d2-ex1-3">Zoom to the layer and confirm that the zone layer covers Qatar.</ExerciseStep>
+          <ExerciseStep id="d2-ex1-4">Open the attribute table and find <code>ZONE_NO</code>.</ExerciseStep>
+          <ExerciseStep id="d2-ex1-5">Save the project.</ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex2" number={2} title="Add the jobs table">
+        <p><strong>Data:</strong> <code>Data\tables\jobs-by-zone-2020.csv</code></p>
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d2-ex2-1">Map → Add Data → add <code>Data\tables\jobs-by-zone-2020.csv</code>.</ExerciseStep>
+          <ExerciseStep id="d2-ex2-2">
+            In Contents, find the standalone table and open it. Look for <code>ZONE_NO</code>,
+            <code>Total_Econ</code>, <code>Private</code>, and <code>Prvt_Pct</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex2-3">Check the record count. It should be one row per zone.</ExerciseStep>
+          <ExerciseStep id="d2-ex2-4">
+            Confirm that the year is 2020 and that these are zone values, not block values.
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex3" number={3} title="Join the jobs table to the zones">
+        <p>
+          Use the zone layer from Exercise 1 and the standalone jobs table from Exercise 2.
+          Join on <code>ZONE_NO</code>.
+        </p>
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d2-ex3-1">Right-click the zone layer → <strong>Joins and Relates</strong> → <strong>Add Join</strong>.</ExerciseStep>
+          <ExerciseStep id="d2-ex3-2">Input join field: <code>ZONE_NO</code>.</ExerciseStep>
+          <ExerciseStep id="d2-ex3-3">Join table: <code>jobs-by-zone-2020.csv</code>.</ExerciseStep>
+          <ExerciseStep id="d2-ex3-4">Join table field: <code>ZONE_NO</code>.</ExerciseStep>
+          <ExerciseStep id="d2-ex3-5">Run the join, then keep the joined zone layer selected.</ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex4" number={4} title="Verify the join before you map">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d2-ex4-1">Open the joined zone table.</ExerciseStep>
+          <ExerciseStep id="d2-ex4-2">
+            Scroll to the joined columns and confirm that <code>Total_Econ</code>, <code>Private</code>,
+            and <code>Prvt_Pct</code> are now available on the polygons.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex4-3">Check that the joined layer still has 91 zones.</ExerciseStep>
+          <ExerciseStep id="d2-ex4-4">
+            Spot-check one row. Read one <code>ZONE_NO</code> and its <code>Prvt_Pct</code> value from the table.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex4-5">
+            If most joined cells are blank, stop and re-check year, unit, and join key before you continue.
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <section id="lab-b" class="exercise-lab-banner" aria-labelledby="lab-b-title">
+        <h2 id="lab-b-title">Lab B — one indicator map</h2>
+        <p>
+          Start when the slides say <strong>Lab B — your turn</strong>. Goal: compare a count and a share,
+          then export one layout that answers the hypothesis.
+        </p>
+      </section>
+
+      <ExerciseSection id="ex5" number={5} title="Map a count, then a share">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d2-ex5-1">Right-click the joined zone layer → <strong>Symbology</strong>.</ExerciseStep>
+          <ExerciseStep id="d2-ex5-2">
+            Set <strong>Graduated Colors</strong> on <code>Total_Econ</code>. Normalization: <strong>None</strong>.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex5-3">
+            Look once at the count map. Ask: where is economic activity large?
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex5-4">
+            Change the field to <code>Prvt_Pct</code>. Keep graduated colours. Normalization: <strong>None</strong>.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex5-5">
+            Ask the hypothesis question again. Now the legend is a percent, and the question is about dominance.
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex6" number={6} title="Export one layout">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d2-ex6-1">Insert → New Layout → A4 Landscape.</ExerciseStep>
+          <ExerciseStep id="d2-ex6-2">Add a map frame for the joined zone layer.</ExerciseStep>
+          <ExerciseStep id="d2-ex6-3">Add a legend and rename the heading in plain English.</ExerciseStep>
+          <ExerciseStep id="d2-ex6-4">
+            Title example: <em>Private share of economic activity by zone, Qatar, 2020.</em>
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex6-5">
+            Source line: <code>Source: Qatar Census 2020 / Qatar Atlas.</code>
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex6-6">Share → Export Layout → PDF. Open the PDF and read it once.</ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex7" number={7} title="Write three policy bullets">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d2-ex7-1">One bullet on where <code>Total_Econ</code> is high.</ExerciseStep>
+          <ExerciseStep id="d2-ex7-2">
+            One bullet on what <code>Prvt_Pct</code> changes in the interpretation.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex7-3">
+            One bullet on a limit: 2020 only, zone totals hide within-zone variation, or the pattern does not show cause.
+          </ExerciseStep>
+        </ol>
+        <p>
+          <strong>You are done when</strong> the page names Qatar, names 2020, uses a percent legend for the final map,
+          and includes a plain-language source line.
+        </p>
+      </ExerciseSection>
+
+      <h2>If you see a red exclamation mark</h2>
+      <p>
+        Pro lost the path to a file. Browse again to your unzipped <code>Day-02\Data\</code> folder.
+        Do not switch to the solution package just to repair a path.
+      </p>
+    </ExerciseChecklist>
+  </div>
+</BaseLayout>

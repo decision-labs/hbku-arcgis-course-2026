@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SlideDeck from '../../components/SlideDeck.astro';
+import { day2Slides } from '../../data/day2-slides';
+---
+
+<BaseLayout title="Day 2 slides" description="Day 2 presentation: table joins, counts versus shares, and one indicator map.">
+  <SlideDeck slides={day2Slides} backHref={`${import.meta.env.BASE_URL}day-2/`} backLabel="Day 2" />
+</BaseLayout>

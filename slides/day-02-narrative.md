@@ -4,124 +4,120 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 ---
 
-## Slide 1. 91 zones
+## Slide 1. Join a table to zones
 
-**On the slide:** The economic-sector layer has 91 zones, for 2020. The layer name is `Population_by_Major_Economic_Sectors_by_Zone_2020`.
+**On the slide:** Data wrangling for one policy-readable map. HBKU College of Public Policy. Decision Labs.
 
-**You say:** The layer in Contents has that name. It is already polygons, one per zone. Total_Econ is the count. The fields ending in _Pct are shares.
+**You say:** Today is not a software tour. The task is simple: join one table to zones and export one clean map.
 
-**Visual:** The layer name, as it appears in Contents. No map on this slide.
-
----
-
-## Slide 2. The count
-
-**On the slide:** `Total_Econ` is economic activity in the zone, as a count. `Private` is the private-sector count.
-
-**You say:** The other count columns are Government, Governme_1, Mixed, Diplomatic, Non_Profit, and Household. Governme_1 is government establishment or company. The field name is cut off at ten characters.
-
-**Visual:** The two field names. A sketch of the table header is enough until you have a screenshot.
+**Visual:** Title only.
 
 ---
 
-## Slide 3. Percent fields
+## Slide 2. Today's flow
 
-**On the slide:** `Prvt_Pct`, `Govt_Pct`, `GovEst_Pct`, `Mixed_Pct`, `Diplo_Pct`, `NonPrt_Pct`, `Hsehld_Pct`. The legend for these fields is in percent.
+**On the slide:** Short concepts on joins, counts, and shares. Lab A to add the jobs table and join on `ZONE_NO`. Short concepts on what to map, and what not to claim. Lab B for one indicator map and three policy bullets.
 
-**You say:** The shares are already in the table. Prvt_Pct is the private share. GovEst_Pct is government establishment or company. Govt_Pct is the government share.
+**You say:** The click-paths live on the exercise page. The deliverable is one map and three plain-language bullets.
 
-**Visual:** The seven field names, then the word percent.
-
----
-
-## Slide 4. Total Economy
-
-**On the slide:** Census zones, 2020. The legend is a count. The top class runs to 312,651. The map is `total-economy-by-zone-2020.jpg`.
-
-**You say:** The field is Total_Econ. The legend heading on this page is Total Economy. The darkest class runs from 132,358 to 312,651. Dark colour sits on Doha and on a band north of it. Large zones in the west and south are in the lowest class. The basemap credit is already printed on this page. The census line is separate: Source: Qatar Census 2020, National Planning Council. Zone 57's Total_Econ is 312,651. Point to that zone after you read its label on the map.
-
-**Visual:** The Total Economy map, full Qatar, legend visible.
+**Visual:** Title plus the four-part flow.
 
 ---
 
-## Slide 5. Private, as a count
+## Slide 3. Today's policy question
 
-**On the slide:** Same 91 zones. The legend is the `Private` field. The top class runs to 310,371. The map is `private-count-by-zone-2020.jpg`.
+**On the slide:** Where does private-sector employment dominate by zone? Count answers size. Share answers composition.
 
-**You say:** This page is the private-sector count. The darkest class runs from 138,418 to 310,371. Zone 57's Private value is 310,371. Read the zone label on the map before you point. The private share is Prvt_Pct. That legend is in percent.
+**You say:** Keep the question policy-facing. This is why the final map should be a share, not just a count.
 
-**Visual:** The Private count map, same extent as the previous slide, legend visible.
-
----
-
-## Slide 6. Counts beside shares
-
-**On the slide:** Both charts. The left chart is counts. The right chart is each zone's share, in percent.
-
-**You say:** The left title is Economic Sector Distribution across Qatar's Zones (2020). The vertical axis is a count. The right title is Economic Sector Composition across Qatar's Zones (2020). Each bar runs to 100%. Private is the large share in many zones on the right-hand chart. The right-hand legend spells one sector Governmet. The field in the table is Govt_Pct. The zone numbers on the axis are small. Read a zone's percent from the table.
-
-**Visual:** `sector-counts-by-zone-2020.png` then `sector-shares-by-zone-2020.png`, on one line, so left is counts and right is percent.
+**Visual:** Title and three short lines.
 
 ---
 
-## Slide 7. Zone 57 and zone 21
+## Slide 4. The jobs data starts as a table
 
-**On the slide:** Zone 57, `Prvt_Pct`: about 99.3%. Zone 21, `GovEst_Pct`: about 71%.
+**On the slide:** Rows are zones. Columns are counts and shares by sector. A join brings those columns onto the zone polygons.
 
-**You say:** Prvt_Pct for zone 57 reads about 99.3%. GovEst_Pct for zone 21 reads about 71%. That column is government establishment or company. Govt_Pct for zone 21 is about 0.5%. That column is the government share. The case slide says household activity in zone 61 is 100%. In this table, zone 61 Hsehld_Pct is about 1.4%: 60 household out of Total_Econ 4,261. The row at 100% household is zone 98. Total_Econ there is 4. Quote zone 61 from the cell.
+**You say:** Joining is the key Day 2 habit. Tomorrow depends on this being clear.
 
-**Visual:** The two zone lines. No chart on this slide. The numbers are the table, checked against the case slide.
-
----
-
-## Slide 8. Web Mercator
-
-**On the slide:** Blocks and zones are QND95, in metres. The sector polygons were saved in Web Mercator. Pro draws the layers on top of each other. Do not recalculate area or density on the sector layer. Map the percent fields already in the table.
-
-**You say:** QND95 is the grid on the census layers. Distance on that grid is in metres. The sector file is WGS 1984 Web Mercator Auxiliary Sphere. The shapes line up on screen. Area from the sector polygons is a Web Mercator area. Shape__Are and Shape__Len are on the table. Leave those two fields. Map the percent fields that are already on the table.
-
-**Visual:** The words QND95 and Web Mercator. A screenshot of the layer's coordinate system, once you have it from the project.
+**Visual:** A simple table-to-map sketch if you make one later. For now, text is enough.
 
 ---
 
-## Slide 9. ZONE_NO
+## Slide 5. Join key: `ZONE_NO`
 
-**On the slide:** `ZONE_NO` is the join key. It is numeric on both zone layers. Both layers have 91 rows. `MUNICIPAL_` is one character wide. Do not join on `MUNICIPAL_`.
+**On the slide:** Zone layer: one polygon per zone. Jobs table: one row per zone. Both use `ZONE_NO`.
 
-**You say:** The values in MUNICIPAL_ are a single character, 1 through 8. The sector shapefile is already one polygon per zone.
+**You say:** Say the trap aloud: do not join on municipality. One row per zone matters as much as the matching field name.
 
-**Visual:** The two field names, with the width of MUNICIPAL_ marked as one character.
-
----
-
-## Slide 10. R² = 0.9453
-
-**On the slide:** The case analysis reports this figure for population and economic activity. The chart prints R2 = 0.95. The chart is `population-economic-activity-scatter-2020.jpg`.
-
-**You say:** The x-axis is population in persons. The y-axis is Total Economy. 0.9453 is the figure on the case slide. The chart rounds the label to 0.95. Zones 57, 56, 55, and 71 rank at the top for both population and economic activity in that analysis. The figure is 2020 zone aggregates. It does not show cause.
-
-**Visual:** The scatter chart, with the R2 = 0.95 label visible.
+**Visual:** The field name `ZONE_NO` large on the slide, or a small table header screenshot later.
 
 ---
 
-## Slide 11. 2020 zone aggregates
+## Slide 6. Before you join
 
-**On the slide:**
+**On the slide:** Same year: 2020. Same unit: zones, not blocks. Same key: `ZONE_NO`. No duplicate rows for the same zone.
 
-- The year is 2020.
-- Each number is a zone total.
-- The relationship does not show cause.
+**You say:** These four checks prevent most classroom join errors.
 
-**You say:** These are the limits on that R². A zone total is one number for the whole zone. The line on the chart is a fit to those 91 points.
-
-**Visual:** The three lines. No map on this slide.
+**Visual:** A short checklist.
 
 ---
 
-## Slide 12. Two counts
+## Slide 7. Count or share
 
-**On the slide:** Both maps. Which legend is Total Economy, and which is Private?
+**On the slide:** `Total_Econ` tells you where economic activity is large. `Private` is still a count. `Prvt_Pct` tells you where private-sector work is dominant.
 
-**You say:** In this pair, the left map is Total Economy. The top class runs to 312,651. The right map is Private. The top class runs to 310,371. Both legends are counts. Prvt_Pct is the percent field. Its legend is in percent. Let them say which pattern is which. Then point at a large western zone that is pale on both.
+**You say:** The hypothesis uses dominance, so the final map should be a share. Counts still help with orientation and scale.
 
-**Visual:** Both maps on one line, Total Economy then Private, so left is the total count and right is the private count.
+**Visual:** Field names only, no map needed.
+
+---
+
+## Slide 8. A count map answers a size question
+
+**On the slide:** `total-economy-by-zone-2020.jpg` with the short lines: dark zones on `Total_Econ` have more economic activity, and the legend is a count.
+
+**You say:** Point at Doha and nearby zones. Do not let students stop here if the question is about dominance.
+
+**Visual:** The total economy map, legend visible.
+
+---
+
+## Slide 9. A share map answers a composition question
+
+**On the slide:** `sector-shares-by-zone-2020.png` with the lines: use `Prvt_Pct` for the final hypothesis map, and the legend is in percent.
+
+**You say:** If needed, use zone 57 or zone 21 as a table readout example.
+
+**Visual:** The sector shares chart or percent visual.
+
+---
+
+## Slide 10. What must be on the page
+
+**On the slide:** Title in plain English. Legend in words. Year: 2020. Source: Qatar Census 2020 / Qatar Atlas.
+
+**You say:** One clean page is enough. No extra widgets unless they help a reader.
+
+**Visual:** A four-line checklist.
+
+---
+
+## Slide 11. Lab A — your turn
+
+**On the slide:** Open the Day 2 Exercise page. Add the zones file and the jobs table. Join on `ZONE_NO`. Check that the joined layer still has 91 zones.
+
+**You say:** Walk the room and stop people who map the wrong layer.
+
+**Visual:** Title plus four action lines.
+
+---
+
+## Slide 12. Lab B — your turn
+
+**On the slide:** Map `Prvt_Pct`. Export one A4 layout PDF. Write three bullets: what the count shows, what the share shows, one limit.
+
+**You say:** Close by previewing Day 3: honest maps, rates, classes, layout.
+
+**Visual:** Title plus the three output tasks.

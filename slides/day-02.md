@@ -3,163 +3,149 @@ footer: HBKU College of Public Policy
 slidenumbers: true
 autoscale: true
 
-## 91 zones
+## Join a table to zones
 
-The economic-sector layer has 91 zones, for 2020.
+Data wrangling for one policy-readable map.
 
-`Population_by_Major_Economic_Sectors_by_Zone_2020`
+HBKU College of Public Policy · Decision Labs
 
-^ The layer in Contents has that name. It is already polygons, one per zone.
-^ Total_Econ is the count. The fields ending in _Pct are shares.
-
----
-
-## The count
-
-`Total_Econ` is economic activity in the zone, as a count.
-
-`Private` is the private-sector count.
-
-^ The other count columns are Government, Governme_1, Mixed, Diplomatic, Non_Profit, and Household.
-^ Governme_1 is government establishment or company. The field name is cut off at ten characters.
+^ Today is not a software tour.
+^ The task is simple: join one table to zones and export one clean map.
 
 ---
 
-## Percent fields
+## Today's flow
 
-`Prvt_Pct`, `Govt_Pct`, `GovEst_Pct`, `Mixed_Pct`, `Diplo_Pct`, `NonPrt_Pct`, `Hsehld_Pct`.
+1. Short concepts: join keys, counts, shares
+2. Lab A: add the jobs table, then join on `ZONE_NO`
+3. Short concepts: what to map, and what not to claim
+4. Lab B: one indicator map and three policy bullets
 
-The legend for these fields is in percent.
+^ The click-paths live on the exercise page.
+^ The deliverable is one map and three plain-language bullets.
 
-^ The shares are already in the table.
-^ Prvt_Pct is the private share.
-^ GovEst_Pct is government establishment or company.
-^ Govt_Pct is the government share.
+---
+
+## Today's policy question
+
+Where does private-sector employment dominate by zone?
+
+Count answers size.
+
+Share answers composition.
+
+^ Keep the question policy-facing.
+^ This is why the final map should be a share, not just a count.
+
+---
+
+## The jobs data starts as a table
+
+Rows are zones.
+
+Columns are counts and shares by sector.
+
+A join brings those columns onto the zone polygons.
+
+^ Joining is the key Day 2 habit.
+^ Tomorrow depends on this being clear.
+
+---
+
+## Join key: `ZONE_NO`
+
+Zone layer: one polygon per zone.
+
+Jobs table: one row per zone.
+
+Both use `ZONE_NO`.
+
+^ Say the trap aloud: do not join on municipality.
+^ One row per zone matters as much as the matching field name.
+
+---
+
+## Before you join
+
+- Same year: 2020
+- Same unit: zones, not blocks
+- Same key: `ZONE_NO`
+- No duplicate rows for the same zone
+
+^ These four checks prevent most classroom join errors.
+
+---
+
+## Count or share
+
+`Total_Econ` tells you where economic activity is large.
+
+`Private` is still a count.
+
+`Prvt_Pct` tells you where private-sector work is dominant.
+
+^ The hypothesis uses dominance, so the final map should be a share.
+^ Counts still help with orientation and scale.
 
 ---
 
 ![left fit](day-02/total-economy-by-zone-2020.jpg)
 
-## Total Economy
+## A count map answers a size question
 
-Census zones, 2020. The legend is a count.
+Dark zones on `Total_Econ` have more economic activity.
 
-The top class runs to 312,651.
+The legend is a count, not a percentage.
 
-^ The field is Total_Econ. The legend heading on this page is Total Economy.
-^ The darkest class runs from 132,358 to 312,651.
-^ Dark colour sits on Doha and on a band north of it. Large zones in the west and south are in the lowest class.
-^ The basemap credit is already printed on this page. The census line is separate: Source: Qatar Census 2020, National Planning Council.
-^ Zone 57's Total_Econ is 312,651. Point to that zone after you read its label on the map.
+^ Point at Doha and nearby zones.
+^ Do not let students stop here if the question is about dominance.
 
 ---
 
-![left fit](day-02/private-count-by-zone-2020.jpg)
+![left fit](day-02/sector-shares-by-zone-2020.png)
 
-## Private, as a count
+## A share map answers a composition question
 
-Same 91 zones. The legend is the `Private` field.
+Use `Prvt_Pct` for the final hypothesis map.
 
-The top class runs to 310,371.
+The legend is in percent.
 
-^ This page is the private-sector count.
-^ The darkest class runs from 138,418 to 310,371.
-^ Zone 57's Private value is 310,371. Read the zone label on the map before you point.
-^ The private share is Prvt_Pct. That legend is in percent.
+^ If needed, use zone 57 or zone 21 as a table readout example.
 
 ---
 
-## Counts beside shares
+## What must be on the page
 
-![inline fill](day-02/sector-counts-by-zone-2020.png)![inline fill](day-02/sector-shares-by-zone-2020.png)
+- Title in plain English
+- Legend in words
+- Year: 2020
+- Source: Qatar Census 2020 / Qatar Atlas
 
-The left chart is counts. The right chart is each zone's share, in percent.
-
-^ The left title is Economic Sector Distribution across Qatar's Zones (2020). The vertical axis is a count.
-^ The right title is Economic Sector Composition across Qatar's Zones (2020). Each bar runs to 100%.
-^ Private is the large share in many zones on the right-hand chart.
-^ The right-hand legend spells one sector Governmet. The field in the table is Govt_Pct.
-^ The zone numbers on the axis are small. Read a zone's percent from the table.
+^ One clean page is enough.
+^ No extra widgets unless they help a reader.
 
 ---
 
-## Zone 57 and zone 21
+## Lab A — your turn
 
-Zone 57, `Prvt_Pct`: about 99.3%.
+Open the Day 2 Exercise page.
 
-Zone 21, `GovEst_Pct`: about 71%.
+Add the zones file and the jobs table.
 
-^ Prvt_Pct for zone 57 reads about 99.3%.
-^ GovEst_Pct for zone 21 reads about 71%. That column is government establishment or company.
-^ Govt_Pct for zone 21 is about 0.5%. That column is the government share.
-^ The case slide says household activity in zone 61 is 100%. In this table, zone 61 Hsehld_Pct is about 1.4%: 60 household out of Total_Econ 4,261.
-^ The row at 100% household is zone 98. Total_Econ there is 4.
-^ Quote zone 61 from the cell.
+Join on `ZONE_NO`.
 
----
+Check that the joined layer still has 91 zones.
 
-## Web Mercator
-
-Blocks and zones are QND95, in metres.
-
-The sector polygons were saved in Web Mercator. Pro draws the layers on top of each other.
-
-Do not recalculate area or density on the sector layer. Map the percent fields already in the table.
-
-^ QND95 is the grid on the census layers. Distance on that grid is in metres.
-^ The sector file is WGS 1984 Web Mercator Auxiliary Sphere.
-^ The shapes line up on screen. Area from the sector polygons is a Web Mercator area.
-^ Shape__Are and Shape__Len are on the table. Leave those two fields.
-^ Map the percent fields that are already on the table.
+^ Walk the room and stop people who map the wrong layer.
 
 ---
 
-## ZONE_NO
+## Lab B — your turn
 
-`ZONE_NO` is the join key. It is numeric on both zone layers. Both layers have 91 rows.
+Map `Prvt_Pct`.
 
-`MUNICIPAL_` is one character wide. Do not join on `MUNICIPAL_`.
+Export one A4 layout PDF.
 
-^ The values in MUNICIPAL_ are a single character, 1 through 8.
-^ The sector shapefile is already one polygon per zone.
+Write three bullets: what the count shows, what the share shows, one limit.
 
----
-
-![left fit](day-02/population-economic-activity-scatter-2020.jpg)
-
-## R² = 0.9453
-
-The case analysis reports this figure for population and economic activity.
-
-The chart prints R2 = 0.95.
-
-^ The x-axis is population in persons. The y-axis is Total Economy.
-^ 0.9453 is the figure on the case slide. The chart rounds the label to 0.95.
-^ Zones 57, 56, 55, and 71 rank at the top for both population and economic activity in that analysis.
-^ The figure is 2020 zone aggregates. It does not show cause.
-
----
-
-## 2020 zone aggregates
-
-- The year is 2020.
-- Each number is a zone total.
-- The relationship does not show cause.
-
-^ These are the limits on that R².
-^ A zone total is one number for the whole zone.
-^ The line on the chart is a fit to those 91 points.
-
----
-
-## Two counts
-
-![inline fill](day-02/total-economy-by-zone-2020.jpg)![inline fill](day-02/private-count-by-zone-2020.jpg)
-
-Which legend is Total Economy, and which is Private?
-
-^ In this pair, the left map is Total Economy. The top class runs to 312,651.
-^ The right map is Private. The top class runs to 310,371.
-^ Both legends are counts.
-^ Prvt_Pct is the percent field. Its legend is in percent.
-^ Let them say which pattern is which. Then point at a large western zone that is pale on both.
+^ Close by previewing Day 3: honest maps, rates, classes, layout.

@@ -1,0 +1,180 @@
+import type { Slide } from './day1-slides';
+
+/**
+ * Day 2 participant deck.
+ * Coarse pacing: short concepts -> Lab A (inspect and join) -> short map claims -> Lab B.
+ * Click-path detail stays on the exercise page.
+ */
+export const day2Slides: Slide[] = [
+  {
+    id: 'title',
+    title: 'Join a table to zones',
+    body: [
+      'Day 2: data wrangling for one policy-readable map.',
+      'HBKU College of Public Policy · Decision Labs',
+    ],
+    image: {
+      src: 'slides/day-02/total-economy-by-zone-2020.jpg',
+      alt: 'Total economic activity by zone, Qatar, 2020',
+      caption:
+        'A zone map can answer a policy question only after the right numbers sit on the right polygons.',
+    },
+    notes: [
+      'Today is not a software tour.',
+      'The task is simple: join one table to zones and export one clean map.',
+    ],
+  },
+  {
+    id: 'day-flow',
+    title: 'Today’s flow',
+    emphasis: 'title',
+    body: [
+      '1. Short concepts: table joins, keys, counts, shares',
+      '2. Lab A: inspect the files and join the jobs table to zones',
+      '3. Short concepts: what to map, and what not to claim',
+      '4. Lab B: one indicator map and three policy bullets',
+    ],
+    notes: [
+      'The click-paths live on the Exercise page.',
+      'The deliverable is one map and three plain-language sentences.',
+    ],
+  },
+  {
+    id: 'policy-question',
+    title: 'Today’s policy question',
+    body: [
+      'Where does private-sector employment dominate by zone?',
+      'A count answers size.',
+      'A share answers composition.',
+    ],
+    notes: [
+      'This keeps the hypothesis tied to a policy reading, not just a field name.',
+    ],
+  },
+  {
+    id: 'table-not-layer',
+    title: 'The jobs data starts as a table',
+    body: [
+      'Rows are zones.',
+      'Columns are counts and shares by sector.',
+      'A join brings those columns onto the zone polygons.',
+    ],
+    notes: [
+      'Joining is the key Day 2 habit.',
+      'Tomorrow depends on this being clear.',
+    ],
+  },
+  {
+    id: 'join-key',
+    title: 'Join key: `ZONE_NO`',
+    body: [
+      'Zone layer: one polygon per zone.',
+      'Jobs table: one row per zone.',
+      'Both use `ZONE_NO`.',
+    ],
+    notes: [
+      'Say the trap aloud: do not join on municipality.',
+      'One row per zone matters as much as the matching field name.',
+    ],
+  },
+  {
+    id: 'checks-before-join',
+    title: 'Before you join',
+    body: [
+      'Same year: 2020.',
+      'Same unit: zones, not blocks.',
+      'Same key: `ZONE_NO`.',
+      'No duplicate rows for the same zone.',
+    ],
+    notes: [
+      'These four checks prevent most classroom join errors.',
+    ],
+  },
+  {
+    id: 'count-share',
+    title: 'Count or share',
+    body: [
+      '`Total_Econ` tells you where economic activity is large.',
+      '`Private` is still a count.',
+      '`Prvt_Pct` tells you where private-sector work is dominant.',
+    ],
+    notes: [
+      'The hypothesis uses dominance, so the final map should be a share.',
+      'Counts still help with orientation and scale.',
+    ],
+  },
+  {
+    id: 'count-map',
+    title: 'A count map answers a size question',
+    body: [
+      'Dark zones on `Total_Econ` have more economic activity.',
+      'The legend is a count, not a percentage.',
+    ],
+    image: {
+      src: 'slides/day-02/total-economy-by-zone-2020.jpg',
+      alt: 'Total economic activity by zone, Qatar, 2020',
+      caption: 'Use this first, then switch to the share field for the final map.',
+    },
+    notes: [
+      'Point at Doha and nearby zones.',
+      'Do not let students stop here if the question is about dominance.',
+    ],
+  },
+  {
+    id: 'share-map',
+    title: 'A share map answers a composition question',
+    body: [
+      'Use `Prvt_Pct` for the final hypothesis map.',
+      'The legend is in percent.',
+    ],
+    image: {
+      src: 'slides/day-02/sector-shares-by-zone-2020.png',
+      alt: 'Sector shares by zone, Qatar, 2020',
+      caption: 'A share shows composition, not total size.',
+    },
+    notes: [
+      'If needed, use zone 57 or zone 21 as a table readout example.',
+    ],
+  },
+  {
+    id: 'output-checklist',
+    title: 'What must be on the page',
+    body: [
+      'Title in plain English',
+      'Legend in words',
+      'Year: 2020',
+      'Source: Qatar Census 2020 / Qatar Atlas',
+    ],
+    notes: [
+      'One clean page is enough.',
+      'No extra widgets unless they help a reader.',
+    ],
+  },
+  {
+    id: 'lab-a',
+    title: 'Lab A — your turn',
+    emphasis: 'title',
+    body: [
+      'Open the Day 2 Exercise page.',
+      'Add the zones file and the jobs table.',
+      'Join on `ZONE_NO`.',
+      'Check that the joined layer still has 91 zones.',
+    ],
+    notes: [
+      'Walk the room and stop people who map the wrong layer.',
+    ],
+  },
+  {
+    id: 'lab-b',
+    title: 'Lab B — your turn',
+    emphasis: 'title',
+    body: [
+      'Map `Prvt_Pct`.',
+      'Export one A4 layout PDF.',
+      'Write three bullets: what the count shows, what the share shows, one limit.',
+    ],
+    notes: [
+      'Close by previewing Day 3: honest maps, rates, classes, layout.',
+    ],
+  },
+];

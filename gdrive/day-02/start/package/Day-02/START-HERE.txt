@@ -1,0 +1,12 @@
+Day 2 start package: join one jobs table to one zone layer.
+
+1. Unzip this package wherever you keep course files. Keep the root folder named Day-02.
+2. Open ArcGIS Pro and create a new blank map project.
+3. Add Data\zones\zone-2020.geojson.
+4. Add Data\tables\jobs-by-zone-2020.csv.
+5. Join on ZONE_NO.
+6. Map Prvt_Pct, export one layout PDF, and write three short policy bullets.
+
+Do not start from a finished .aprx.
+Do not rely on D: paths.
+Use the Day 2 Exercise page for the numbered steps.
