@@ -1,12 +1,17 @@
 Day 2 start package: join one jobs table to one zone layer.
 
 1. Unzip this package wherever you keep course files. Keep the root folder named Day-02.
-2. Open ArcGIS Pro and create a new blank map project.
-3. Add Data\zones\zone-2020.geojson.
-4. Add Data\tables\jobs-by-zone-2020.csv.
-5. Join on ZONE_NO.
-6. Map Prvt_Pct, export one layout PDF, and write three short policy bullets.
+2. Read the Day 2 Exercise page for the numbered steps.
+3. Open ArcGIS Pro and create a new blank map project.
+4. Add Data\\zones\\zone-2020.geojson.
+5. Add Data\\tables\\jobs-by-zone-2020.csv.
+6. Join on ZONE_NO.
+7. Map Prvt_Pct, export one layout PDF, and write three short policy bullets.
+
+Checks before you map:
+- The zone layer is QND95 / EPSG:2932.
+- The jobs table has 91 rows.
+- The joined layer should still show 91 zones.
 
 Do not start from a finished .aprx.
 Do not rely on D: paths.
-Use the Day 2 Exercise page for the numbered steps.

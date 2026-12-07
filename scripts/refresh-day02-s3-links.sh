@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Regenerate 7-day presigned GET URLs for Day 2 course zips in S3 and patch site/src/data/drive-links.json.
+# Requires: aws CLI, default profile (or set AWS_PROFILE), jq
+set -euo pipefail
+
+BUCKET="${HBKU_DAY02_BUCKET:-hbku-arcgis-course-2026-day01-202612}"
+EXPIRES="${HBKU_PRESIGN_EXPIRES:-604800}" # max 7 days for IAM user credentials (SigV4)
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+LINKS="$ROOT/site/src/data/drive-links.json"
+
+presign() {
+  aws s3 presign "s3://$BUCKET/$1" --expires-in "$EXPIRES"
+}
+
+day02StartDatasets=$(presign day-02/start/day-02-start-datasets.zip)
+day02StartPackage=$(presign day-02/start/day-02-start-package.zip)
+day02SolutionDatasets=$(presign day-02/solution/day-02-solution-datasets.zip)
+day02SolutionPackage=$(presign day-02/solution/day-02-solution-package.zip)
+
+jq \
+  --arg day02StartDatasets "$day02StartDatasets" \
+  --arg day02StartPackage "$day02StartPackage" \
+  --arg day02SolutionDatasets "$day02SolutionDatasets" \
+  --arg day02SolutionPackage "$day02SolutionPackage" \
+  '.day02StartDatasets = $day02StartDatasets
+   | .day02StartPackage = $day02StartPackage
+   | .day02SolutionDatasets = $day02SolutionDatasets
+   | .day02SolutionPackage = $day02SolutionPackage' \
+  "$LINKS" > "${LINKS}.tmp" && mv "${LINKS}.tmp" "$LINKS"
+
+echo "Updated $LINKS (expires in ${EXPIRES}s / ~$((EXPIRES / 86400)) days)."
+echo "Bucket: s3://$BUCKET/day-02/{start,solution}/"

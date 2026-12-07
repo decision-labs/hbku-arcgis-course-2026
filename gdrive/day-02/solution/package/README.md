@@ -1,4 +1,4 @@
-# Day 2 — solution package
+# Day 2 - solution package
 
 Instructor / after-class reference package.
 
@@ -8,15 +8,26 @@ Site link key: `day02SolutionPackage`
 
 ```
 Day-02/
+  Data/
+    zones/zone-2020.geojson
+    tables/jobs-by-zone-2020.csv
+    02_Economic_Data/...
+    03-Zone/Zone/...
   Exercise-02/
-    Qatar_Jobs_By_Zone_2020.aprx
-    private-share-by-zone-2020.pdf
-    private-share-by-zone-2020.jpg
-    total-economy-by-zone-2020.jpg
+    README.txt
+    zone-2020-with-jobs.geojson
+  Exercise 01 – Population Analysis/
+    Population Analysis/Population Analysis.gdb/
+  Exercise 02 – Economic Activity Analysis and Relationship/
+    Exercise 02 – Economic Activity Analysis/
+      Exercise 02 – Economic Activity Analysis.aprx
+      *.jpg
+      Exercise 02 – Economic Activity Analysis.gdb/
 ```
 
 ## Notes
 
-- The solution package can include a finished `.aprx`.
-- It can also include example exports and a joined reference layer.
+- The clean Day 2 participant-style data lives under `Data/zones` and `Data/tables`.
+- The original Exercise 2 `.aprx` is preserved under its archive-style folder so its **relative paths still work**.
+- A joined QND95 GeoJSON reference layer also ships in `Exercise-02/zone-2020-with-jobs.geojson`.
 - Do not hand this to participants as the starting state for the lab.

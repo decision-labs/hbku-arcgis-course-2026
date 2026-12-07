@@ -29,6 +29,8 @@ gdrive/**/*.sbn
 gdrive/**/*.sbx
 gdrive/**/*.cpg
 gdrive/**/*.prj
+gdrive/**/*.csv
+gdrive/**/*.xml
 gdrive/**/*.geojson
 gdrive/**/*.aprx
 gdrive/**/*.jpg

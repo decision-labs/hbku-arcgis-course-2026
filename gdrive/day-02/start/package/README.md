@@ -1,4 +1,4 @@
-# Day 2: start package
+# Day 2 - start package
 
 Full participant folder for the join workflow. Unzip anywhere you like; keep the root
 folder named **Day-02**.
@@ -19,8 +19,8 @@ Day-02/
 
 1. Read `Day-02/START-HERE.txt`.
 2. Open ArcGIS Pro and create a **new blank** map project.
-3. Add `Data\zones\zone-2020.geojson`.
-4. Add `Data\tables\jobs-by-zone-2020.csv`.
+3. Add `Data\\zones\\zone-2020.geojson`.
+4. Add `Data\\tables\\jobs-by-zone-2020.csv`.
 5. Join on `ZONE_NO`, then map `Prvt_Pct`.
 
 ## Intentionally excluded
@@ -28,10 +28,11 @@ Day-02/
 - Any finished `.aprx`
 - Any prejoined zone layer
 - Any `D:` drive path assumptions
-- Any solved density field on the participant zone layer
+- The solved `POP_DENS` / density field from the archive zone layer
 
-## CRS / fields
+## Notes
 
-Use QND95 where distance matters later in the week. Keep the Day 2 field names consistent with
-class materials: `ZONE_NO`, `Total_Econ`, `Private`, `Prvt_Pct`, `Govt_Pct`, `GovEst_Pct`,
-`Mixed_Pct`, `Diplo_Pct`, `NonPrt_Pct`, `Hsehld_Pct`.
+- Zone geometry is **QND95 (EPSG:2932)** and matches the class map projection.
+- The jobs file is a standalone CSV exported from the archive's economic layer so the join is real,
+  but the geometry from that Web Mercator source is not shipped in the participant pack.
+- Join expectation: **91 zones** on the map and **91 rows** in the jobs table.
