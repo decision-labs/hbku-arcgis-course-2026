@@ -74,22 +74,30 @@ Choose one field. On the census blocks, use `Population`. On the zones, use `Den
 ![Symbology pane Graduated Colors: Field dropdown with Population hovered](../site/public/slides/day-01/ui/symbology-field-population.png)
 
 7. Set Normalization to None.
-8. Open the Color scheme menu and click a ramp that runs from light to dark.
-9. Look at the map. If the dark colours sit on the small numbers, open the Color scheme menu again and click the reverse control at the bottom of that menu.
+8. Set **Method** to **Quantile**.
+9. Set **Classes** to **9** (blocks).
+10. Open the Color scheme menu and click a light-to-dark sequential ramp (tan → purple works).
+11. Look at the map. If the dark colours sit on the small numbers, open the Color scheme menu again and click the reverse control at the bottom of that menu.
+12. Check your blocks setup against this finished pane (Graduated Colors, Population, None, Quantile, 9 classes):
+
+![Finished Symbology for census-blocks-2020: Graduated Colors, Population, Quantile, 9 classes](../site/public/slides/day-01/ui/symbology-graduated-population-result.png)
 
 ![Population by zone, Qatar, 2020](../slides/day-01/population-distribution-by-zone-2020.jpg)
 
 ![Population density by zone, Qatar, 2020](../slides/day-01/population-density-by-zone-2020.jpg)
 
-10. Click Save on the quick access bar at the top left of the window.
+13. Click Save on the quick access bar at the top left of the window.
 
 ## Make your own page
 
 Do not rely on a finished layout from a solution project. Build a new page for your map.
 
-1. Click the Insert tab.
-2. Click New Layout.
-3. In the gallery, click A4 Landscape.
+1. Click the **Insert** tab.
+2. Click **New Layout**.
+3. In the gallery, click **A4 Landscape** (Letter Landscape is fine if that is what you see).
+
+![Insert tab: New Layout gallery with ANSI Portrait and Landscape sizes](../site/public/slides/day-01/ui/insert-new-layout.png)
+
 4. On the Insert tab, click Map Frame.
 5. Click the map that contains the layer you coloured.
 6. Drag a large rectangle on the page, and leave a margin around it.

@@ -17,6 +17,8 @@ const mapPropertiesCrsCue = `${uiBase}/map-properties-crs.png`;
 const symbologyRightClickCue = `${uiBase}/symbology-right-click.png`;
 const symbologyGraduatedColorsCue = `${uiBase}/symbology-graduated-colors.png`;
 const symbologyFieldPopulationCue = `${uiBase}/symbology-field-population.png`;
+const symbologyGraduatedPopulationResultCue = `${uiBase}/symbology-graduated-population-result.png`;
+const insertNewLayoutCue = `${uiBase}/insert-new-layout.png`;
 ---
 
 <BaseLayout title="Day 1 exercises" description="Numbered Day 1 exercise steps with Qatar data paths.">
@@ -405,7 +407,6 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
             For blocks, choose <code>Population</code>.
             For zones, choose <code>Dens_2020</code> (shapefile) or <code>Density_2020</code> (FGDB).
             Set Normalization to <strong>None</strong>.
-            Light-to-dark ramp; reverse if dark colours sit on the small numbers.
             <img
               class="ui-shot ui-shot-map"
               src={symbologyFieldPopulationCue}
@@ -414,8 +415,32 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
               height="640"
             />
           </ExerciseStep>
+          <ExerciseStep id="d1-lab-5d">
+            Set <strong>Method</strong> to <strong>Quantile</strong>.
+            Set <strong>Classes</strong> to <strong>9</strong> (blocks).
+            Pick a light-to-dark sequential ramp (tan → purple works); reverse if dark colours sit on the small numbers.
+            Aim for this finished blocks setup:
+            <img
+              class="ui-shot ui-shot-map"
+              src={symbologyGraduatedPopulationResultCue}
+              alt="Finished Symbology for census-blocks-2020: Graduated Colors, Population, Normalization None, Quantile, 9 classes, tan-to-purple ramp"
+              width="1024"
+              height="640"
+            />
+          </ExerciseStep>
           <ExerciseStep id="d1-lab-6">Save the project.</ExerciseStep>
-          <ExerciseStep id="d1-lab-7">Insert → New Layout → A4 Landscape → Map Frame → Legend → title and source text.</ExerciseStep>
+          <ExerciseStep id="d1-lab-7">
+            Click the <strong>Insert</strong> tab → <strong>New Layout</strong>.
+            Pick a landscape page (prefer <strong>A4 Landscape</strong>; Letter Landscape is fine if that is what you see).
+            Then add Map Frame → Legend → title and source text.
+            <img
+              class="ui-shot ui-shot-map"
+              src={insertNewLayoutCue}
+              alt="Insert tab: New Layout gallery open with ANSI Portrait and Landscape page sizes"
+              width="1024"
+              height="624"
+            />
+          </ExerciseStep>
           <ExerciseStep id="d1-lab-8">
             Title example (blocks): <em>Census blocks, population, Qatar, 2020.</em>
             Zones: <em>Zones, population density, Qatar, 2020.</em>
