@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DriveLink from '../../components/DriveLink.astro';
+import HypothesisCallout from '../../components/HypothesisCallout.astro';
 import links from '../../data/drive-links.json';
 import { chatLabel, chatUrl, courseUrl, shortCourseUrl, teachingAssistantName } from '../../data/site';
 
@@ -11,9 +12,10 @@ const base = import.meta.env.BASE_URL;
   <div class="wrap">
     <p class="label">Wednesday, 10:00–14:00</p>
     <h1>Day 2 — Join a table to zones</h1>
+    <HypothesisCallout text="Private-sector jobs dominate in some zones." />
     <p class="lede">
-      Hypothesis: private-sector jobs dominate in some zones. Today’s habit is a clean
-      <code>ZONE_NO</code> join, then one readable indicator map.
+      Today’s learning outcome is to complete a <code>ZONE_NO</code> join and map one indicator
+      for analysis.
     </p>
 
     <h2>Today’s flow</h2>

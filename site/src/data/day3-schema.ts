@@ -13,6 +13,14 @@ export const day3SchemaAcronyms: SchemaAcronym[] = [
     term: 'QND95',
     meaning: 'Qatar National Datum 1995 / Qatar National Grid (EPSG:2932), metres.',
   },
+  {
+    term: 'ORS',
+    meaning: 'OpenRouteService — OSM-based routing / isochrone API (no ArcGIS Network Analyst needed).',
+  },
+  {
+    term: 'Isochrone',
+    meaning: 'Polygon of places reachable within a set travel time on the road network.',
+  },
 ];
 
 const facilityFields: SchemaField[] = [
@@ -87,6 +95,16 @@ export const day3SchemaLayers: SchemaLayer[] = [
     summary: '91 polygons in QND95. Context only for Day 3; not required for the buffer.',
     fields: zoneFields,
   },
+  {
+    title: 'Stretch: HMC 15-minute drive isochrones (optional)',
+    path: 'Data\\isochrones\\hmc-15min-drive-isochrones.gpkg',
+    summary:
+      'Optional stretch only — not required for the Day 3 PDF. Drive-time polygons from the 15 HMC points (OpenRouteService driving-car, 900 seconds), reprojected to QND95. Compare with the 5 km Euclidean buffer; do not replace it. Also ships a dissolved union layer when present.',
+    fields: [
+      { name: 'HC_NAME / HC_KEY', meaning: 'Hospital identity carried from hmc.shp when per-facility polygons are present.' },
+      { name: 'value / range', meaning: 'Travel-time range in seconds (900 = 15 minutes).' },
+    ],
+  },
 ];
 
 export const day3SchemaNotes: string[] = [
@@ -94,7 +112,9 @@ export const day3SchemaNotes: string[] = [
   'Necessary for the exercise: healthcare-facilities.shp (or the .gpkg) plus the census blocks. phcc.shp and hmc.shp are optional extras.',
   'Agency totals for teaching: 27 PHCC + 15 HMC = 42. Facility_T on the combined layer is a classroom label and may not match those separate-file counts one-for-one.',
   'Lab fields are marked lab. You mainly need facility points plus Population on blocks.',
-  '5 km is straight-line map distance in QND95 metres, not road distance or travel time.',
+  '5 km is straight-line map distance in QND95 metres.',
+  'For travel-time access, see the optional stretch isochrones layer or the live ORS section on the exercise page.',
   'These 42 facilities may not include every public or private clinic in Qatar.',
   'Shapefile names truncate long source fields (for example HC_SHORT_N, ZONE_, MUNICIPALI).',
+  'Stretch isochrones: optional drive-time polygons from the 15 HMC hospitals (OpenRouteService, 900 seconds). Compare with the 5 km buffer. ORS uses static OSM speeds. Regenerate with scripts/fetch-hmc-isochrones-ors.py and an ORS free key, or try QGIS / ArcGIS Online services.',
 ];

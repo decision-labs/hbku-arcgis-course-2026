@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DriveLink from '../../components/DriveLink.astro';
+import OrsIsochroneStretch from '../../components/OrsIsochroneStretch.astro';
 import SchemaGuide from '../../components/SchemaGuide.astro';
 import links from '../../data/drive-links.json';
 import {
@@ -41,6 +42,11 @@ const base = import.meta.env.BASE_URL;
       <li><strong>Blocks:</strong> <code>Data\blocks\census-blocks-2020.shp</code> (Qatar Census 2020)</li>
       <li><strong>Optional context:</strong> <code>Data\zones\zone-2020.shp</code></li>
       <li><strong>Distance rule:</strong> 5 km is straight-line distance in QND95 (<code>EPSG:2932</code>)</li>
+      <li>
+        <strong>Optional stretch (not required):</strong>
+        <code>Data\isochrones\</code> — 15-minute HMC drive-time isochrones when present in the pack.
+        Compare with the 5 km buffer; do not replace the required lab.
+      </li>
     </ul>
     <p>
       The start pack excludes the finished outside-blocks layer, the finished buffer layer,
@@ -102,6 +108,29 @@ const base = import.meta.env.BASE_URL;
       labelled <code>Day-04</code>. On this site it stays published as <strong>Day 3</strong>, so
       the site sequence remains consistent with the earlier healthcare pages already in use.
     </div>
+
+    <section id="stretch-isochrones" class="laws-cheatsheet stretch-banner" aria-labelledby="stretch-data-title">
+      <p class="label">Optional stretch — not required for the Day 3 PDF or memo points</p>
+      <h2 id="stretch-data-title">Stretch: 15-minute drive isochrones</h2>
+      <p>
+        A <strong>drive-time isochrone</strong> is a polygon of places reachable within a set travel
+        time on the road network (here: 15 minutes by car from the 15 HMC hospitals). It is not a
+        circle. The required 5 km buffer is straight-line map distance; drive-time follows roads and
+        is usually more realistic for “who can get there,” though ORS still uses static OSM speeds
+        (not live traffic or capacity).
+      </p>
+      <p>
+        You do <strong>not</strong> need ArcGIS Network Analyst. Generate with
+        <a href="https://openrouteservice.org/" target="_blank" rel="noopener noreferrer">OpenRouteService</a>
+        (<code>driving-car</code>, 900 seconds), the course script
+        <code>scripts/fetch-hmc-isochrones-ors.py</code>, or QGIS / ArcGIS Online alternatives.
+        Pack path when present: <code>Data\isochrones\hmc-15min-drive-isochrones.gpkg</code>.
+      </p>
+      <OrsIsochroneStretch
+        hospitalsUrl={`${base}data/day-03/hmc-hospitals.geojson`}
+        precomputedUrl={`${base}data/day-03/hmc-15min-drive-isochrones.geojson`}
+      />
+    </section>
 
     <h2>Solution (instructor / after class)</h2>
     <p>

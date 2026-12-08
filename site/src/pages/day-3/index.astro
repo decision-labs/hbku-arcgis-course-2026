@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DriveLink from '../../components/DriveLink.astro';
+import HypothesisCallout from '../../components/HypothesisCallout.astro';
 import links from '../../data/drive-links.json';
 import { chatLabel, chatUrl, courseUrl, shortCourseUrl, teachingAssistantName } from '../../data/site';
 
@@ -11,10 +12,9 @@ const base = import.meta.env.BASE_URL;
   <div class="wrap">
     <p class="label">Thursday, 10:00–14:00</p>
     <h1>Day 3 — Who is outside 5 km of healthcare</h1>
+    <HypothesisCallout text="Some people live outside 5 km of a mapped PHCC or HMC facility." />
     <p class="lede">
-      Hypothesis: some people live outside 5 km of a mapped PHCC or HMC facility.
-      Today&apos;s habit is straight-line distance, then a map page that says clearly what that
-      distance does and does not mean.
+      Today&apos;s learning outcome is a clear 5 km buffer map, then three short findings a reader can use.
     </p>
 
     <h2>Today&apos;s flow</h2>
@@ -22,7 +22,7 @@ const base = import.meta.env.BASE_URL;
       <li>Short concepts: mapped facilities, straight-line distance, and area-weighted blocks</li>
       <li><strong>Lab A:</strong> add facilities and blocks, then build a 5 km buffer</li>
       <li>Short concepts: what the map can say, and what it cannot say</li>
-      <li><strong>Lab B:</strong> map the blocks outside 5 km, export one layout, write three policy bullets</li>
+      <li><strong>Lab B:</strong> map the blocks outside 5 km, export one layout, write three short memo points</li>
     </ol>
 
     <ul class="clean">

@@ -1,0 +1,12 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<aside class="hypothesis-callout" aria-label="Hypothesis">
+  <p class="hypothesis-callout-label">Hypothesis</p>
+  <p class="hypothesis-callout-text">{text}</p>
+</aside>

@@ -14,6 +14,7 @@ Site link key: `day03StartDatasets`
 | `facilities/healthcare-facilities.gpkg` | GeoPackage | 42 | QND95 | Optional |
 | `blocks/census-blocks-2020.shp` | Shapefile | 6,704 | QND95 | Census 2020 blocks / population |
 | `zones/zone-2020.shp` | Shapefile | 91 | QND95 | Optional zone context |
+| `isochrones/` | GeoPackage | — | QND95 | **Optional stretch** — 15-min HMC drive isochrones (when generated) |
 
 ## Provenance
 
@@ -21,6 +22,12 @@ Site link key: `day03StartDatasets`
 - HMC: https://services.gisqatar.org.qa/server/rest/services/Vector/PHCC/MapServer/0
 - Blocks: PSA / Qatar Atlas FeatureServer (see Day 1 capture-meta)
 - Zones: Qatar Atlas Zone.zip / Day 2 pack
+
+## Optional stretch
+
+- `isochrones/` holds OpenRouteService 15-minute driving polygons from `hmc.shp` only.
+- Not part of the required PDF. Compare with the 5 km Euclidean buffer; do not replace it.
+- Regenerate: `scripts/fetch-hmc-isochrones-ors.py` with `ORS_API_KEY`.
 
 ## Mapping note
 

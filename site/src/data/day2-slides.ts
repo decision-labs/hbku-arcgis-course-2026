@@ -79,7 +79,7 @@ export const day2Slides: Slide[] = [
       'A join brings those columns onto the zone polygons.',
     ],
     notes: [
-      'Joining is the key Day 2 habit.',
+      'Joining is the key Day 2 skill.',
       'Tomorrow depends on this being clear.',
     ],
   },

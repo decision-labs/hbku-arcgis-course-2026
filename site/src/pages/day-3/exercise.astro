@@ -3,7 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ExerciseChecklist from '../../components/ExerciseChecklist.astro';
 import ExerciseSection from '../../components/ExerciseSection.astro';
 import ExerciseStep from '../../components/ExerciseStep.astro';
+import HypothesisCallout from '../../components/HypothesisCallout.astro';
 import MermaidDiagram from '../../components/MermaidDiagram.astro';
+import OrsIsochroneStretch from '../../components/OrsIsochroneStretch.astro';
 import SchemaGuide from '../../components/SchemaGuide.astro';
 import links from '../../data/drive-links.json';
 import {
@@ -23,19 +25,22 @@ const day3LabFlow = `flowchart TB
   BUF --> OUTSIDE["Lab A: Erase → census-blocks-outside-5km"]
   B --> OUTSIDE
   Z -.-> OUTSIDE
-  OUTSIDE --> PAGE["Lab B: A4 PDF of outside blocks<br/>+ facilities visible + three policy bullets"]`;
+  OUTSIDE --> PAGE["Lab B: A4 PDF of outside blocks<br/>+ facilities visible + three short memo points"]`;
 const uiBase = `${base}slides/day-01/ui`;
+const day3UiBase = `${base}slides/day-03/ui`;
 const addDataIcon = `${uiBase}/add-data.png`;
 const insertNewLayoutCue = `${uiBase}/insert-new-layout-a4-landscape.png`;
 const insertMapFrameCue = `${uiBase}/insert-map-frame-button.png`;
 const insertMapSurroundsCue = `${uiBase}/insert-map-surrounds.png`;
 const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
+const bufferDemoVideo = `${day3UiBase}/health-geoprocessing-buffer.mp4`;
 ---
 
 <BaseLayout title="Day 3 exercises" description="Day 3 healthcare workflow: add facilities and blocks, build a 5 km buffer, map the blocks outside it, and export one layout.">
   <div class="wrap exercise-prose">
     <p class="meta"><a href={`${base}day-3/`}>Day 3</a></p>
     <h1>Day 3 exercises</h1>
+    <HypothesisCallout text="Some people live outside 5 km of a mapped PHCC or HMC facility." />
     <p class="lede">
       Download the <a href={`${base}day-3/data/`} target="_blank" rel="noopener noreferrer">Day 3 start package</a> (recommended for the workshop), unzip it, and keep the
       root folder named <code>Day-03</code>. Paths below are inside that folder
@@ -44,14 +49,19 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
 
     <div class="stub-note">
       <strong>Today&apos;s flow.</strong> Add the facilities and the census blocks, build a 5 km
-      straight-line buffer, then map the blocks outside that distance. The start pack should
+      buffer in QND95, then map the blocks outside that distance. The start pack should
       open with a blank project, not a solved <code>.aprx</code>.
     </div>
 
     <div class="stub-note">
-      <strong>Today&apos;s distance rule.</strong> The 5 km buffer is straight-line map distance,
-      not road distance, travel time, beds, or capacity. Keep the data frame in
-      <code>QND95 (EPSG:2932)</code> where distance is in metres.
+      <strong>Distance rule.</strong> The lab uses a <strong>5 km buffer</strong> in
+      <code>QND95 (EPSG:2932)</code> so distances are in metres on the map.
+    </div>
+
+    <div class="stub-note">
+      <strong>Note.</strong> A stronger access check would use <strong>travel time along roads</strong>
+      (drive-time isochrones). That is optional stretch work at the bottom of this page when the
+      <code>Data\isochrones\</code> layer is in your pack.
     </div>
 
     <div class="stub-note">
@@ -78,15 +88,17 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
         <li><a href="#lab-b">Lab B: make the page</a></li>
         <li><a href="#ex5">Exercise 5: symbolize the outside blocks</a></li>
         <li><a href="#ex6">Exercise 6: export one layout</a></li>
-        <li><a href="#ex7">Exercise 7: write three policy bullets</a></li>
+        <li><a href="#ex7">Exercise 7: three short memo points</a></li>
+        <li><a href="#stretch-isochrones">Stretch: 15-minute drive isochrones</a></li>
       </ol>
     </nav>
 
     <section id="lab-data-flow" class="laws-cheatsheet" aria-labelledby="lab-data-flow-title">
       <h2 id="lab-data-flow-title">Lab and data flow</h2>
       <p>
-        Points plus blocks. Lab A builds the 5 km buffer and the outside layer. Lab B maps who sits outside.
-        Keep the map in QND95 so the buffer distance is metres. 5 km is straight-line, not road distance or travel time.
+        Test the hypothesis above: map blocks (and population) outside 5 km of a mapped facility.
+        Lab A builds the buffer and the outside layer. Lab B turns that into one readable page.
+        Keep the map in QND95 so the 5 km distance is in metres.
       </p>
       <MermaidDiagram
         diagram={day3LabFlow}
@@ -199,6 +211,19 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
       </ExerciseSection>
 
       <ExerciseSection id="ex3" number={3} title="Build a 5 km straight-line buffer">
+        <p>
+          Short demo: open Geoprocessing, find <strong>Buffer</strong>, set 5000 metres, and run it
+          on the facilities.
+        </p>
+        <video
+          class="ui-video"
+          controls
+          playsinline
+          preload="metadata"
+          src={bufferDemoVideo}
+        >
+          Finding the Buffer tool in Geoprocessing and running a 5 km buffer.
+        </video>
         <ol class="exercise-checklist">
           <ExerciseStep id="d3-ex3-1">
             Open the geoprocessing search and find <strong>Buffer</strong>.
@@ -234,7 +259,7 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
         <h2 id="lab-b-title">Lab B — make the page</h2>
         <p>
           Start when the slides say <strong>Lab B — your turn</strong>. Goal: symbolize the outside
-          blocks, export one A4 layout, and write three short policy bullets.
+          blocks, export one A4 layout, and write three short points for a memo.
         </p>
       </section>
 
@@ -301,15 +326,18 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
         </ol>
       </ExerciseSection>
 
-      <ExerciseSection id="ex7" number={7} title="Write three policy bullets">
+      <ExerciseSection id="ex7" number={7} title="Three short memo points">
         <ol class="exercise-checklist">
-          <ExerciseStep id="d3-ex7-1">One bullet on where blocks outside 5 km appear on the map.</ExerciseStep>
-          <ExerciseStep id="d3-ex7-2">One bullet on what the 5 km buffer does not measure: road distance, travel time, or capacity.</ExerciseStep>
-          <ExerciseStep id="d3-ex7-3">One bullet on a data limit: only the mapped facilities are included, and the result depends on the outside-layer method you used.</ExerciseStep>
+          <ExerciseStep id="d3-ex7-1">One point on where blocks outside 5 km appear on the map.</ExerciseStep>
+          <ExerciseStep id="d3-ex7-2">One point on a limit of this map (for example: only mapped facilities, or how you built the outside layer).</ExerciseStep>
+          <ExerciseStep id="d3-ex7-3">
+            One point on what you would check next for a stronger access story (optional stretch:
+            <a href="#stretch-isochrones">15-minute drive isochrones</a>).
+          </ExerciseStep>
         </ol>
         <p>
           <strong>You are done when</strong> the page names Qatar, names 2020, keeps the facilities
-          visible, includes a plain-language source line, and states that 5 km is straight-line.
+          visible, and includes a plain-language source line.
         </p>
       </ExerciseSection>
 
@@ -319,6 +347,56 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
         folder. Do not switch to the solution package just to repair a path.
       </p>
     </ExerciseChecklist>
+
+    <section id="stretch-isochrones" class="laws-cheatsheet stretch-banner" aria-labelledby="stretch-isochrones-title">
+      <p class="label">Optional stretch — not required for the Day 3 PDF or memo points</p>
+      <h2 id="stretch-isochrones-title">Stretch: 15-minute drive isochrones</h2>
+      <p>
+        Required work stops at the <strong>5 km straight-line buffer</strong> around all 42 mapped
+        facilities. This stretch is optional: compare that circle with a <strong>drive-time</strong>
+        surface for the 15 HMC hospitals only.
+      </p>
+
+      <h3>What a drive-time isochrone is</h3>
+      <p>
+        An isochrone is a polygon of places reachable from a point <strong>within a set travel time
+        on the road network</strong>. Here: 15 minutes by car from HMC hospitals. It is not a circle.
+        The shape follows roads, one-ways, and the speed assumptions in the routing data.
+      </p>
+
+      <h3>Why it is more realistic than the 5 km buffer</h3>
+      <p>
+        The lab buffer is Euclidean map distance. Drive-time follows actual roads, so sparse
+        networks and constrained corridors change who sits “inside.” It is still imperfect:
+        OpenRouteService-style services use <strong>static OpenStreetMap speeds</strong>, not live
+        traffic, beds, or appointments.
+      </p>
+
+      <h3>Generate without ArcGIS Network Analyst</h3>
+      <p>
+        You do <strong>not</strong> need the Network Analyst extension for this stretch.
+        Primary path: <a href="https://openrouteservice.org/" target="_blank" rel="noopener noreferrer">OpenRouteService</a>
+        isochrones API (<code>driving-car</code>, time range in seconds). Free developer key; Qatar is in coverage.
+        Course script: <code>scripts/fetch-hmc-isochrones-ors.py</code> with <code>ORS_API_KEY</code> (faculty / after class).
+        Also fine: QGIS with an ORS / TravelTime plugin, or ArcGIS Online ready-to-use services if your org has credits.
+      </p>
+
+      <h3>If the pack includes the layer</h3>
+      <p>
+        When present: <code>Data\isochrones\hmc-15min-drive-isochrones.gpkg</code>
+        (and the dissolved union file). Add it beside your 5 km buffer and compare.
+        Do not replace the required outside-5 km layout. Stretch question is narrower:
+        15-minute drive from <strong>HMC hospitals</strong>, not all 42 facilities.
+      </p>
+      <p>
+        Steal line: <em>A circle overstates access where roads are sparse; drive-time polygons still ignore congestion and capacity.</em>
+      </p>
+
+      <OrsIsochroneStretch
+        hospitalsUrl={`${base}data/day-03/hmc-hospitals.geojson`}
+        precomputedUrl={`${base}data/day-03/hmc-15min-drive-isochrones.geojson`}
+      />
+    </section>
   </div>
 </BaseLayout>
 
@@ -352,5 +430,16 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
 
   .ui-shot-map {
     max-width: min(40rem, 100%);
+  }
+
+  .ui-video {
+    display: block;
+    margin: 0.75rem 0 1rem;
+    width: 100%;
+    max-width: min(40rem, 100%);
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: #111;
   }
 </style>

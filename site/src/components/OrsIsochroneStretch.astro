@@ -1,0 +1,260 @@
+---
+interface Props {
+  hospitalsUrl: string;
+  precomputedUrl?: string;
+}
+
+const { hospitalsUrl, precomputedUrl = '' } = Astro.props;
+const inputId = `ors-api-key-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<div
+  class="ors-stretch"
+  data-hospitals-url={hospitalsUrl}
+  data-precomputed-url={precomputedUrl}
+>
+  <h3>Live try (your ORS key)</h3>
+  <p class="ors-stretch-lede">
+    Optional. Paste your own
+    <a href="https://openrouteservice.org/dev/#/signup" target="_blank" rel="noopener noreferrer">free OpenRouteService key</a>.
+    The course site does not store a shared key. Your key stays in this browser session and is sent only to ORS.
+  </p>
+
+  <label class="ors-stretch-label" for={inputId}>Your ORS API key</label>
+  <input
+    id={inputId}
+    class="ors-stretch-input"
+    data-ors-key
+    type="password"
+    autocomplete="off"
+    spellcheck="false"
+    placeholder="Paste key — not saved on the course server"
+  />
+
+  <div class="ors-stretch-actions">
+    <button type="button" class="ors-stretch-btn" data-ors-fetch>
+      Fetch 15-minute drive isochrones (HMC)
+    </button>
+    <button type="button" class="ors-stretch-btn ors-stretch-btn-secondary" data-ors-clear>
+      Clear key from this session
+    </button>
+  </div>
+
+  <p class="ors-stretch-status" data-ors-status role="status" aria-live="polite"></p>
+  <pre class="ors-stretch-result" data-ors-result hidden></pre>
+
+  {precomputedUrl ? (
+    <p class="ors-stretch-footnote">
+      Precomputed class layer (when faculty has run the script):{' '}
+      <a href={precomputedUrl} download="hmc-15min-drive-isochrones.geojson">
+        download GeoJSON
+      </a>
+      . Same path in the pack: <code>Data\isochrones\hmc-15min-drive-isochrones.gpkg</code>.
+    </p>
+  ) : null}
+
+  <p class="ors-stretch-footnote">
+    Live call uses <code>driving-car</code> with range <code>900</code> seconds for the 15 HMC points.
+    Rate limits apply on the free tier. The pack file is enough for class — this button is stretch only.
+  </p>
+</div>
+
+<script>
+  const STORAGE_KEY = 'hbku-day3-ors-api-key';
+  const ORS_URL = 'https://api.heigit.org/openrouteservice/v2/isochrones/driving-car';
+  const BATCH = 5;
+  const RANGE = 900;
+
+  function setup(root) {
+    const hospitalsUrl = root.dataset.hospitalsUrl || '';
+    const input = root.querySelector('[data-ors-key]');
+    const status = root.querySelector('[data-ors-status]');
+    const result = root.querySelector('[data-ors-result]');
+    const fetchBtn = root.querySelector('[data-ors-fetch]');
+    const clearBtn = root.querySelector('[data-ors-clear]');
+    if (!input || !status || !result || !fetchBtn || !clearBtn) return;
+
+    try {
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      if (saved) input.value = saved;
+    } catch {
+      /* ignore */
+    }
+
+    clearBtn.addEventListener('click', () => {
+      input.value = '';
+      try {
+        sessionStorage.removeItem(STORAGE_KEY);
+      } catch {
+        /* ignore */
+      }
+      status.textContent = 'Key cleared from this browser session.';
+      result.hidden = true;
+      result.textContent = '';
+    });
+
+    fetchBtn.addEventListener('click', async () => {
+      const key = input.value.trim();
+      if (!key) {
+        status.textContent = 'Paste your ORS API key first.';
+        return;
+      }
+      try {
+        sessionStorage.setItem(STORAGE_KEY, key);
+      } catch {
+        /* ignore */
+      }
+
+      fetchBtn.disabled = true;
+      status.textContent = 'Loading HMC hospital points…';
+      result.hidden = true;
+
+      try {
+        const hospRes = await fetch(hospitalsUrl);
+        if (!hospRes.ok) throw new Error(`Could not load hospitals (${hospRes.status}).`);
+        const hospitals = await hospRes.json();
+        const features = hospitals.features || [];
+        if (!features.length) throw new Error('No hospital features found.');
+
+        const locations = features.map((f) => [
+          f.geometry.coordinates[0],
+          f.geometry.coordinates[1],
+        ]);
+
+        const outFeatures = [];
+        for (let i = 0; i < locations.length; i += BATCH) {
+          const batch = locations.slice(i, i + BATCH);
+          status.textContent = `Calling ORS… batch ${Math.floor(i / BATCH) + 1} of ${Math.ceil(locations.length / BATCH)}`;
+          const resp = await fetch(ORS_URL, {
+            method: 'POST',
+            headers: {
+              Authorization: key,
+              'Content-Type': 'application/json; charset=utf-8',
+              Accept: 'application/json, application/geo+json',
+            },
+            body: JSON.stringify({
+              locations: batch,
+              range: [RANGE],
+              range_type: 'time',
+            }),
+          });
+          const text = await resp.text();
+          if (!resp.ok) {
+            throw new Error(`ORS ${resp.status}: ${text.slice(0, 280)}`);
+          }
+          const payload = JSON.parse(text);
+          for (const feat of payload.features || []) {
+            outFeatures.push(feat);
+          }
+          if (i + BATCH < locations.length) {
+            await new Promise((r) => setTimeout(r, 1200));
+          }
+        }
+
+        const fc = { type: 'FeatureCollection', features: outFeatures };
+        status.textContent = `Received ${outFeatures.length} isochrone feature(s). Download started — use in Pro / QGIS as GeoJSON.`;
+        result.hidden = false;
+        result.textContent = JSON.stringify(fc, null, 2);
+
+        const blob = new Blob([JSON.stringify(fc)], { type: 'application/geo+json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'hmc-15min-drive-isochrones.geojson';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      } catch (err) {
+        status.textContent = err instanceof Error ? err.message : String(err);
+      } finally {
+        fetchBtn.disabled = false;
+      }
+    });
+  }
+
+  document.querySelectorAll('.ors-stretch').forEach(setup);
+</script>
+
+<style>
+  .ors-stretch {
+    margin-top: 1.25rem;
+    padding: 1rem 1.1rem;
+    border: 1px dashed var(--line, #ccc);
+    background: #fafafa;
+  }
+
+  .ors-stretch h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+  }
+
+  .ors-stretch-lede,
+  .ors-stretch-footnote {
+    margin: 0 0 0.85rem;
+    color: var(--muted, #555);
+    font-size: 0.95rem;
+  }
+
+  .ors-stretch-footnote {
+    margin-top: 0.85rem;
+    margin-bottom: 0;
+  }
+
+  .ors-stretch-label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .ors-stretch-input {
+    display: block;
+    width: min(36rem, 100%);
+    padding: 0.45rem 0.55rem;
+    border: 1px solid var(--line, #ccc);
+    border-radius: 2px;
+    font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9rem;
+  }
+
+  .ors-stretch-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .ors-stretch-btn {
+    appearance: none;
+    border: 1px solid var(--ink, #111);
+    background: var(--ink, #111);
+    color: #fff;
+    padding: 0.45rem 0.85rem;
+    border-radius: 2px;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .ors-stretch-btn:disabled {
+    opacity: 0.55;
+    cursor: wait;
+  }
+
+  .ors-stretch-btn-secondary {
+    background: #fff;
+    color: var(--ink, #111);
+  }
+
+  .ors-stretch-status {
+    margin: 0.75rem 0 0;
+    font-size: 0.95rem;
+  }
+
+  .ors-stretch-result {
+    margin: 0.75rem 0 0;
+    max-height: 16rem;
+    overflow: auto;
+    padding: 0.75rem;
+    border: 1px solid var(--line, #ccc);
+    background: #fff;
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+</style>

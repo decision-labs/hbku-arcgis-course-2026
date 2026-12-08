@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import HypothesisCallout from '../../components/HypothesisCallout.astro';
 import { chatLabel, chatUrl, courseUrl, shortCourseUrl, teachingAssistantName } from '../../data/site';
 
 const base = import.meta.env.BASE_URL;
@@ -9,9 +10,7 @@ const base = import.meta.env.BASE_URL;
   <div class="wrap">
     <p class="label">Tuesday, 11:00–14:30</p>
     <h1>Day 1 — What a GIS stores</h1>
-    <p class="lede">
-      Hypothesis: where people lived in Qatar in 2020 is uneven across zones.
-    </p>
+    <HypothesisCallout text="Where people lived in Qatar in 2020 is uneven across zones." />
 
     <h2>Today’s flow</h2>
     <ol class="clean">

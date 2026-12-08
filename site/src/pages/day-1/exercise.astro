@@ -4,6 +4,7 @@ import DriveLink from '../../components/DriveLink.astro';
 import ExerciseChecklist from '../../components/ExerciseChecklist.astro';
 import ExerciseSection from '../../components/ExerciseSection.astro';
 import ExerciseStep from '../../components/ExerciseStep.astro';
+import HypothesisCallout from '../../components/HypothesisCallout.astro';
 import links from '../../data/drive-links.json';
 import { exerciseStorageKey } from '../../data/exercise-storage';
 
@@ -32,6 +33,7 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
   <div class="wrap exercise-prose">
     <p class="meta"><a href={`${base}day-1/`}>Day 1</a></p>
     <h1>Day 1 exercises</h1>
+    <HypothesisCallout text="Where people lived in Qatar in 2020 is uneven across zones." />
     <p class="lede">
       Download the Day 1 package below, unzip it, and keep the root folder named <code>Day-01</code>.
       Paths below are inside that folder (use backslashes in ArcGIS Pro on Windows).

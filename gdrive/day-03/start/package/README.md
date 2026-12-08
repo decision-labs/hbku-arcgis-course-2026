@@ -16,6 +16,7 @@ Day-03/
     facilities/hmc.shp
     blocks/census-blocks-2020.shp (+ sidecars)
     zones/zone-2020.shp (+ sidecars)
+    isochrones/   (optional stretch — 15-min HMC drive polygons when present)
 ```
 
 ## How to start

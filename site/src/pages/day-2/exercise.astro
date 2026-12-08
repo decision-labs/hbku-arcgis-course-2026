@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ExerciseChecklist from '../../components/ExerciseChecklist.astro';
 import ExerciseSection from '../../components/ExerciseSection.astro';
 import ExerciseStep from '../../components/ExerciseStep.astro';
+import HypothesisCallout from '../../components/HypothesisCallout.astro';
 import MermaidDiagram from '../../components/MermaidDiagram.astro';
 import SchemaGuide from '../../components/SchemaGuide.astro';
 import links from '../../data/drive-links.json';
@@ -55,6 +56,7 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
   <div class="wrap exercise-prose">
     <p class="meta"><a href={`${base}day-2/`}>Day 2</a></p>
     <h1>Day 2 exercises</h1>
+    <HypothesisCallout text="Private-sector jobs dominate in some zones." />
     <p class="lede">
       Download the <a href={`${base}day-2/data/`} target="_blank" rel="noopener noreferrer">Day 2 start package</a>, unzip it, and keep the
       root folder named <code>Day-02</code>. Paths below are inside that folder
