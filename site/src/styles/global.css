@@ -767,3 +767,133 @@ ul.clean {
 .exercise-toc li {
   margin-bottom: 0.35rem;
 }
+
+/* Collapsible schema / metadata guide */
+.schema-guide {
+  margin: 1.5rem 0 2rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #fff;
+}
+
+.schema-guide-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding: 0.95rem 1.15rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.schema-guide-summary::-webkit-details-marker {
+  display: none;
+}
+
+.schema-guide-title {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.schema-guide-hint {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.schema-guide[open] .schema-guide-hint {
+  visibility: hidden;
+}
+
+.schema-guide-body {
+  padding: 0 1.15rem 1.15rem;
+  border-top: 1px solid var(--line);
+}
+
+.schema-guide-lede {
+  margin: 1rem 0 0;
+  color: var(--muted);
+}
+
+.schema-guide-section {
+  margin-top: 1.15rem;
+}
+
+.schema-guide-section h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.02rem;
+}
+
+.schema-guide-section p,
+.schema-guide-section ul {
+  margin: 0.4rem 0 0;
+}
+
+.schema-guide-section ul {
+  padding-left: 1.2rem;
+}
+
+.schema-guide-path {
+  margin: 0.25rem 0 0.4rem;
+}
+
+.schema-guide-acronyms {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.schema-guide-acronyms li {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, auto) 1fr;
+  gap: 0.35rem 0.85rem;
+  margin: 0.4rem 0;
+  align-items: baseline;
+}
+
+.schema-guide-table-wrap {
+  margin-top: 0.55rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.schema-guide table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.schema-guide th,
+.schema-guide td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.schema-guide th {
+  background: #f7f8fa;
+  font-weight: 500;
+}
+
+.schema-guide tr:last-child td {
+  border-bottom: none;
+}
+
+.schema-guide tr.is-lab td {
+  background: #fafaf8;
+}
+
+.schema-guide-lab {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+  vertical-align: middle;
+}

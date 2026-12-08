@@ -1,7 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DriveLink from '../../components/DriveLink.astro';
+import SchemaGuide from '../../components/SchemaGuide.astro';
 import links from '../../data/drive-links.json';
+import {
+  day2SchemaAcronyms,
+  day2SchemaLayers,
+  day2SchemaNotes,
+} from '../../data/day2-schema';
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -40,6 +46,15 @@ const base = import.meta.env.BASE_URL;
     <div class="btn-row">
       <DriveLink href={links.day02StartDatasets} label="Download Day 2 datasets only" secondary />
     </div>
+
+    <SchemaGuide
+      id="schema-metadata"
+      title="Schema and metadata"
+      lede="Join key, count vs share fields, and shapefile name traps for the Day 2 pack."
+      acronyms={day2SchemaAcronyms}
+      layers={day2SchemaLayers}
+      notes={day2SchemaNotes}
+    />
 
     <h2>Source / metadata</h2>
     <p>

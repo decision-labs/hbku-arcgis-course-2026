@@ -1,7 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DriveLink from '../../components/DriveLink.astro';
+import SchemaGuide from '../../components/SchemaGuide.astro';
 import links from '../../data/drive-links.json';
+import {
+  day3SchemaAcronyms,
+  day3SchemaLayers,
+  day3SchemaNotes,
+} from '../../data/day3-schema';
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -44,6 +50,15 @@ const base = import.meta.env.BASE_URL;
     <div class="btn-row">
       <DriveLink href={links.day03StartDatasets} label="Download Day 3 datasets only" secondary />
     </div>
+
+    <SchemaGuide
+      id="schema-metadata"
+      title="Schema and metadata"
+      lede="PHCC / HMC meanings, key fields, and lab notes for the Day 3 healthcare pack."
+      acronyms={day3SchemaAcronyms}
+      layers={day3SchemaLayers}
+      notes={day3SchemaNotes}
+    />
 
     <h2>Source / metadata</h2>
     <p>

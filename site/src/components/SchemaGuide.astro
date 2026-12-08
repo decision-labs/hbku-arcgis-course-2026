@@ -1,0 +1,102 @@
+---
+import type { SchemaAcronym, SchemaLayer } from '../data/schema-guide';
+
+interface Props {
+  id?: string;
+  title?: string;
+  lede?: string;
+  open?: boolean;
+  acronyms?: SchemaAcronym[];
+  layers?: SchemaLayer[];
+  notes?: string[];
+}
+
+const {
+  id = 'schema-guide',
+  title = 'Schema and metadata',
+  lede = 'Acronyms, key fields, and what the lab needs. Expand only if you need the detail.',
+  open = false,
+  acronyms = [],
+  layers = [],
+  notes = [],
+} = Astro.props;
+---
+
+<details class="schema-guide" id={id} open={open || undefined}>
+  <summary class="schema-guide-summary">
+    <span class="schema-guide-title">{title}</span>
+    <span class="schema-guide-hint">Click to expand</span>
+  </summary>
+
+  <div class="schema-guide-body">
+    {lede ? <p class="schema-guide-lede">{lede}</p> : null}
+
+    {
+      acronyms.length > 0 ? (
+        <section class="schema-guide-section" aria-label="Acronyms">
+          <h3>Acronyms</h3>
+          <ul class="schema-guide-acronyms">
+            {acronyms.map((item) => (
+              <li>
+                <code>{item.term}</code>
+                <span>{item.meaning}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null
+    }
+
+    {
+      layers.map((layer) => (
+        <section class="schema-guide-section" aria-label={layer.title}>
+          <h3>{layer.title}</h3>
+          {layer.path ? (
+            <p class="schema-guide-path">
+              <code>{layer.path}</code>
+            </p>
+          ) : null}
+          {layer.summary ? <p>{layer.summary}</p> : null}
+          {layer.fields.length > 0 ? (
+            <div class="schema-guide-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Field</th>
+                    <th scope="col">Meaning</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {layer.fields.map((field) => (
+                    <tr class={field.lab ? 'is-lab' : undefined}>
+                      <td>
+                        <code>{field.name}</code>
+                        {field.lab ? <span class="schema-guide-lab">lab</span> : null}
+                      </td>
+                      <td>{field.meaning}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+        </section>
+      ))
+    }
+
+    {
+      notes.length > 0 ? (
+        <section class="schema-guide-section" aria-label="Notes">
+          <h3>Notes</h3>
+          <ul>
+            {notes.map((note) => (
+              <li>{note}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null
+    }
+
+    <slot />
+  </div>
+</details>

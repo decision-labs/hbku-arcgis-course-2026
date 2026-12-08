@@ -4,7 +4,13 @@ import ExerciseChecklist from '../../components/ExerciseChecklist.astro';
 import ExerciseSection from '../../components/ExerciseSection.astro';
 import ExerciseStep from '../../components/ExerciseStep.astro';
 import MermaidDiagram from '../../components/MermaidDiagram.astro';
+import SchemaGuide from '../../components/SchemaGuide.astro';
 import links from '../../data/drive-links.json';
+import {
+  day2SchemaAcronyms,
+  day2SchemaLayers,
+  day2SchemaNotes,
+} from '../../data/day2-schema';
 import { exerciseStorageKey } from '../../data/exercise-storage';
 
 const base = import.meta.env.BASE_URL;
@@ -68,6 +74,7 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
       <p class="label">On this page</p>
       <ol class="exercise-toc">
         <li><a href="#lab-data-flow">Lab and data flow</a></li>
+        <li><a href="#schema-metadata">Schema and metadata</a></li>
         <li><a href="#sources">Data sources</a></li>
         <li><a href="#setup">Shared setup</a></li>
         <li><a href="#lab-a">Lab A: add and join</a></li>
@@ -93,6 +100,15 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
         caption="Attribute join on ZONE_NO. The final hypothesis map is Prvt_Pct, not the count alone."
       />
     </section>
+
+    <SchemaGuide
+      id="schema-metadata"
+      title="Schema and metadata"
+      lede="Join key, count vs share fields, and what the lab needs. Expand if a field name is unclear."
+      acronyms={day2SchemaAcronyms}
+      layers={day2SchemaLayers}
+      notes={day2SchemaNotes}
+    />
 
     <section id="sources" class="laws-cheatsheet" aria-labelledby="sources-title">
       <h2 id="sources-title">Data sources</h2>

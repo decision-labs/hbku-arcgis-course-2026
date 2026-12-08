@@ -4,7 +4,13 @@ import ExerciseChecklist from '../../components/ExerciseChecklist.astro';
 import ExerciseSection from '../../components/ExerciseSection.astro';
 import ExerciseStep from '../../components/ExerciseStep.astro';
 import MermaidDiagram from '../../components/MermaidDiagram.astro';
+import SchemaGuide from '../../components/SchemaGuide.astro';
 import links from '../../data/drive-links.json';
+import {
+  day3SchemaAcronyms,
+  day3SchemaLayers,
+  day3SchemaNotes,
+} from '../../data/day3-schema';
 import { exerciseStorageKey } from '../../data/exercise-storage';
 
 const base = import.meta.env.BASE_URL;
@@ -59,6 +65,7 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
       <p class="label">On this page</p>
       <ol class="exercise-toc">
         <li><a href="#lab-data-flow">Lab and data flow</a></li>
+        <li><a href="#schema-metadata">Schema and metadata</a></li>
         <li><a href="#sources">Data sources</a></li>
         <li><a href="#setup">Shared setup</a></li>
         <li><a href="#lab-a">Lab A: add the layers and build the buffer</a></li>
@@ -84,6 +91,15 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
         caption="Zones are orientation only. Case debrief totals if used: inside 2,254,665 (79.2%); outside 591,453 (20.8%)."
       />
     </section>
+
+    <SchemaGuide
+      id="schema-metadata"
+      title="Schema and metadata"
+      lede="PHCC / HMC meanings, key fields, and what the lab needs. Expand if a field name is unclear."
+      acronyms={day3SchemaAcronyms}
+      layers={day3SchemaLayers}
+      notes={day3SchemaNotes}
+    />
 
     <section id="sources" class="laws-cheatsheet" aria-labelledby="sources-title">
       <h2 id="sources-title">Data sources</h2>
