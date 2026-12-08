@@ -9,6 +9,7 @@ const base = import.meta.env.BASE_URL;
 const uiBase = `${base}slides/day-01/ui`;
 const basemapIcon = `${uiBase}/basemap.png`;
 const addDataIcon = `${uiBase}/add-data.png`;
+const locateIcon = `${uiBase}/locate.png`;
 ---
 
 <BaseLayout title="Day 1 exercises" description="Numbered Day 1 exercise steps with Qatar data paths.">
@@ -185,7 +186,14 @@ Support: points.geojson, Roads.shp, output_hh.tif.</code></pre>
             </span>
             → choose Topographic or Imagery.
           </ExerciseStep>
-          <ExerciseStep id="d1-ex2-2">Search for Qatar, or zoom and pan until you recognise the peninsula.</ExerciseStep>
+          <ExerciseStep id="d1-ex2-2">
+            Map →
+            <span class="ui-control">
+              <img class="ui-icon" src={locateIcon} alt="" aria-hidden="true" />
+              <strong>Locate</strong>
+            </span>
+            → search for Qatar, or zoom and pan until you recognise the peninsula.
+          </ExerciseStep>
           <ExerciseStep id="d1-ex2-3">Zoom with the mouse wheel. Pan. Watch the scale value change.</ExerciseStep>
           <ExerciseStep id="d1-ex2-4">Note coastline, cities, and roads at different scales.</ExerciseStep>
         </ol>
