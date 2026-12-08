@@ -12,6 +12,7 @@ const addDataIcon = `${uiBase}/add-data.png`;
 const locateIcon = `${uiBase}/locate.png`;
 const layerSymbolCue = `${uiBase}/contents-layer-symbol.png`;
 const pyramidsStatsCue = `${uiBase}/build-pyramids-statistics.png`;
+const demZoneOutlinesCue = `${uiBase}/dem-with-zone-outlines.png`;
 ---
 
 <BaseLayout title="Day 1 exercises" description="Numbered Day 1 exercise steps with Qatar data paths.">
@@ -286,6 +287,7 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
       <ExerciseSection id="ex6" number={6} title="Explore raster data (COP30 DEM)">
         <p>
           <strong>Data:</strong> Copernicus DEM (COP30) at <code>Data\dem\output_hh.tif</code>.
+          Vector layers can hide the raster. Thin or turn them off so elevation shows through.
         </p>
         <ol class="exercise-checklist">
           <ExerciseStep id="d1-ex6-1">
@@ -305,13 +307,32 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
               height="500"
             />
           </ExerciseStep>
-          <ExerciseStep id="d1-ex6-2">Right-click the DEM → Zoom To Layer.</ExerciseStep>
-          <ExerciseStep id="d1-ex6-3">Symbology → stretch or classified ramp so elevation reads clearly (higher vs lower).</ExerciseStep>
-          <ExerciseStep id="d1-ex6-4">Zoom in and out. Notice the grid of cells and how resolution changes on screen.</ExerciseStep>
-          <ExerciseStep id="d1-ex6-5">
-            Compare mentally: zones are vector polygons; the DEM is a continuous surface in a raster grid (WGS84 in this file; ArcGIS Pro will project on the fly with your QND95 layers).
+          <ExerciseStep id="d1-ex6-2">
+            In Contents, uncheck <strong>points</strong>. Uncheck roads and the basemap (for example World Street Map) if they are on.
+            Leave <code>output_hh.tif</code> checked.
           </ExerciseStep>
-          <ExerciseStep id="d1-ex6-6">Save.</ExerciseStep>
+          <ExerciseStep id="d1-ex6-3">
+            Optional (matches the target below): double-click the zones symbol →
+            <strong>Color</strong> = No color (no fill) →
+            outline light or white → outline width about <strong>0.5 pt</strong>.
+          </ExerciseStep>
+          <ExerciseStep id="d1-ex6-4">
+            Confirm <code>output_hh.tif</code> is on and visible under the zone outlines.
+            Right-click the DEM → <strong>Zoom To Layer</strong> if needed.
+            <img
+              class="ui-shot ui-shot-map"
+              src={demZoneOutlinesCue}
+              alt="Qatar DEM grayscale with zone outlines only; points and basemap off"
+              width="1280"
+              height="800"
+            />
+          </ExerciseStep>
+          <ExerciseStep id="d1-ex6-5">Symbology on the DEM → stretch or classified ramp so higher vs lower elevation reads clearly.</ExerciseStep>
+          <ExerciseStep id="d1-ex6-6">Zoom in and out. Notice the grid of cells and how resolution changes on screen.</ExerciseStep>
+          <ExerciseStep id="d1-ex6-7">
+            Compare: zones are vector polygons; the DEM is a continuous surface in a raster grid (WGS84 in this file; Pro projects on the fly with your QND95 layers).
+          </ExerciseStep>
+          <ExerciseStep id="d1-ex6-8">Save.</ExerciseStep>
         </ol>
       </ExerciseSection>
 
@@ -392,9 +413,12 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
             If the pyramids/statistics dialog appears again, leave Build and Calculate checked → OK.
           </ExerciseStep>
           <ExerciseStep id="d1-ex10-3">
-            Order layers in Contents: DEM at the bottom, then zones (semi-transparent if needed), roads, points on top.
+            Order layers in Contents: DEM at the bottom, then zones, roads, points on top.
+            To read the DEM, uncheck points, roads, and the basemap; set zones to outline only (no fill, thin light outline) as in Exercise 6.
           </ExerciseStep>
-          <ExerciseStep id="d1-ex10-4">Set clear symbols for zones, roads, and points.</ExerciseStep>
+          <ExerciseStep id="d1-ex10-4">
+            When you turn vectors back on for the layout, set clear symbols for zones, roads, and points.
+          </ExerciseStep>
           <ExerciseStep id="d1-ex10-5">
             Pan and zoom where vectors and the DEM overlap. Describe one place where roads and points cluster.
           </ExerciseStep>
@@ -448,5 +472,9 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
 
   .ui-shot-dialog {
     max-width: min(28rem, 100%);
+  }
+
+  .ui-shot-map {
+    max-width: min(40rem, 100%);
   }
 </style>
