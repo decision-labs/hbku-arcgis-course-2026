@@ -6,6 +6,9 @@ import ExerciseStep from '../../components/ExerciseStep.astro';
 import { exerciseStorageKey } from '../../data/exercise-storage';
 
 const base = import.meta.env.BASE_URL;
+const uiBase = `${base}slides/day-01/ui`;
+const basemapIcon = `${uiBase}/basemap.png`;
+const addDataIcon = `${uiBase}/add-data.png`;
 ---
 
 <BaseLayout title="Day 1 exercises" description="Numbered Day 1 exercise steps with Qatar data paths.">
@@ -174,7 +177,14 @@ Support: points.geojson, Roads.shp, output_hh.tif.</code></pre>
 
       <ExerciseSection id="ex2" number={2} title="Explore Qatar on a basemap">
         <ol class="exercise-checklist">
-          <ExerciseStep id="d1-ex2-1">Map tab → Basemap → choose Topographic or Imagery.</ExerciseStep>
+          <ExerciseStep id="d1-ex2-1">
+            Map tab →
+            <span class="ui-control">
+              <img class="ui-icon" src={basemapIcon} alt="" aria-hidden="true" />
+              <strong>Basemap</strong>
+            </span>
+            → choose Topographic or Imagery.
+          </ExerciseStep>
           <ExerciseStep id="d1-ex2-2">Search for Qatar, or zoom and pan until you recognise the peninsula.</ExerciseStep>
           <ExerciseStep id="d1-ex2-3">Zoom with the mouse wheel. Pan. Watch the scale value change.</ExerciseStep>
           <ExerciseStep id="d1-ex2-4">Note coastline, cities, and roads at different scales.</ExerciseStep>
@@ -186,7 +196,14 @@ Support: points.geojson, Roads.shp, output_hh.tif.</code></pre>
           <strong>Data:</strong> <code>Data\zones\census-zones-2020.geojson</code>
         </p>
         <ol class="exercise-checklist">
-          <ExerciseStep id="d1-ex3-1">Map → Add Data → browse to your <code>Day-01</code> folder.</ExerciseStep>
+          <ExerciseStep id="d1-ex3-1">
+            Map →
+            <span class="ui-control">
+              <img class="ui-icon" src={addDataIcon} alt="" aria-hidden="true" />
+              <strong>Add Data</strong>
+            </span>
+            → browse to your <code>Day-01</code> folder.
+          </ExerciseStep>
           <ExerciseStep id="d1-ex3-2">Add <code>Data\zones\census-zones-2020.geojson</code>.</ExerciseStep>
           <ExerciseStep id="d1-ex3-3">In Contents, right-click the zones layer → Zoom To Layer.</ExerciseStep>
           <ExerciseStep id="d1-ex3-4">
@@ -224,7 +241,14 @@ Support: points.geojson, Roads.shp, output_hh.tif.</code></pre>
           Roads are large (~179k segments); add them when the classroom network is ready.
         </p>
         <ol class="exercise-checklist">
-          <ExerciseStep id="d1-ex5-1">Map → Add Data → add <code>Data\points\points.geojson</code>.</ExerciseStep>
+          <ExerciseStep id="d1-ex5-1">
+            Map →
+            <span class="ui-control">
+              <img class="ui-icon" src={addDataIcon} alt="" aria-hidden="true" />
+              <strong>Add Data</strong>
+            </span>
+            → add <code>Data\points\points.geojson</code>.
+          </ExerciseStep>
           <ExerciseStep id="d1-ex5-2">Add <code>Data\roads\Roads.shp</code>.</ExerciseStep>
           <ExerciseStep id="d1-ex5-3">Keep census zones visible so you have polygon, line, and point layers together.</ExerciseStep>
           <ExerciseStep id="d1-ex5-4">Change symbols so points, lines, and zones are easy to tell apart.</ExerciseStep>
@@ -238,7 +262,14 @@ Support: points.geojson, Roads.shp, output_hh.tif.</code></pre>
           <strong>Data:</strong> Copernicus DEM (COP30) at <code>Data\dem\output_hh.tif</code>.
         </p>
         <ol class="exercise-checklist">
-          <ExerciseStep id="d1-ex6-1">Map → Add Data → add <code>Data\dem\output_hh.tif</code>.</ExerciseStep>
+          <ExerciseStep id="d1-ex6-1">
+            Map →
+            <span class="ui-control">
+              <img class="ui-icon" src={addDataIcon} alt="" aria-hidden="true" />
+              <strong>Add Data</strong>
+            </span>
+            → add <code>Data\dem\output_hh.tif</code>.
+          </ExerciseStep>
           <ExerciseStep id="d1-ex6-2">Right-click the DEM → Zoom To Layer.</ExerciseStep>
           <ExerciseStep id="d1-ex6-3">Symbology → stretch or classified ramp so elevation reads clearly (higher vs lower).</ExerciseStep>
           <ExerciseStep id="d1-ex6-4">Zoom in and out. Notice the grid of cells and how resolution changes on screen.</ExerciseStep>
@@ -349,3 +380,22 @@ Support: points.geojson, Roads.shp, output_hh.tif.</code></pre>
     </ExerciseChecklist>
   </div>
 </BaseLayout>
+
+<style>
+  .ui-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+  }
+
+  .ui-control .ui-icon {
+    display: inline-block;
+    height: 1.35rem;
+    width: auto;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: #fff;
+    vertical-align: text-bottom;
+  }
+</style>
