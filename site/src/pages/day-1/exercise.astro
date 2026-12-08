@@ -78,7 +78,7 @@ const locateIcon = `${uiBase}/locate.png`;
       <figure>
         <pre><code>+----------------------------------+      ZONENO2020 -&gt; ZONE_NO      +----------------------------------+
 | Census blocks                    | ------------------------------&gt; | Census zones                     |
-| file: census-blocks-2020.geojson |                                 | file: census-zones-2020.geojson |
+| file: census-blocks-2020.gpkg    |                                 | file: census-zones-2020.gpkg    |
 | folder: Data\blocks              |                                 | folder: Data\zones              |
 | key: ZONENO2020                  |                                 | key: ZONE_NO                    |
 | field: Population                |                                 | main map layer                  |
@@ -95,35 +95,35 @@ const locateIcon = `${uiBase}/locate.png`;
                                                               | key: ZONE_NO                    |
                                                               +----------------------------------+
 
-Support: points.geojson, Roads.shp, output_hh.tif.</code></pre>
+Support: points.gpkg, roads.gpkg, output_hh.tif (GeoTIFF).</code></pre>
         <figcaption>
           Zones stay at the centre. Blocks link through the zone code, and the jobs CSV joins to zones on Day 2.
         </figcaption>
       </figure>
       <p>
         <strong>Zones</strong><br />
-        <code>Data\zones\census-zones-2020.geojson</code><br />
+        <code>Data\zones\census-zones-2020.gpkg</code> (layer <code>zones</code>)<br />
         Role: zone polygons for reading the table in Lab A and the zone option in Lab B.<br />
         Key fields: <code>ZONE_NO</code>, <code>Total_Population</code>, <code>Density_2020</code>, <code>Area_SqKM</code>.<br />
         CRS: QND95 (<code>EPSG:2932</code>), 91 features.
       </p>
       <p>
         <strong>Blocks</strong><br />
-        <code>Data\blocks\census-blocks-2020.geojson</code><br />
+        <code>Data\blocks\census-blocks-2020.gpkg</code> (layer <code>blocks</code>)<br />
         Role: finer census units for the population-count map.<br />
         Key fields: <code>Population</code>, <code>ZONENO2020</code>.<br />
         CRS: QND95 (<code>EPSG:2932</code>), 6,704 features.
       </p>
       <p>
         <strong>Points</strong><br />
-        <code>Data\points\points.geojson</code><br />
+        <code>Data\points\points.gpkg</code> (layer <code>points</code>)<br />
         Role: point example in Exercise 5.<br />
         Key fields: none for today&apos;s lab.<br />
         CRS: QND95 (<code>EPSG:2932</code>).
       </p>
       <p>
         <strong>Roads</strong><br />
-        <code>Data\roads\Roads.shp</code><br />
+        <code>Data\roads\roads.gpkg</code> (layer <code>roads</code>)<br />
         Role: line example in Exercise 5.<br />
         Key fields: none for today&apos;s lab.<br />
         CRS: may arrive in WGS84, so check layer properties if it draws differently.
@@ -201,7 +201,7 @@ Support: points.geojson, Roads.shp, output_hh.tif.</code></pre>
 
       <ExerciseSection id="ex3" number={3} title="Add and explore census zones 2020">
         <p>
-          <strong>Data:</strong> <code>Data\zones\census-zones-2020.geojson</code>
+          <strong>Data:</strong> <code>Data\zones\census-zones-2020.gpkg</code> (layer <code>zones</code>)
         </p>
         <ol class="exercise-checklist">
           <ExerciseStep id="d1-ex3-1">
@@ -212,7 +212,7 @@ Support: points.geojson, Roads.shp, output_hh.tif.</code></pre>
             </span>
             → browse to your <code>Day-01</code> folder.
           </ExerciseStep>
-          <ExerciseStep id="d1-ex3-2">Add <code>Data\zones\census-zones-2020.geojson</code>.</ExerciseStep>
+          <ExerciseStep id="d1-ex3-2">Add <code>Data\zones\census-zones-2020.gpkg</code> and choose the <code>zones</code> layer.</ExerciseStep>
           <ExerciseStep id="d1-ex3-3">In Contents, right-click the zones layer → Zoom To Layer.</ExerciseStep>
           <ExerciseStep id="d1-ex3-4">
             Look at how Qatar is split into zones. Which areas have many small zones? Where are zones large?
@@ -222,7 +222,7 @@ Support: points.geojson, Roads.shp, output_hh.tif.</code></pre>
       </ExerciseSection>
 
       <ExerciseSection id="ex4" number={4} title="Explore spatial data and attributes">
-        <p>Uses the zones layer from Exercise 3. This pack uses GeoJSON with full field names.</p>
+        <p>Uses the zones layer from Exercise 3. This pack uses GeoPackage with full field names (GeoJSON copies are optional).</p>
         <ol class="exercise-checklist">
           <ExerciseStep id="d1-ex4-1">Right-click the zones layer → Attribute Table.</ExerciseStep>
           <ExerciseStep id="d1-ex4-2">
@@ -235,7 +235,7 @@ Support: points.geojson, Roads.shp, output_hh.tif.</code></pre>
           <ExerciseStep id="d1-ex4-5">Close the table and save.</ExerciseStep>
         </ol>
         <p>
-          Municipality name fields are not on this GeoJSON layer.
+          Municipality name fields are not on this zones layer.
           Use <code>ZONE_NO</code> and the population fields for the Lab B map.
         </p>
       </ExerciseSection>
@@ -243,10 +243,10 @@ Support: points.geojson, Roads.shp, output_hh.tif.</code></pre>
       <ExerciseSection id="ex5" number={5} title="Point, line, and polygon features in Qatar">
         <p>
           <strong>Data:</strong>
-          <code>Data\points\points.geojson</code>,
-          <code>Data\roads\Roads.shp</code>.
+          <code>Data\points\points.gpkg</code> (layer <code>points</code>),
+          <code>Data\roads\roads.gpkg</code> (layer <code>roads</code>).
           Keep zones from Exercise 3 on the map.
-          Roads are large (~179k segments); add them when the classroom network is ready.
+          Roads are large (~179k segments); add them when the classroom machines are ready.
         </p>
         <ol class="exercise-checklist">
           <ExerciseStep id="d1-ex5-1">
@@ -255,9 +255,9 @@ Support: points.geojson, Roads.shp, output_hh.tif.</code></pre>
               <img class="ui-icon" src={addDataIcon} alt="" aria-hidden="true" />
               <strong>Add Data</strong>
             </span>
-            → add <code>Data\points\points.geojson</code>.
+            → add <code>Data\points\points.gpkg</code> (layer <code>points</code>).
           </ExerciseStep>
-          <ExerciseStep id="d1-ex5-2">Add <code>Data\roads\Roads.shp</code>.</ExerciseStep>
+          <ExerciseStep id="d1-ex5-2">Add <code>Data\roads\roads.gpkg</code> (layer <code>roads</code>).</ExerciseStep>
           <ExerciseStep id="d1-ex5-3">Keep census zones visible so you have polygon, line, and point layers together.</ExerciseStep>
           <ExerciseStep id="d1-ex5-4">Change symbols so points, lines, and zones are easy to tell apart.</ExerciseStep>
           <ExerciseStep id="d1-ex5-5">Open each attribute table and skim the columns.</ExerciseStep>
@@ -291,13 +291,13 @@ Support: points.geojson, Roads.shp, output_hh.tif.</code></pre>
       <ExerciseSection id="lab-pop" title="Lab B: one population map">
         <p>
           Start when the slides say <strong>Lab B — your turn</strong> (after the short afternoon concepts).
-          <strong>Data:</strong> <code>Data\blocks\census-blocks-2020.geojson</code> and
-          <code>Data\zones\census-zones-2020.geojson</code>.
+          <strong>Data:</strong> <code>Data\blocks\census-blocks-2020.gpkg</code> (layer <code>blocks</code>) and
+          <code>Data\zones\census-zones-2020.gpkg</code> (layer <code>zones</code>).
           This is the policy deliverable: a readable map, not a software tour.
         </p>
         <ol class="exercise-checklist">
           <ExerciseStep id="d1-lab-1">
-            Add <code>Data\blocks\census-blocks-2020.geojson</code> and <code>Data\zones\census-zones-2020.geojson</code> if they are not already on the map.
+            Add <code>Data\blocks\census-blocks-2020.gpkg</code> (layer <code>blocks</code>) and <code>Data\zones\census-zones-2020.gpkg</code> (layer <code>zones</code>) if they are not already on the map.
           </ExerciseStep>
           <ExerciseStep id="d1-lab-2">
             Leave Join, Calculate Field, and the Analysis tab alone for this lab.
@@ -342,10 +342,10 @@ Support: points.geojson, Roads.shp, output_hh.tif.</code></pre>
         <ol class="exercise-checklist">
           <ExerciseStep id="d1-ex9-1">Open your <code>Day-01\Data</code> folder.</ExerciseStep>
           <ExerciseStep id="d1-ex9-2">
-            Zones and blocks: <code>.geojson</code> (vector polygons, web-friendly, keeps full field names).
+            Zones and blocks: <code>.gpkg</code> GeoPackage (preferred in ArcGIS Pro; full field names). Matching <code>.geojson</code> copies are optional.
           </ExerciseStep>
-          <ExerciseStep id="d1-ex9-3">Points: <code>points.geojson</code>. Roads: shapefile set <code>Roads.shp</code> plus <code>.dbf</code>, <code>.shx</code>, etc.</ExerciseStep>
-          <ExerciseStep id="d1-ex9-4">DEM: <code>dem\output_hh.tif</code> (GeoTIFF raster).</ExerciseStep>
+          <ExerciseStep id="d1-ex9-3">Points: <code>points.gpkg</code>. Roads: <code>roads.gpkg</code> (shapefile <code>Roads.shp</code> also present).</ExerciseStep>
+          <ExerciseStep id="d1-ex9-4">DEM: <code>dem\output_hh.tif</code> (GeoTIFF raster — not replaced by GPKG).</ExerciseStep>
           <ExerciseStep id="d1-ex9-5">Skim one <code>README</code> in a subfolder if you want a source line for your layout.</ExerciseStep>
         </ol>
         <p>Browse under <code>Day-01\Data\</code> for every path on this page.</p>

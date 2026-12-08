@@ -1,0 +1,18 @@
+Day 1 start package: no finished .aprx.
+
+1. Unzip this package wherever you keep course files. The root folder should stay named Day-01.
+2. Open ArcGIS Pro → New Map project (blank).
+3. Follow the numbered steps on the course site (Day 1 → Exercise).
+
+Data paths (inside Day-01) — prefer GeoPackage (.gpkg) in ArcGIS Pro:
+
+  Data\blocks\census-blocks-2020.gpkg   layer: blocks   population map lab
+  Data\zones\census-zones-2020.gpkg     layer: zones    zones + population map lab
+  Data\points\points.gpkg               layer: points   Exercise 5
+  Data\roads\roads.gpkg                 layer: roads    Exercise 5
+  Data\dem\output_hh.tif                (GeoTIFF raster; not replaced by GPKG)
+
+Optional / alternate vector copies: matching .geojson files; roads also as Roads.shp.
+
+4. Afternoon population map: colour Population on blocks, or Density_2020 on zones. Export a layout PDF.
+5. Solved project Qatar_Spatial_Data_Integration.aprx is in the solution package only, not in this zip.

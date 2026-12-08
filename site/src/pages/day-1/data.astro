@@ -16,13 +16,13 @@ const base = import.meta.env.BASE_URL;
     <p class="label">Recommended workshop download</p>
     <p>
       Folder layout for the paths named on the <a href={`${base}day-1/exercise/`}>exercise page</a>.
-      Unzip wherever you like. Keep the root folder name <code>Day-01</code> (for example <code>…/Day-01/Data/zones/census-zones-2020.geojson</code>).
+      Unzip wherever you like. Keep the root folder name <code>Day-01</code> (for example <code>…/Day-01/Data/zones/census-zones-2020.gpkg</code>). Prefer GeoPackage in ArcGIS Pro; matching GeoJSON / shapefile copies are optional.
     </p>
     <ul>
-      <li><strong>Population lab:</strong> <code>Data\blocks\census-blocks-2020.geojson</code>, <code>Data\zones\census-zones-2020.geojson</code></li>
-      <li><strong>Exercise 3:</strong> <code>Data\zones\census-zones-2020.geojson</code></li>
-      <li><strong>Exercise 5:</strong> <code>Data\points\points.geojson</code>, <code>Data\roads\Roads.shp</code></li>
-      <li><strong>Exercises 6 and 10:</strong> <code>Data\dem\output_hh.tif</code> (COP30 DEM)</li>
+      <li><strong>Population lab:</strong> <code>Data\blocks\census-blocks-2020.gpkg</code> (layer <code>blocks</code>), <code>Data\zones\census-zones-2020.gpkg</code> (layer <code>zones</code>)</li>
+      <li><strong>Exercise 3:</strong> <code>Data\zones\census-zones-2020.gpkg</code> (layer <code>zones</code>)</li>
+      <li><strong>Exercise 5:</strong> <code>Data\points\points.gpkg</code> (layer <code>points</code>), <code>Data\roads\roads.gpkg</code> (layer <code>roads</code>)</li>
+      <li><strong>Exercises 6 and 10:</strong> <code>Data\dem\output_hh.tif</code> (COP30 DEM GeoTIFF — not replaced by GPKG)</li>
     </ul>
     <p>See <a href={`${base}day-1/exercise/`}>Exercise</a> for numbered step-by-step instructions.</p>
     <div class="btn-row">

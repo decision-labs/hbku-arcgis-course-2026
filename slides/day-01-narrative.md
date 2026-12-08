@@ -377,7 +377,7 @@ Full figure page for speaker notes: https://www.researchgate.net/figure/Surface-
 
 **You say:**
 
-Your pack uses GeoJSON for zones and a GeoTIFF for the DEM. Shapefile truncates field names and can break joins. Prefer GeoJSON or a geodatabase for census zones when you can.
+Your pack uses GeoPackage for vectors in ArcGIS Pro and a GeoTIFF for the DEM. Shapefile truncates field names and can break joins. Prefer GeoPackage for census zones in class.
 
 **Visual:** ![right fit](day-01-v2/shapefile-arcmap.jpg)
 

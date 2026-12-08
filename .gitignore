@@ -32,6 +32,7 @@ gdrive/**/*.prj
 gdrive/**/*.csv
 gdrive/**/*.xml
 gdrive/**/*.geojson
+gdrive/**/*.gpkg
 gdrive/**/*.aprx
 gdrive/**/*.jpg
 gdrive/**/*.jpeg

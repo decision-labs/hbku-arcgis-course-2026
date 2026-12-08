@@ -21,13 +21,13 @@ Numbered Day 1 exercise steps are on the course site under **Day 1 → Exercise*
 3. Open File Explorer and go to your `Day-01` folder.
 4. Read `START-HERE.txt` if it is present.
 5. Open ArcGIS Pro → create a **new blank** map project.
-6. Add these layers from `Data\` inside `Day-01`:
-   - `Data\blocks\census-blocks-2020.geojson`
-   - `Data\zones\census-zones-2020.geojson`
+6. Add these layers from `Data\` inside `Day-01` (GeoPackage — preferred in ArcGIS Pro):
+   - `Data\blocks\census-blocks-2020.gpkg` → layer `blocks`
+   - `Data\zones\census-zones-2020.gpkg` → layer `zones`
 
 When the map draws, continue if Qatar looks like Qatar. Blocks and zones in this pack use Qatar National Grid, QND95 (EPSG:2932), metres.
 
-If you only downloaded **start datasets** (no `Day-01` folder), create a blank project and add the `blocks/census-blocks-2020.geojson` and `zones/census-zones-2020.geojson` files from that download.
+If you only downloaded **start datasets** (no `Day-01` folder), create a blank project and add `blocks/census-blocks-2020.gpkg` (layer `blocks`) and `zones/census-zones-2020.gpkg` (layer `zones`) from that download. Matching `.geojson` files are optional/alternate only.
 
 ## Turn layers on and off
 
@@ -49,7 +49,7 @@ Contents is the list of layers, usually on the left.
 5. Close the table.
 6. In Contents, right-click the zones layer.
 7. Click Attribute Table.
-8. Find `Density_2020` and `Area_SqKM` (full names — this pack is GeoJSON, not shapefile).
+8. Find `Density_2020` and `Area_SqKM` (full names — this pack uses GeoPackage, not shapefile).
 9. Read the feature count. It is 91.
 10. Close the table.
 
@@ -113,7 +113,7 @@ If the page is still unfinished near 14:00, watch the export on the instructor s
 
 ## If you see a red exclamation mark
 
-A red exclamation mark means ArcGIS Pro lost the folder path. In ArcGIS Pro, browse to your unzipped `Day-01\Data\` folder and add the GeoJSON again. Do not open the solution package to “fix” paths.
+A red exclamation mark means ArcGIS Pro lost the folder path. In ArcGIS Pro, browse to your unzipped `Day-01\Data\` folder and add the GeoPackage again. Do not open the solution package to “fix” paths.
 
 ## You are done when
 
