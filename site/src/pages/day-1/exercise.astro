@@ -11,6 +11,7 @@ const basemapIcon = `${uiBase}/basemap.png`;
 const addDataIcon = `${uiBase}/add-data.png`;
 const locateIcon = `${uiBase}/locate.png`;
 const layerSymbolCue = `${uiBase}/contents-layer-symbol.png`;
+const pyramidsStatsCue = `${uiBase}/build-pyramids-statistics.png`;
 ---
 
 <BaseLayout title="Day 1 exercises" description="Numbered Day 1 exercise steps with Qatar data paths.">
@@ -294,6 +295,15 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
               <strong>Add Data</strong>
             </span>
             → add <code>Data\dem\output_hh.tif</code>.
+            If Pro asks to build pyramids and calculate statistics, leave <strong>Build</strong> and
+            <strong>Calculate</strong> checked → <strong>OK</strong>.
+            <img
+              class="ui-shot ui-shot-dialog"
+              src={pyramidsStatsCue}
+              alt="Build Pyramids and Calculate Statistics dialog for output_hh.tif: Build and Calculate checked, OK"
+              width="512"
+              height="500"
+            />
           </ExerciseStep>
           <ExerciseStep id="d1-ex6-2">Right-click the DEM → Zoom To Layer.</ExerciseStep>
           <ExerciseStep id="d1-ex6-3">Symbology → stretch or classified ramp so elevation reads clearly (higher vs lower).</ExerciseStep>
@@ -377,7 +387,10 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
           <ExerciseStep id="d1-ex10-1">
             On one map, have zones, points, and roads loaded (from Exercises 3 and 5).
           </ExerciseStep>
-          <ExerciseStep id="d1-ex10-2">Add <code>Data\dem\output_hh.tif</code> as a bottom layer (under the vectors).</ExerciseStep>
+          <ExerciseStep id="d1-ex10-2">
+            Add <code>Data\dem\output_hh.tif</code> as a bottom layer (under the vectors).
+            If the pyramids/statistics dialog appears again, leave Build and Calculate checked → OK.
+          </ExerciseStep>
           <ExerciseStep id="d1-ex10-3">
             Order layers in Contents: DEM at the bottom, then zones (semi-transparent if needed), roads, points on top.
           </ExerciseStep>
@@ -431,5 +444,9 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
     border: 1px solid var(--line);
     border-radius: 2px;
     background: #fff;
+  }
+
+  .ui-shot-dialog {
+    max-width: min(28rem, 100%);
   }
 </style>
