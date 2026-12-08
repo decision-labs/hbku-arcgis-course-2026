@@ -10,6 +10,7 @@ const uiBase = `${base}slides/day-01/ui`;
 const basemapIcon = `${uiBase}/basemap.png`;
 const addDataIcon = `${uiBase}/add-data.png`;
 const locateIcon = `${uiBase}/locate.png`;
+const layerSymbolCue = `${uiBase}/contents-layer-symbol.png`;
 ---
 
 <BaseLayout title="Day 1 exercises" description="Numbered Day 1 exercise steps with Qatar data paths.">
@@ -265,7 +266,17 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
           </ExerciseStep>
           <ExerciseStep id="d1-ex5-2">Add <code>Data\roads\Roads.shp</code> (or <code>day01.gdb</code> → <code>roads</code>).</ExerciseStep>
           <ExerciseStep id="d1-ex5-3">Keep census zones visible so you have polygon, line, and point layers together.</ExerciseStep>
-          <ExerciseStep id="d1-ex5-4">Change symbols so points, lines, and zones are easy to tell apart.</ExerciseStep>
+          <ExerciseStep id="d1-ex5-4">
+            In Contents, double-click the layer symbol (the color swatch under the layer name).
+            Change symbols so points, lines, and zones are easy to tell apart.
+            <img
+              class="ui-shot"
+              src={layerSymbolCue}
+              alt="Contents pane: Map, points layer, green point symbol selected under the layer name"
+              width="412"
+              height="164"
+            />
+          </ExerciseStep>
           <ExerciseStep id="d1-ex5-5">Open each attribute table and skim the columns.</ExerciseStep>
           <ExerciseStep id="d1-ex5-6">Save.</ExerciseStep>
         </ol>
@@ -410,5 +421,15 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
     border-radius: 2px;
     background: #fff;
     vertical-align: text-bottom;
+  }
+
+  .ui-shot {
+    display: block;
+    margin-top: 0.55rem;
+    max-width: min(20rem, 100%);
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: #fff;
   }
 </style>
