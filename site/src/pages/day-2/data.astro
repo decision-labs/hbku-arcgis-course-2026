@@ -6,27 +6,14 @@ import links from '../../data/drive-links.json';
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Day 2 data" description="Download Day 2 datasets and exercise package for the join-and-map workflow.">
+<BaseLayout title="Day 2 data" description="Download the Day 2 start package and optional datasets for the join-and-map workflow.">
   <div class="wrap">
     <p class="meta"><a href={`${base}day-2/`}>Day 2</a></p>
     <h1>Day 2: Data</h1>
-    <p class="lede">
-      Day 2 uses one zone layer and one jobs table. The participant version should stay light:
-      blank project, clean files, no broken <code>D:</code> paths, no prejoined solution layer.
-    </p>
+    <p class="lede">Download the Day 2 start package for the workshop. It keeps the folder paths on the exercise page unchanged.</p>
 
     <h2>Start (participants)</h2>
-    <p class="label">Datasets</p>
-    <p>
-      Preferred start files: <code>zone-2020.geojson</code> for the polygons and
-      <code>jobs-by-zone-2020.csv</code> for the table. Keep <code>ZONE_NO</code> and the
-      Day 2 field names exactly as used in class.
-    </p>
-    <div class="btn-row">
-      <DriveLink href={links.day02StartDatasets} label="Download Day 2 datasets" />
-    </div>
-
-    <p class="label">Full exercise package</p>
+    <p class="label">Start package (recommended for the workshop)</p>
     <p>
       Unzip wherever you like. Keep the root folder named <code>Day-02</code> so the paths on the
       <a href={`${base}day-2/exercise/`}>exercise page</a> stay the same.
@@ -42,7 +29,16 @@ const base = import.meta.env.BASE_URL;
       or solved density field on the zone data.
     </p>
     <div class="btn-row">
-      <DriveLink href={links.day02StartPackage} label="Download Day 2 package" />
+      <DriveLink href={links.day02StartPackage} label="Download Day 2 start package" />
+    </div>
+
+    <p class="label">Datasets only (optional / advanced)</p>
+    <p>
+      Same files, but without the workshop folder layout. Includes <code>zone-2020.geojson</code> and
+      <code>jobs-by-zone-2020.csv</code> with the Day 2 field names used in class.
+    </p>
+    <div class="btn-row">
+      <DriveLink href={links.day02StartDatasets} label="Download Day 2 datasets only" secondary />
     </div>
 
     <h2>Solution (instructor / after class)</h2>
@@ -51,8 +47,8 @@ const base = import.meta.env.BASE_URL;
       and example exports used in class.
     </p>
     <div class="btn-row">
-      <DriveLink href={links.day02SolutionDatasets} label="Solution datasets" secondary />
-      <DriveLink href={links.day02SolutionPackage} label="Solution package" secondary />
+      <DriveLink href={links.day02SolutionDatasets} label="Download Day 2 solution datasets" secondary />
+      <DriveLink href={links.day02SolutionPackage} label="Download Day 2 solution package" secondary />
     </div>
   </div>
 </BaseLayout>
