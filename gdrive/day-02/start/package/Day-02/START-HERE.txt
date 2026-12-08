@@ -1,17 +1,21 @@
-Day 2 start package: join one jobs table to one zone layer.
+Day 2 start package: economic sectors by zone (counts only) + zones (no Tot_Pop).
 
 1. Unzip this package wherever you keep course files. Keep the root folder named Day-02.
 2. Read the Day 2 Exercise page for the numbered steps.
 3. Open ArcGIS Pro and create a new blank map project.
-4. Add Data\\zones\\zone-2020.shp (preferred). GeoPackage/GeoJSON copies are optional.
-5. Add Data\\tables\\jobs-by-zone-2020.csv.
-6. Join on ZONE_NO.
-7. Map Prvt_Pct, export one layout PDF, and write three short policy bullets.
+4. Add Data\zones\zone-2020.shp
+5. Add Data\economic\Population_by_Major_Economic_Sectors_by_Zone_2020\Population_by_Major_Economic_Sectors_by_Zone_2020.shp
+6. On the economic layer, Add Field for the seven *_Pct columns and Calculate Field each share.
+7. Join Field (ZONE_NO) onto zone-2020.
+8. Map Total_Econ then Prvt_Pct, export one layout PDF.
+9. Create two stacked bar charts.
+10. For the scatter: add Day-01 census-blocks, Summary Statistics (SUM Population by ZONENO2020), Join Field onto zones as Tot_Pop, then scatter Tot_Pop vs Total_Econ with a linear trend.
+11. Write three short policy bullets.
 
-Checks before you map:
-- The zone layer is QND95 / EPSG:2932.
-- The jobs table has 91 rows.
-- The joined layer should still show 91 zones.
+Checks:
+- Economic layer has counts only at start (no Prvt_Pct until you calculate it).
+- Both layers should show 91 features.
+- Zones do not ship with Tot_Pop; build it from Day-01 census blocks (Exercise 8).
 
 Do not start from a finished .aprx.
 Do not rely on D: paths.

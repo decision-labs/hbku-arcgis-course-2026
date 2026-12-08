@@ -3,7 +3,11 @@ import type { SchemaAcronym, SchemaField, SchemaLayer } from './schema-guide';
 export const day2SchemaAcronyms: SchemaAcronym[] = [
   {
     term: 'ZONE_NO',
-    meaning: 'Census zone number. The Day 2 join key on both the zone layer and the jobs table.',
+    meaning: 'Census zone number. The Day 2 join key on zones and the economic-sector layer.',
+  },
+  {
+    term: 'ZONENO2020',
+    meaning: 'Zone number on Day 1 census blocks. Join to zones ZONE_NO when building Tot_Pop.',
   },
   {
     term: 'QND95',
@@ -18,38 +22,50 @@ const zoneFields: SchemaField[] = [
     name: 'MUNICIPAL_ / MUNICIPALI',
     meaning: 'Municipality code / English name (shapefile-truncated). Do not join on these.',
   },
-];
-
-const jobsFields: SchemaField[] = [
-  { name: 'ZONE_NO', meaning: 'Zone number. Must match the zone layer.', lab: true },
-  { name: 'Total_Econ', meaning: 'Count of economic activity / employment by zone. Size question.', lab: true },
-  { name: 'Private', meaning: 'Private-sector count (still a count, not a share).' },
   {
-    name: 'Prvt_Pct',
-    meaning: 'Private-sector share, percent. Final hypothesis map field.',
+    name: 'Tot_Pop',
+    meaning: 'Total population by zone. Not in the start pack — build from census blocks for the scatter.',
     lab: true,
   },
-  { name: 'Govt_Pct / GovEst_Pct', meaning: 'Government / government-establishment shares, percent.' },
-  { name: 'Mixed_Pct / Diplo_Pct / NonPrt_Pct / Hsehld_Pct', meaning: 'Other sector shares, percent. Not required today.' },
+];
+
+const economicFields: SchemaField[] = [
+  { name: 'ZONE_NO', meaning: 'Zone number. Must match the zone layer.', lab: true },
+  { name: 'Total_Econ', meaning: 'Count of economically active population by zone. Size question.', lab: true },
+  { name: 'Private', meaning: 'Private-sector count (still a count, not a share).' },
+  {
+    name: 'Government / GovEst / Mixed / Diplomatic / NonProfit / Household',
+    meaning: 'Sector counts. Start pack has counts only.',
+  },
+  {
+    name: 'Prvt_Pct',
+    meaning: 'Private-sector share, percent. You Calculate Field this (and the other *_Pct fields). Final map field.',
+    lab: true,
+  },
+  {
+    name: 'Govt_Pct / GovEst_Pct / Mixed_Pct / Diplo_Pct / NonPrt_Pct / Hsehld_Pct',
+    meaning: 'Other sector shares. Calculate Field each after adding the fields.',
+  },
 ];
 
 export const day2SchemaLayers: SchemaLayer[] = [
   {
     title: 'Zones',
     path: 'Data\\zones\\zone-2020.shp',
-    summary: '91 polygons in QND95. Also available as .gpkg / .geojson in the pack.',
+    summary: '91 polygons in QND95. No prebuilt Tot_Pop.',
     fields: zoneFields,
   },
   {
-    title: 'Jobs table',
-    path: 'Data\\tables\\jobs-by-zone-2020.csv',
-    summary: '91 rows. One row per zone for the attribute join.',
-    fields: jobsFields,
+    title: 'Economic sectors by zone',
+    path: 'Data\\economic\\Population_by_Major_Economic_Sectors_by_Zone_2020\\Population_by_Major_Economic_Sectors_by_Zone_2020.shp',
+    summary: '91 polygons. Counts only at start; calculate *_Pct before mapping shares.',
+    fields: economicFields,
   },
 ];
 
 export const day2SchemaNotes: string[] = [
-  'Join ZONE_NO to ZONE_NO. Do not join on municipality name fields.',
-  'After the join, the layer should still show 91 zones. Check Total_Econ, Private, and Prvt_Pct.',
-  'Count answers size. Share answers composition. The final map is Prvt_Pct.',
+  'Join ZONE_NO to ZONE_NO for economic attributes. Do not join on municipality name fields.',
+  'After Join Field, the zone layer should still show 91 features. Check Total_Econ, Private, and Prvt_Pct.',
+  'Count answers size. Share answers composition. The final layout map is Prvt_Pct.',
+  'For the scatter, add Day 1 census-blocks, Summary Statistics (SUM Population by ZONENO2020), Join Field onto zones as Tot_Pop.',
 ];

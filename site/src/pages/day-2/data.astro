@@ -12,7 +12,7 @@ import {
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Day 2 data" description="Download the Day 2 start package and optional datasets for the join-and-map workflow.">
+<BaseLayout title="Day 2 data" description="Download the Day 2 start package for the economic-sector calculate-join-map workflow.">
   <div class="wrap">
     <p class="meta"><a href={`${base}day-2/`}>Day 2</a></p>
     <h1>Day 2: Data</h1>
@@ -25,14 +25,26 @@ const base = import.meta.env.BASE_URL;
       <a href={`${base}day-2/exercise/`}>exercise page</a> stay the same.
     </p>
     <ul>
-      <li><strong>Zones:</strong> <code>Data\zones\zone-2020.shp</code> (also <code>.gpkg</code> / <code>.geojson</code>)</li>
-      <li><strong>Jobs table:</strong> <code>Data\tables\jobs-by-zone-2020.csv</code></li>
-      <li><strong>Join key:</strong> <code>ZONE_NO</code></li>
+      <li><strong>Zones:</strong> <code>Data\zones\zone-2020.shp</code> (<code>ZONE_NO</code>; no prebuilt <code>Tot_Pop</code>)</li>
+      <li>
+        <strong>Economic sectors:</strong>
+        <code>Data\economic\Population_by_Major_Economic_Sectors_by_Zone_2020\Population_by_Major_Economic_Sectors_by_Zone_2020.shp</code>
+      </li>
+      <li>
+        <strong>Census blocks (for scatter Tot_Pop):</strong> Day 1
+        <code>Data\blocks\census-blocks-2020.shp</code> —
+        <a href={`${base}day-1/data/`}>Day 1 Data</a>
+      </li>
+      <li><strong>Join keys:</strong> economic ↔ zones on <code>ZONE_NO</code>; blocks ↔ zones on <code>ZONENO2020</code> ↔ <code>ZONE_NO</code></li>
+      <li>
+        <strong>Shares:</strong> not precomputed — add and calculate
+        <code>Prvt_Pct</code> and the other <code>*_Pct</code> fields
+      </li>
       <li><strong>Final map field:</strong> <code>Prvt_Pct</code></li>
     </ul>
     <p>
-      The start pack should exclude any finished <code>.aprx</code>, prejoined polygon layer,
-      or solved density field on the zone data.
+      The start pack excludes any finished <code>.aprx</code>, prejoined polygon layer,
+      and precomputed percentage fields on the economic layer.
     </p>
     <div class="btn-row">
       <DriveLink href={links.day02StartPackage} label="Download Day 2 start package" />
@@ -40,8 +52,7 @@ const base = import.meta.env.BASE_URL;
 
     <p class="label">Datasets only (optional / advanced)</p>
     <p>
-      Same files, but without the workshop folder layout. Includes <code>zone-2020.shp</code> (plus
-      <code>.gpkg</code> / <code>.geojson</code>) and <code>jobs-by-zone-2020.csv</code> with the Day 2 field names used in class.
+      Same files, but without the workshop folder layout.
     </p>
     <div class="btn-row">
       <DriveLink href={links.day02StartDatasets} label="Download Day 2 datasets only" secondary />
@@ -58,7 +69,7 @@ const base = import.meta.env.BASE_URL;
 
     <h2>Source / metadata</h2>
     <p>
-      Provenance for the Day 2 join pack. Links open in a new tab. Where the course repo has no public URL, that is marked clearly.
+      Provenance for the Day 2 pack. Links open in a new tab. Where the course repo has no public URL, that is marked clearly.
     </p>
     <ul>
       <li>
@@ -71,9 +82,10 @@ const base = import.meta.env.BASE_URL;
         <a href={links.day01ZonesFeatureService} target="_blank" rel="noopener noreferrer">FeatureServer</a>
       </li>
       <li>
-        <strong>Jobs table</strong> (<code>tables/jobs-by-zone-2020.csv</code>) —
-        Population by Major Economic Sectors by Zone 2020 (classroom CSV is 91 zone rows for the
-        <code>ZONE_NO</code> join).
+        <strong>Economic sectors by zone</strong>
+        (<code>economic/Population_by_Major_Economic_Sectors_by_Zone_2020.shp</code>) —
+        Population by Major Economic Sectors by Zone 2020. Start pack has <em>counts only</em>;
+        calculate sector percentages in ArcGIS Pro.
         Official related census table:
         <a href={links.day02JobsEconomicSectorsMapServer} target="_blank" rel="noopener noreferrer"
           >Census_District MapServer /24</a
@@ -84,8 +96,8 @@ const base = import.meta.env.BASE_URL;
 
     <h2>Solution (instructor / after class)</h2>
     <p>
-      Solution materials can include the finished ArcGIS Pro project, a joined reference layer,
-      and example exports used in class.
+      Solution materials can include the finished ArcGIS Pro project, a joined reference layer
+      with calculated <code>*_Pct</code> fields, and example exports used in class.
     </p>
     <div class="btn-row">
       <DriveLink href={links.day02SolutionDatasets} label="Download Day 2 solution datasets" secondary />

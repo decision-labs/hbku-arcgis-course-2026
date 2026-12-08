@@ -17,15 +17,28 @@ const base = import.meta.env.BASE_URL;
 
 const day2LabFlow = `flowchart TB
   Z["zones/zone-2020.shp<br/>91 polygons · QND95 · ZONE_NO"]
-  J["tables/jobs-by-zone-2020.csv<br/>91 rows · ZONE_NO · Total_Econ · Private · Prvt_Pct"]
-  Z --> JOIN["Lab A: attribute join on ZONE_NO"]
-  J --> JOIN
-  JOIN --> CHECK["Joined zones<br/>still 91 · check Total_Econ · Private · Prvt_Pct"]
-  CHECK --> COUNT["Map Total_Econ<br/>count = size"]
-  COUNT --> SHARE["Map Prvt_Pct<br/>share = composition"]
-  SHARE --> OUT["Lab B: A4 PDF + three policy bullets<br/>count · share · one limit"]`;
+  E["economic sectors shapefile<br/>91 · ZONE_NO · counts only · no *_Pct yet"]
+  B["Day 1 census-blocks<br/>Population · ZONENO2020"]
+  Z --> CALC["Lab A: Calculate Field *_Pct"]
+  E --> CALC
+  CALC --> JOIN["Join Field on ZONE_NO"]
+  JOIN --> MAP["Lab B: map Total_Econ then Prvt_Pct · layout PDF"]
+  MAP --> CHART["Lab C: stacked charts"]
+  B --> TOT["Summary Statistics → Tot_Pop"]
+  JOIN --> SCAT["Scatter Tot_Pop vs Total_Econ + linear trend"]
+  TOT --> SCAT
+  CHART --> OUT["Three policy bullets"]
+  SCAT --> OUT`;
 const uiBase = `${base}slides/day-01/ui`;
+const day2UiBase = `${base}slides/day-02/ui`;
+const calculateFieldsVideo = `${day2UiBase}/calculate-fields.mp4`;
+const joinTablesVideo = `${day2UiBase}/join-tables.mp4`;
+const symbologyTotalEconPrvtPctVideo = `${day2UiBase}/symbology-total-econ-prvt-pct.mp4`;
+const chartSectorCompositionVideo = `${day2UiBase}/chart-sector-composition.mp4`;
+const scatterLinearTrendVideo = `${day2UiBase}/scatter-linear-trend.mp4`;
 const addDataIcon = `${uiBase}/add-data.png`;
+const attributeTableAddFieldCue = `${uiBase}/attribute-table-add-field.png`;
+const fieldsAddPctDoubleCue = `${uiBase}/fields-add-pct-double.png`;
 const symbologyRightClickCue = `${uiBase}/symbology-right-click.png`;
 const symbologyGraduatedColorsCue = `${uiBase}/symbology-graduated-colors.png`;
 const symbologyFieldCue = `${uiBase}/symbology-field-population.png`;
@@ -38,36 +51,51 @@ const legendElementTitleCue = `${uiBase}/legend-element-title.png`;
 const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
 ---
 
-<BaseLayout title="Day 2 exercises" description="Day 2 join workflow: add zones, add a jobs table, join on ZONE_NO, and export one indicator map.">
+<BaseLayout title="Day 2 exercises" description="Day 2 economic activity lab: calculate sector shares, join to zones, map count and share, charts, and population–economy scatter.">
   <div class="wrap exercise-prose">
     <p class="meta"><a href={`${base}day-2/`}>Day 2</a></p>
     <h1>Day 2 exercises</h1>
     <p class="lede">
-      Download the <a href={`${base}day-2/data/`} target="_blank" rel="noopener noreferrer">Day 2 start package</a> (recommended for the workshop), unzip it, and keep the
+      Download the <a href={`${base}day-2/data/`} target="_blank" rel="noopener noreferrer">Day 2 start package</a>, unzip it, and keep the
       root folder named <code>Day-02</code>. Paths below are inside that folder
       (use backslashes in ArcGIS Pro on Windows).
     </p>
 
     <div class="stub-note">
-      <strong>Today’s flow.</strong> Join first, then map. The start pack should open with a blank project,
-      not a solved <code>.aprx</code>. The final output is one indicator map and three short policy bullets.
+      <strong>Today’s flow.</strong> Add zones and the economic-sector layer → calculate sector
+      percentage fields → join onto zones → map a count and a share → two stacked charts →
+      one scatter with a linear trend → three policy bullets.
+      Start from a blank map project, not a solved <code>.aprx</code>.
     </div>
 
     <div class="stub-note">
-      <strong>Field names for this lab.</strong> The source materials use <code>ZONE_NO</code>,
-      <code>Total_Econ</code>, <code>Private</code>, and <code>Prvt_Pct</code>. Keep those names in the
-      Day 2 pack so the slides, site, and classroom talk match.
+      <strong>Population maps vs zone totals.</strong>
+      The readable population / density layouts are
+      <a href={`${base}day-1/exercise/#lab-pop`}>Day 1 Lab B</a>.
+      Day 2 zones do <strong>not</strong> ship with <code>Tot_Pop</code>.
+      For the scatter (Exercise 8), rebuild zone totals from Day 1 census blocks:
+      <strong>Summary Statistics</strong> (SUM <code>Population</code> by zone) →
+      <strong>Join Field</strong> onto <code>zone-2020</code>.
     </div>
 
     <div class="stub-note">
-      <strong>Today&apos;s join rule.</strong>
-      Layer: <code>Data\zones\zone-2020.shp</code> (preferred; <code>.gpkg</code> / <code>.geojson</code> also in the pack).
-      Table: <code>Data\tables\jobs-by-zone-2020.csv</code>.
-      Join <code>ZONE_NO</code> to <code>ZONE_NO</code>.
-      Check <code>Total_Econ</code>, <code>Private</code>, and <code>Prvt_Pct</code> after the join.
-      Other sector percentages exist, but you do not need them today.
-      Do not join on municipality name fields.
-      Need the Day 1 file roles again? See the <a href={`${base}day-1/exercise/#data-model`}>Day 1 data model cheat sheet</a>.
+      <strong>You calculate the shares.</strong>
+      The economic shapefile ships with <strong>counts only</strong>
+      (<code>Government</code>, <code>GovEst</code>, <code>Mixed</code>, <code>Private</code>,
+      <code>Diplomatic</code>, <code>NonProfit</code>, <code>Household</code>, <code>Total_Econ</code>).
+      There are no <code>*_Pct</code> fields yet. You add and calculate them with
+      <strong>Calculate Field</strong> before you map.
+    </div>
+
+    <div class="stub-note">
+      <strong>Today&apos;s join rules.</strong>
+      Zones: <code>Data\zones\zone-2020.shp</code> (<code>ZONE_NO</code>; no <code>Tot_Pop</code> yet).
+      Economic layer: <code>Data\economic\Population_by_Major_Economic_Sectors_by_Zone_2020\Population_by_Major_Economic_Sectors_by_Zone_2020.shp</code>.
+      After you create the percentage fields, <strong>Join Field</strong> economic attributes onto zones on
+      <code>ZONE_NO</code> ↔ <code>ZONE_NO</code>.
+      Later, join block-level population totals the same way:
+      blocks <code>ZONENO2020</code> ↔ zones <code>ZONE_NO</code>.
+      Do not join on municipality names.
     </div>
 
     <nav aria-label="Exercise list">
@@ -77,27 +105,30 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
         <li><a href="#schema-metadata">Schema and metadata</a></li>
         <li><a href="#sources">Data sources</a></li>
         <li><a href="#setup">Shared setup</a></li>
-        <li><a href="#lab-a">Lab A: add and join</a></li>
-        <li><a href="#ex1">Exercise 1: add the zone layer</a></li>
-        <li><a href="#ex2">Exercise 2: add the jobs table</a></li>
-        <li><a href="#ex3">Exercise 3: join on <code>ZONE_NO</code></a></li>
-        <li><a href="#ex4">Exercise 4: verify the join</a></li>
-        <li><a href="#lab-b">Lab B: one indicator map</a></li>
-        <li><a href="#ex5">Exercise 5: map a count, then a share</a></li>
-        <li><a href="#ex6">Exercise 6: export one layout</a></li>
-        <li><a href="#ex7">Exercise 7: write three policy bullets</a></li>
+        <li><a href="#lab-a">Lab A: add, calculate, join</a></li>
+        <li><a href="#ex1">Exercise 1: add zones and economic data</a></li>
+        <li><a href="#ex2">Exercise 2: add percentage fields</a></li>
+        <li><a href="#ex3">Exercise 3: calculate sector shares</a></li>
+        <li><a href="#ex4">Exercise 4: join to zones and verify</a></li>
+        <li><a href="#lab-b">Lab B: maps and layout</a></li>
+        <li><a href="#ex5">Exercise 5: map Total_Econ, then Private / Prvt_Pct</a></li>
+        <li><a href="#ex6">Exercise 6: export the share layout</a></li>
+        <li><a href="#lab-c">Lab C: charts and relationship</a></li>
+        <li><a href="#ex7">Exercise 7: stacked sector charts</a></li>
+        <li><a href="#ex8">Exercise 8: population–economy scatter + linear trend</a></li>
+        <li><a href="#ex9">Exercise 9: three policy bullets</a></li>
       </ol>
     </nav>
 
     <section id="lab-data-flow" class="laws-cheatsheet" aria-labelledby="lab-data-flow-title">
       <h2 id="lab-data-flow-title">Lab and data flow</h2>
       <p>
-        One layer, one table, one key. Lab A joins. Lab B maps a count, then a share, then exports.
-        Do not join on municipality name fields.
+        Calculate shares on the economic layer, join onto zones, map count then share, then charts and
+        a population–economy scatter. Do not join on municipality name fields.
       </p>
       <MermaidDiagram
         diagram={day2LabFlow}
-        caption="Attribute join on ZONE_NO. The final hypothesis map is Prvt_Pct, not the count alone."
+        caption="Calculate Field *_Pct, Join Field on ZONE_NO, then maps, charts, and Tot_Pop vs Total_Econ."
       />
     </section>
 
@@ -124,11 +155,16 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
           <a href={links.qatarAtlasPortal} target="_blank" rel="noopener noreferrer">Atlas portal</a>
         </li>
         <li>
-          Jobs table (<code>jobs-by-zone-2020.csv</code>) —
-          Population by Major Economic Sectors by Zone 2020 ·
+          Economic sectors by zone (<code>Population_by_Major_Economic_Sectors_by_Zone_2020.shp</code>) —
+          counts only in the start pack (you calculate <code>*_Pct</code>) ·
           <a href={links.day02JobsEconomicSectorsMapServer} target="_blank" rel="noopener noreferrer"
             >MapServer /24</a
           >
+        </li>
+        <li>
+          Census blocks for zone population totals (Exercise 8) —
+          Day 1 start package <code>Data\blocks\census-blocks-2020.shp</code>
+          (<a href={`${base}day-1/data/`} target="_blank" rel="noopener noreferrer">Day 1 Data</a>).
         </li>
       </ul>
     </section>
@@ -144,22 +180,28 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
           </ExerciseStep>
           <ExerciseStep id="d2-setup-3">Read <code>Day-02\START-HERE.txt</code>.</ExerciseStep>
           <ExerciseStep id="d2-setup-4">
-            Open ArcGIS Pro → <strong>New Project</strong> → <strong>Map</strong>. Save it in your workshop folder.
+            Open ArcGIS Pro → <strong>New Project</strong> → <strong>Map</strong>.
+            Name example: <code>Employment_Activity_Analysis</code>. Save in your workshop folder.
             Do not begin from a finished Day 2 <code>.aprx</code>.
           </ExerciseStep>
         </ol>
       </ExerciseSection>
 
       <section id="lab-a" class="exercise-lab-banner" aria-labelledby="lab-a-title">
-        <h2 id="lab-a-title">Lab A — add and join</h2>
+        <h2 id="lab-a-title">Lab A — add, calculate, join</h2>
         <p>
-          Start when the slides say <strong>Lab A — your turn</strong>. Goal: put the zone polygons and the jobs
-          table in the same map project, then join them on <code>ZONE_NO</code>.
+          Start when the slides say <strong>Lab A — your turn</strong>. Goal: get both layers in the
+          project, create the seven share fields, then join the economic attributes onto the zones.
         </p>
       </section>
 
-      <ExerciseSection id="ex1" number={1} title="Add the zone layer">
-        <p><strong>Data:</strong> <code>Data\zones\zone-2020.shp</code></p>
+      <ExerciseSection id="ex1" number={1} title="Add zones and the economic-sector layer">
+        <p>
+          <strong>Data:</strong>
+          <code>Data\zones\zone-2020.shp</code>
+          and
+          <code>Data\economic\Population_by_Major_Economic_Sectors_by_Zone_2020\Population_by_Major_Economic_Sectors_by_Zone_2020.shp</code>
+        </p>
         <ol class="exercise-checklist">
           <ExerciseStep id="d2-ex1-1">
             Map →
@@ -169,111 +211,211 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
             </span>
             → browse to your <code>Day-02</code> folder.
           </ExerciseStep>
-          <ExerciseStep id="d2-ex1-2">Add <code>Data\zones\zone-2020.shp</code> (or <code>.gpkg</code> if you prefer).</ExerciseStep>
-          <ExerciseStep id="d2-ex1-3">Zoom to the layer and confirm that the zone layer covers Qatar.</ExerciseStep>
-          <ExerciseStep id="d2-ex1-4">Open the attribute table and find <code>ZONE_NO</code>.</ExerciseStep>
-          <ExerciseStep id="d2-ex1-5">Save the project.</ExerciseStep>
+          <ExerciseStep id="d2-ex1-2">Add <code>Data\zones\zone-2020.shp</code>.</ExerciseStep>
+          <ExerciseStep id="d2-ex1-3">
+            Add <code>Data\economic\Population_by_Major_Economic_Sectors_by_Zone_2020\Population_by_Major_Economic_Sectors_by_Zone_2020.shp</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex1-4">
+            Open the economic layer attribute table. Confirm these count fields:
+            <code>ZONE_NO</code>, <code>Government</code>, <code>GovEst</code>, <code>Mixed</code>,
+            <code>Private</code>, <code>Diplomatic</code>, <code>NonProfit</code>,
+            <code>Household</code>, <code>Total_Econ</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex1-5">
+            Open the zones table. Confirm <code>ZONE_NO</code> (and density / area fields if present).
+            There is no <code>Tot_Pop</code> yet — you build that in Exercise 8 from census blocks.
+            Both layers should show 91 features.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex1-6">Save the project.</ExerciseStep>
         </ol>
       </ExerciseSection>
 
-      <ExerciseSection id="ex2" number={2} title="Add the jobs table">
-        <p><strong>Data:</strong> <code>Data\tables\jobs-by-zone-2020.csv</code></p>
+      <ExerciseSection id="ex2" number={2} title="Add the seven percentage fields">
+        <p>Work in the <strong>economic-sector</strong> layer table (not the zones table yet).</p>
         <ol class="exercise-checklist">
           <ExerciseStep id="d2-ex2-1">
-            Map →
-            <span class="ui-control">
-              <img class="ui-icon" src={addDataIcon} alt="" aria-hidden="true" />
-              <strong>Add Data</strong>
-            </span>
-            → add <code>Data\tables\jobs-by-zone-2020.csv</code>.
+            Open the economic layer attribute table → <strong>Add</strong> (Add Field).
+            <img
+              class="ui-shot"
+              src={attributeTableAddFieldCue}
+              alt="Attribute table toolbar: Add Field button next to Calculate"
+              width="588"
+              height="136"
+            />
           </ExerciseStep>
           <ExerciseStep id="d2-ex2-2">
-            In Contents, find the standalone table and open it. Look for <code>ZONE_NO</code>,
-            <code>Total_Econ</code>, <code>Private</code>, and <code>Prvt_Pct</code>.
+            Create these fields, data type <strong>Double</strong> (aliases optional):
+            <ul>
+              <li><code>Prvt_Pct</code> — Private Sector (%)</li>
+              <li><code>Govt_Pct</code> — Government Sector (%)</li>
+              <li><code>GovEst_Pct</code> — Government Establishment (%)</li>
+              <li><code>Mixed_Pct</code> — Mixed Sector (%)</li>
+              <li><code>Diplo_Pct</code> — Diplomatic Sector (%)</li>
+              <li><code>NonPrt_Pct</code> — Non-Profit Sector (%)</li>
+              <li><code>Hsehld_Pct</code> — Household Sector (%)</li>
+            </ul>
+            Aim for this Fields view (each <code>*_Pct</code> row is Double):
+            <img
+              class="ui-shot ui-shot-map"
+              src={fieldsAddPctDoubleCue}
+              alt="Fields view: Prvt_Pct through Hsehld_Pct added with Data Type Double"
+              width="1024"
+              height="791"
+            />
           </ExerciseStep>
-          <ExerciseStep id="d2-ex2-3">Check the record count. It should be one row per zone.</ExerciseStep>
-          <ExerciseStep id="d2-ex2-4">
-            Confirm that the year is 2020 and that these are zone values, not block values.
-          </ExerciseStep>
+          <ExerciseStep id="d2-ex2-3">Save / close the Fields view so the new columns appear in the table.</ExerciseStep>
         </ol>
       </ExerciseSection>
 
-      <ExerciseSection id="ex3" number={3} title="Join the jobs table to the zones">
+      <ExerciseSection id="ex3" number={3} title="Calculate sector shares">
         <p>
-          Use the zone layer from Exercise 1 and the standalone jobs table from Exercise 2.
-          Join on <code>ZONE_NO</code>.
+          For each percentage field: right-click the field heading → <strong>Calculate Field</strong> →
+          Expression Type <strong>Python 3</strong>. If <code>Total_Econ</code> is 0, leave the cell Null
+          (do not force a zero share).
         </p>
+        <video
+          class="ui-video"
+          controls
+          playsinline
+          preload="metadata"
+          src={calculateFieldsVideo}
+        >
+          Calculate Field walkthrough (screen recording).
+        </video>
         <ol class="exercise-checklist">
-          <ExerciseStep id="d2-ex3-1">Right-click the zone layer → <strong>Joins and Relates</strong> → <strong>Add Join</strong>.</ExerciseStep>
-          <ExerciseStep id="d2-ex3-2">Input join field: <code>ZONE_NO</code>.</ExerciseStep>
-          <ExerciseStep id="d2-ex3-3">Join table: <code>jobs-by-zone-2020.csv</code>.</ExerciseStep>
-          <ExerciseStep id="d2-ex3-4">Join table field: <code>ZONE_NO</code>.</ExerciseStep>
-          <ExerciseStep id="d2-ex3-5">Run the join, then keep the joined zone layer selected.</ExerciseStep>
+          <ExerciseStep id="d2-ex3-1">
+            <code>Prvt_Pct</code>:
+            <code>(!Private! / !Total_Econ!) * 100</code>
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex3-2">
+            <code>Govt_Pct</code>:
+            <code>(!Government! / !Total_Econ!) * 100</code>
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex3-3">
+            <code>GovEst_Pct</code>:
+            <code>(!GovEst! / !Total_Econ!) * 100</code>
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex3-4">
+            <code>Mixed_Pct</code>:
+            <code>(!Mixed! / !Total_Econ!) * 100</code>
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex3-5">
+            <code>Diplo_Pct</code>:
+            <code>(!Diplomatic! / !Total_Econ!) * 100</code>
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex3-6">
+            <code>NonPrt_Pct</code>:
+            <code>(!NonProfit! / !Total_Econ!) * 100</code>
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex3-7">
+            <code>Hsehld_Pct</code>:
+            <code>(!Household! / !Total_Econ!) * 100</code>
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex3-8">
+            Spot-check zone <code>57</code>: <code>Prvt_Pct</code> should be about <strong>99.3</strong>.
+            Zone <code>21</code>: <code>GovEst_Pct</code> about <strong>71</strong>. Write one figure down for Exercise 9.
+          </ExerciseStep>
         </ol>
       </ExerciseSection>
 
-      <ExerciseSection id="ex4" number={4} title="Verify the join before you map">
+      <ExerciseSection id="ex4" number={4} title="Join economic attributes to the zones">
+        <p>
+          Transfer the employment counts and the seven percentage fields onto
+          <code>zone-2020</code> so maps and charts use one polygon layer.
+        </p>
+        <video
+          class="ui-video"
+          controls
+          playsinline
+          preload="metadata"
+          src={joinTablesVideo}
+        >
+          Join Field walkthrough (screen recording).
+        </video>
         <ol class="exercise-checklist">
-          <ExerciseStep id="d2-ex4-1">Open the joined zone table.</ExerciseStep>
-          <ExerciseStep id="d2-ex4-2">
-            Scroll to the joined columns and confirm that <code>Total_Econ</code>, <code>Private</code>,
-            and <code>Prvt_Pct</code> are now available on the polygons.
+          <ExerciseStep id="d2-ex4-1">
+            Analysis → Tools → search <strong>Join Field</strong> (or right-click zones →
+            <strong>Joins and Relates</strong> → <strong>Add Join</strong>).
           </ExerciseStep>
-          <ExerciseStep id="d2-ex4-3">Check that the joined layer still has 91 zones.</ExerciseStep>
+          <ExerciseStep id="d2-ex4-2">
+            Input Table: <code>zone-2020</code>. Input Join Field: <code>ZONE_NO</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex4-3">
+            Join Table: the economic-sector layer. Join Table Field: <code>ZONE_NO</code>.
+          </ExerciseStep>
           <ExerciseStep id="d2-ex4-4">
-            Spot-check one row. Read one <code>ZONE_NO</code> and its <code>Prvt_Pct</code> value from the table.
+            Transfer / include: sector counts, <code>Total_Econ</code>, and all seven
+            <code>*_Pct</code> fields.
           </ExerciseStep>
           <ExerciseStep id="d2-ex4-5">
-            If most joined cells are blank, stop and re-check year, unit, and join key before you continue.
+            Run the join. Open the zones table and confirm <code>Total_Econ</code>, <code>Private</code>,
+            and <code>Prvt_Pct</code> are on the polygons. Still 91 zones. Do not replace Null with zero.
           </ExerciseStep>
         </ol>
       </ExerciseSection>
 
       <section id="lab-b" class="exercise-lab-banner" aria-labelledby="lab-b-title">
-        <h2 id="lab-b-title">Lab B — one indicator map</h2>
+        <h2 id="lab-b-title">Lab B — maps and layout</h2>
         <p>
-          Start when the slides say <strong>Lab B — your turn</strong>. Goal: compare a count and a share,
-          then export one layout that answers the hypothesis.
+          Start when the slides say <strong>Lab B — your turn</strong>. Colour
+          <code>Total_Econ</code>, then a private-sector view, then export the
+          <code>Prvt_Pct</code> page.
         </p>
       </section>
 
-      <ExerciseSection id="ex5" number={5} title="Map a count, then a share">
+      <ExerciseSection id="ex5" number={5} title="Map Total_Econ, then Private / Prvt_Pct">
+        <video
+          class="ui-video"
+          controls
+          playsinline
+          preload="metadata"
+          src={symbologyTotalEconPrvtPctVideo}
+        >
+          Symbology walkthrough: Total_Econ then Prvt_Pct (screen recording).
+        </video>
         <ol class="exercise-checklist">
           <ExerciseStep id="d2-ex5-1">
-            Right-click the joined zone layer → <strong>Symbology</strong>.
+            Right-click the joined <strong>zone-2020</strong> layer → <strong>Symbology</strong>.
           </ExerciseStep>
           <ExerciseStep id="d2-ex5-2">
-            Set <strong>Graduated Colors</strong> on <code>Total_Econ</code>. Normalization: <strong>None</strong>.
-            The screenshots are the Day 1 population map. Choose <code>Total_Econ</code> in the Field dropdown.
-            Aim for the same finished Graduated Colors setup (Field = <code>Total_Econ</code> today):
+            Map 1 — total economically active population:
+            <strong>Graduated Colors</strong> on <code>Total_Econ</code>.
+            Normalization: <strong>None</strong>.
+            Method: <strong>Natural Breaks (Jenks)</strong>.
+            Classes: <strong>5</strong>.
+            Light-to-dark sequential ramp.
+            
           </ExerciseStep>
           <ExerciseStep id="d2-ex5-3">
-            Look once at the count map. Ask: where is economic activity large?
+            Look once at the count map. Where is economic activity large?
           </ExerciseStep>
           <ExerciseStep id="d2-ex5-4">
-            Change the field to <code>Prvt_Pct</code>. Keep graduated colours. Normalization: <strong>None</strong>.
+            Map 2 — private-sector <em>count</em> (optional):
+            Catalog → Maps → duplicate the map, rename it, open it, change the Field to
+            <code>Private</code>. Keep Natural Breaks and 5 classes.
           </ExerciseStep>
           <ExerciseStep id="d2-ex5-5">
-            Ask the hypothesis question again. Now the legend is a percent, and the question is about dominance.
+            Hypothesis map — change the Field to <code>Prvt_Pct</code> on your main map
+            (or a third duplicate). Keep Graduated Colors, Natural Breaks, 5 classes.
+            Normalization: <strong>None</strong>. The legend is now a percent.
           </ExerciseStep>
         </ol>
       </ExerciseSection>
 
-      <ExerciseSection id="ex6" number={6} title="Export one layout">
+      <ExerciseSection id="ex6" number={6} title="Export the Prvt_Pct layout">
         <ol class="exercise-checklist">
           <ExerciseStep id="d2-ex6-1">
-            Click the <strong>Insert</strong> tab → <strong>New Layout</strong> → A4 Landscape
-            (under <strong>ISO - Landscape</strong>).
+            Insert → <strong>New Layout</strong> → A4 Landscape (under <strong>ISO - Landscape</strong>).
             <img
               class="ui-shot ui-shot-map"
               src={insertNewLayoutCue}
-              alt="Insert tab: New Layout gallery open; choose A4 under ISO - Landscape"
+              alt="Insert tab: New Layout gallery; choose A4 under ISO - Landscape"
               width="1024"
               height="950"
             />
           </ExerciseStep>
           <ExerciseStep id="d2-ex6-2">
-            Still on <strong>Insert</strong>: click <strong>Map Frame</strong> and drag a frame for the joined zone layer.
+            Insert → <strong>Map Frame</strong> — place the map that shows <code>Prvt_Pct</code>.
             <img
               class="ui-shot"
               src={insertMapFrameCue}
@@ -283,47 +425,183 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
             />
           </ExerciseStep>
           <ExerciseStep id="d2-ex6-3">
-            Add a legend and rename the heading in plain English.
-            The screenshots are the Day 1 population layout. Use the same Legend, Title, and layer Name controls, and write a heading for private share of economic activity.
+            Insert → Legend, North Arrow, and Scale Bar.
             <img
               class="ui-shot"
               src={insertMapSurroundsCue}
-              alt="Insert tab Map Surrounds: North Arrow, Scale Bar, and Legend"
+              alt="Insert tab Map Surrounds"
               width="322"
               height="222"
             />
           </ExerciseStep>
           <ExerciseStep id="d2-ex6-4">
-            On <strong>Insert</strong>, in <strong>Graphics and Text</strong>, click <strong>Straight Text</strong> or <strong>Rectangle Text</strong>.
+            Legend heading in plain English (e.g. <em>Private share, percent</em>).
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex6-5">
             Title example: <em>Private share of economic activity by zone, Qatar, 2020.</em>
             <img
               class="ui-shot"
               src={insertGraphicsTextCue}
-              alt="Insert tab Graphics and Text: Rectangle Text, Straight Text, Dynamic Text, and Picture"
+              alt="Insert Graphics and Text"
               width="540"
               height="234"
             />
           </ExerciseStep>
-          <ExerciseStep id="d2-ex6-5">
+          <ExerciseStep id="d2-ex6-6">
             Source line: <code>Source: Qatar Census 2020 / Qatar Atlas.</code>
           </ExerciseStep>
-          <ExerciseStep id="d2-ex6-6">Share → Export Layout → PDF. Open the PDF and read it once.</ExerciseStep>
+          <ExerciseStep id="d2-ex6-7">
+            Share → Export Layout → PDF (300 DPI if offered). Open the PDF once.
+          </ExerciseStep>
         </ol>
       </ExerciseSection>
 
-      <ExerciseSection id="ex7" number={7} title="Write three policy bullets">
+      <section id="lab-c" class="exercise-lab-banner" aria-labelledby="lab-c-title">
+        <h2 id="lab-c-title">Lab C — charts and relationship</h2>
+        <p>
+          Required today: two stacked bar charts and one scatter with a linear trend line.
+          Charts use the joined <code>zone-2020</code> layer. The scatter also needs
+          <code>Tot_Pop</code> from Day 1 census blocks (Exercise 8).
+        </p>
+      </section>
+
+      <ExerciseSection id="ex7" number={7} title="Stacked sector charts">
+        <video
+          class="ui-video"
+          controls
+          playsinline
+          preload="metadata"
+          src={chartSectorCompositionVideo}
+        >
+          Chart walkthrough: Economic Sector Composition title, Y-axis, legend, export (screen recording).
+        </video>
         <ol class="exercise-checklist">
-          <ExerciseStep id="d2-ex7-1">One bullet on where <code>Total_Econ</code> is high.</ExerciseStep>
+          <ExerciseStep id="d2-ex7-1">
+            Chart 1 — composition (%). Right-click joined <code>zone-2020</code> →
+            <strong>Create Chart</strong> → <strong>Bar Chart</strong>.
+          </ExerciseStep>
           <ExerciseStep id="d2-ex7-2">
-            One bullet on what <code>Prvt_Pct</code> changes in the interpretation.
+            Category (X-axis): <code>ZONE_NO</code>.
+            Numeric fields:
+            <code>Govt_Pct</code>, <code>GovEst_Pct</code>, <code>Mixed_Pct</code>,
+            <code>Prvt_Pct</code>, <code>Diplo_Pct</code>, <code>NonPrt_Pct</code>,
+            <code>Hsehld_Pct</code>.
+            Aggregation: <strong>Sum</strong>. Display: <strong>Stacked</strong>.
           </ExerciseStep>
           <ExerciseStep id="d2-ex7-3">
-            One bullet on a limit: 2020 only, zone totals hide within-zone variation, or the pattern does not show cause.
+            Chart title: <em>Economic Sector Composition across Qatar (2020)</em>.
+            Y-axis: employment composition (%). Show the legend. Export the chart.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex7-4">
+            Chart 2 — counts. Create another Bar Chart on the same layer.
+            Category: <code>ZONE_NO</code>.
+            Numeric fields:
+            <code>Government</code>, <code>GovEst</code>, <code>Mixed</code>,
+            <code>Private</code>, <code>Diplomatic</code>, <code>NonProfit</code>,
+            <code>Household</code>.
+            Aggregation: <strong>Sum</strong>. Display: <strong>Stacked</strong>.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex7-5">
+            Chart title: <em>Economic Sector Employment Counts across Qatar (2020)</em>.
+            Y-axis: employment count (persons). Export the chart.
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex8" number={8} title="Population–economy scatter and linear trend">
+        <p>
+          Relationship question: do zones with more people also have more economically active population?
+          You need total population by zone (<code>Tot_Pop</code>) and the joined <code>Total_Econ</code>.
+          <code>Tot_Pop</code> is not on the Day 2 zone layer. Build it from Day 1 census blocks
+          (SUM <code>Population</code> by zone, then join). The full population map layout stays on
+          <a href={`${base}day-1/exercise/#lab-pop`}>Day 1 Lab B</a>;
+          here you only need the aggregate + join for the scatter.
+        </p>
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d2-ex8-1">
+            Census data: from the
+            <a href={`${base}day-1/data/`} target="_blank" rel="noopener noreferrer">Day 1 start package</a>,
+            Add Data → <code>Data\blocks\census-blocks-2020.shp</code>
+            (or <code>Data\day01.gdb</code> → <code>blocks</code>).
+            You do not need a second copy of zones if <code>zone-2020</code> is already in this project.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex8-2">
+            Open the blocks attribute table. Confirm <code>Population</code> (count of people) and
+            <code>ZONENO2020</code> (zone id). About 6,704 features.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex8-3">
+            Analysis → Tools → search <strong>Summary Statistics</strong>.
+            Input Table: census blocks.
+            Statistics Field: <code>Population</code>, Statistic Type: <strong>Sum</strong>.
+            Case Field: <code>ZONENO2020</code>.
+            Output Table name example: <code>Population_Summary_By_Zone</code>. Run.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex8-4">
+            Open <code>Population_Summary_By_Zone</code>. You should see one row per zone and a summed field
+            (often <code>SUM_Population</code>).
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex8-5">
+            Analysis → Tools → <strong>Join Field</strong>.
+            Input Table: joined <code>zone-2020</code>.
+            Input Join Field: <code>ZONE_NO</code>.
+            Join Table: <code>Population_Summary_By_Zone</code>.
+            Join Table Field: <code>ZONENO2020</code> (same zone codes as the Case Field).
+            Transfer Fields: the summed population field. Run.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex8-6">
+            On the zones table, Add Field <code>Tot_Pop</code> (Double), then
+            Calculate Field <code>Tot_Pop = !SUM_Population!</code>
+            (use the exact summed field name Pro created).
+            If a row is Null, leave it Null — do not replace with zero.
+          </ExerciseStep>
+        </ol>
+        <video
+          class="ui-video"
+          controls
+          playsinline
+          preload="metadata"
+          src={scatterLinearTrendVideo}
+        >
+          Scatter plot walkthrough: linear trend line, equation, and R² (screen recording).
+        </video>
+        <ol class="exercise-checklist" start={7}>
+          <ExerciseStep id="d2-ex8-7">
+            Right-click joined <code>zone-2020</code> → <strong>Create Chart</strong> →
+            <strong>Scatter Plot</strong>.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex8-8">
+            X-axis: <code>Tot_Pop</code> (total population, persons).
+            Y-axis: <code>Total_Econ</code> — total economically active population, persons.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex8-9">
+            In Chart Properties → Data, turn on a <strong>linear</strong> trend line.
+            Show the regression equation and R² if the pane offers them.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex8-10">
+            Title: <em>Population–Economic Activity Relationship across Qatar (2020)</em>.
+            Export the chart.
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex9" number={9} title="Write three policy bullets">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d2-ex9-1">
+            One bullet on where <code>Total_Econ</code> is high (count map).
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex9-2">
+            One bullet with the zone percent you calculated (zone 57 / 21 / 61) and what
+            <code>Prvt_Pct</code> changes in the interpretation.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex9-3">
+            One bullet on a limit: 2020 only, zone totals hide within-zone variation, or the
+            scatter relationship does not prove cause.
           </ExerciseStep>
         </ol>
         <p>
-          <strong>You are done when</strong> the page names Qatar, names 2020, uses a percent legend for the final map,
-          and includes a plain-language source line.
+          <strong>You are done when</strong> you have calculated the seven share fields yourself,
+          joined them to zones, exported the <code>Prvt_Pct</code> layout, exported both stacked charts
+          and the scatter with a linear trend, and written three bullets with one real table figure.
         </p>
       </ExerciseSection>
 
@@ -370,5 +648,16 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
 
   .ui-shot-map {
     max-width: min(40rem, 100%);
+  }
+
+  .ui-video {
+    display: block;
+    margin: 0.75rem 0 1rem;
+    width: 100%;
+    max-width: min(40rem, 100%);
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: #000;
   }
 </style>
