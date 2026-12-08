@@ -22,10 +22,10 @@ const day3LabFlow = `flowchart TB
   B["blocks/census-blocks-2020.shp<br/>Census 2020 Population · QND95"]
   Z["zones/zone-2020.shp<br/>optional context only"]
   F --> BUF["Lab A: Buffer 5000 m<br/>straight-line circles"]
-  BUF --> OUTSIDE["Lab A: Erase → census-blocks-outside-5km"]
+  BUF --> OUTSIDE["Lab A: Pairwise Erase → census-blocks-outside-5km"]
   B --> OUTSIDE
   Z -.-> OUTSIDE
-  OUTSIDE --> PAGE["Lab B: A4 PDF of outside blocks<br/>+ facilities visible + three short memo points"]`;
+  OUTSIDE --> PAGE["Lab B: A4 PDF of outside blocks<br/>+ facilities visible + three short findings"]`;
 const uiBase = `${base}slides/day-01/ui`;
 const day3UiBase = `${base}slides/day-03/ui`;
 const addDataIcon = `${uiBase}/add-data.png`;
@@ -34,6 +34,7 @@ const insertMapFrameCue = `${uiBase}/insert-map-frame-button.png`;
 const insertMapSurroundsCue = `${uiBase}/insert-map-surrounds.png`;
 const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
 const bufferDemoVideo = `${day3UiBase}/health-geoprocessing-buffer.mp4`;
+const pairwiseEraseVideo = `${day3UiBase}/pairwise-erase.mp4`;
 ---
 
 <BaseLayout title="Day 3 exercises" description="Day 3 healthcare workflow: add facilities and blocks, build a 5 km buffer, map the blocks outside it, and export one layout.">
@@ -42,36 +43,16 @@ const bufferDemoVideo = `${day3UiBase}/health-geoprocessing-buffer.mp4`;
     <h1>Day 3 exercises</h1>
     <HypothesisCallout text="Some people live outside 5 km of a mapped PHCC or HMC facility." />
     <p class="lede">
-      Download the <a href={`${base}day-3/data/`} target="_blank" rel="noopener noreferrer">Day 3 start package</a> (recommended for the workshop), unzip it, and keep the
-      root folder named <code>Day-03</code>. Paths below are inside that folder
-      (use backslashes in ArcGIS Pro on Windows).
+      Put the mapped healthcare facilities and census blocks on one map, draw a 5 km straight-line
+      buffer around the facilities, then map the blocks (and population) that fall outside.
+      Export one readable page. Optional stretch: compare with drive-time isochrones.
     </p>
-
-    <div class="stub-note">
-      <strong>Today&apos;s flow.</strong> Add the facilities and the census blocks, build a 5 km
-      buffer in QND95, then map the blocks outside that distance. The start pack should
-      open with a blank project, not a solved <code>.aprx</code>.
-    </div>
-
-    <div class="stub-note">
-      <strong>Distance rule.</strong> The lab uses a <strong>5 km buffer</strong> in
-      <code>QND95 (EPSG:2932)</code> so distances are in metres on the map.
-    </div>
-
-    <div class="stub-note">
-      <strong>Note.</strong> A stronger access check would use <strong>travel time along roads</strong>
-      (drive-time isochrones). That is optional stretch work at the bottom of this page when the
-      <code>Data\isochrones\</code> layer is in your pack.
-    </div>
-
-    <div class="stub-note">
-      <strong>Today&apos;s layers.</strong>
-      Required facilities file: <code>Data\facilities\healthcare-facilities.shp</code>
-      (combined PHCC + HMC, 42 points). That one layer is what you buffer.
-      Optional agency splits: <code>phcc.shp</code> (27) and <code>hmc.shp</code> (15) for inspection only.
-      Blocks: <code>Data\blocks\census-blocks-2020.shp</code>.
-      Optional context: <code>Data\zones\zone-2020.shp</code>.
-    </div>
+    <p class="lede">
+      Download the <a href={`${base}day-3/data/`} target="_blank" rel="noopener noreferrer">Day 3 start package</a>,
+      unzip it, and keep the root folder named <code>Day-03</code>. Buffer
+      <code>Data\facilities\healthcare-facilities.shp</code> (42 points) in QND95. Start from a blank
+      map project.
+    </p>
 
     <nav aria-label="Exercise list">
       <p class="label">On this page</p>
@@ -88,7 +69,7 @@ const bufferDemoVideo = `${day3UiBase}/health-geoprocessing-buffer.mp4`;
         <li><a href="#lab-b">Lab B: make the page</a></li>
         <li><a href="#ex5">Exercise 5: symbolize the outside blocks</a></li>
         <li><a href="#ex6">Exercise 6: export one layout</a></li>
-        <li><a href="#ex7">Exercise 7: three short memo points</a></li>
+        <li><a href="#ex7">Exercise 7: three short findings</a></li>
         <li><a href="#stretch-isochrones">Stretch: 15-minute drive isochrones</a></li>
       </ol>
     </nav>
@@ -237,20 +218,27 @@ const bufferDemoVideo = `${day3UiBase}/health-geoprocessing-buffer.mp4`;
 
       <ExerciseSection id="ex4" number={4} title="Make the outside-blocks layer">
         <p>
-          Goal: create a layer you can map as “outside 5 km”. The preferred route is
-          <strong>Erase</strong> because it removes the buffer area from the block polygons.
+          Goal: create a layer you can map as “outside 5 km”. Use
+          <strong>Pairwise Erase</strong> to cut the buffer area out of the census blocks.
         </p>
+        <video
+          class="ui-video"
+          controls
+          playsinline
+          preload="metadata"
+          src={pairwiseEraseVideo}
+        >
+          Pairwise Erase: remove the 5 km buffer from census blocks.
+        </video>
         <ol class="exercise-checklist">
           <ExerciseStep id="d3-ex4-1">
-            Preferred route: run <strong>Erase</strong> with Input Features =
-            <code>census-blocks-2020</code> and Erase Features = <code>healthcare-5km-buffer</code>.
+            Open Geoprocessing and search for <strong>Pairwise Erase</strong> (not plain Erase).
           </ExerciseStep>
-          <ExerciseStep id="d3-ex4-2">Name the output <code>census-blocks-outside-5km</code>.</ExerciseStep>
-          <ExerciseStep id="d3-ex4-3">
-            If your ArcGIS Pro setup does not give you <strong>Erase</strong>, use a classroom
-            fallback such as <strong>Select Layer By Location</strong> with the inverse relationship,
-            then export the selected blocks and label the result as an approximation.
+          <ExerciseStep id="d3-ex4-2">
+            Input Features: <code>census-blocks-2020</code>. Erase Features:
+            <code>healthcare-5km-buffer</code>.
           </ExerciseStep>
+          <ExerciseStep id="d3-ex4-3">Name the output <code>census-blocks-outside-5km</code> and run the tool.</ExerciseStep>
           <ExerciseStep id="d3-ex4-4">Turn the original block layer off once the outside layer is ready.</ExerciseStep>
         </ol>
       </ExerciseSection>
@@ -259,7 +247,7 @@ const bufferDemoVideo = `${day3UiBase}/health-geoprocessing-buffer.mp4`;
         <h2 id="lab-b-title">Lab B — make the page</h2>
         <p>
           Start when the slides say <strong>Lab B — your turn</strong>. Goal: symbolize the outside
-          blocks, export one A4 layout, and write three short points for a memo.
+          blocks, export one A4 layout, and write three short findings.
         </p>
       </section>
 
@@ -326,12 +314,12 @@ const bufferDemoVideo = `${day3UiBase}/health-geoprocessing-buffer.mp4`;
         </ol>
       </ExerciseSection>
 
-      <ExerciseSection id="ex7" number={7} title="Three short memo points">
+      <ExerciseSection id="ex7" number={7} title="Three short findings">
         <ol class="exercise-checklist">
-          <ExerciseStep id="d3-ex7-1">One point on where blocks outside 5 km appear on the map.</ExerciseStep>
-          <ExerciseStep id="d3-ex7-2">One point on a limit of this map (for example: only mapped facilities, or how you built the outside layer).</ExerciseStep>
+          <ExerciseStep id="d3-ex7-1">Where blocks outside 5 km appear on the map.</ExerciseStep>
+          <ExerciseStep id="d3-ex7-2">One limit of this map (for example: only mapped facilities, or how you built the outside layer).</ExerciseStep>
           <ExerciseStep id="d3-ex7-3">
-            One point on what you would check next for a stronger access story (optional stretch:
+            What you would check next for a stronger access reading (optional stretch:
             <a href="#stretch-isochrones">15-minute drive isochrones</a>).
           </ExerciseStep>
         </ol>
@@ -349,7 +337,7 @@ const bufferDemoVideo = `${day3UiBase}/health-geoprocessing-buffer.mp4`;
     </ExerciseChecklist>
 
     <section id="stretch-isochrones" class="laws-cheatsheet stretch-banner" aria-labelledby="stretch-isochrones-title">
-      <p class="label">Optional stretch — not required for the Day 3 PDF or memo points</p>
+      <p class="label">Optional stretch (not required for the Day 3 PDF or findings)</p>
       <h2 id="stretch-isochrones-title">Stretch: 15-minute drive isochrones</h2>
       <p>
         Required work stops at the <strong>5 km straight-line buffer</strong> around all 42 mapped

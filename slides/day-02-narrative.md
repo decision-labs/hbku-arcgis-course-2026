@@ -6,67 +6,77 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 ## Slide 1. Join a table to zones
 
-**On the slide:** Data wrangling for one policy-readable map. HBKU College of Public Policy. Decision Labs.
+**On the slide:** Join economically active people by sector onto zones, then map one indicator. HBKU College of Public Policy. Decision Labs.
 
-**You say:** Today is not a software tour. The task is simple: join one table to zones and export one clean map.
+**You say:** Join one table to zones and export one clean map.
 
-**Visual:** Title only.
+**Visual:** Title only. Optional total-economy map as backdrop.
 
 ---
 
-## Slide 2. Today's flow
+## Slide 2. Start here
 
-**On the slide:** Short concepts on attribute joins, spatial joins, counts, and shares. Lab A to add the jobs table and join on `ZONE_NO`. Short concepts on what to map, and what not to claim. Lab B for one indicator map and three policy bullets.
+**On the slide:** Course site, short link, course chat, Hassan on chat. QR for the course site.
 
-**You say:** The click-paths live on the exercise page. The deliverable is one map and three plain-language bullets.
+**You say:** Scan once. Keep the course site open during class.
+
+**Visual:** QR on the right.
+
+---
+
+## Slide 3. Today's flow
+
+**On the slide:** Short concepts on attribute joins, spatial joins, counts, and shares. Lab A to join the economic-sector table on `ZONE_NO`. Short concepts on `Total_Econ` vs `Prvt_Pct`. Lab B for one indicator map and three short findings.
+
+**You say:** Click-paths live on the exercise page. Deliverable: one map and three plain sentences.
 
 **Visual:** Title plus the four-part flow.
 
 ---
 
-## Slide 3. Today's policy question
+## Slide 4. Hypothesis
 
-**On the slide:** Where does private-sector employment dominate by zone? Count answers size. Share answers composition.
+**On the slide:** Private-sector employment dominates in some zones. `Total_Econ` is size. `Prvt_Pct` is composition.
 
-**You say:** Keep the question policy-facing. This is why the final map should be a share, not just a count.
+**You say:** Final map is `Prvt_Pct` because the claim is dominance.
 
 **Visual:** Title and three short lines.
 
 ---
 
-## Slide 4. The jobs data starts as a table
+## Slide 5. The economic data starts as a table
 
-**On the slide:** Rows are zones. Columns are counts and shares by sector. A join brings those columns onto the zone polygons.
+**On the slide:** Rows are zones. Columns are economically active people by sector (2020). A join brings those columns onto the zone polygons.
 
-**You say:** Joining is the key Day 2 habit. Tomorrow depends on this being clear.
+**You say:** Joining is the key Day 2 skill.
 
-**Visual:** A simple table-to-map sketch if you make one later. For now, text is enough.
+**Visual:** Text is enough.
 
 ---
 
-## Slide 5. Attribute join: match by key
+## Slide 6. Attribute join: match by key
 
-**On the slide:** `day-01-v2/csv-attribute-table.jpg` with the lines: match rows with the same field value, today `ZONE_NO` in the jobs table matches `ZONE_NO` on zones, the table stays attached to the zone polygons, then you can map `Prvt_Pct` or another joined indicator.
+**On the slide:** `day-01-v2/csv-attribute-table.jpg` with the lines: match rows with the same field value, today `ZONE_NO` on the economic table matches `ZONE_NO` on zones, the table stays attached to the zone polygons, then you can map `Prvt_Pct` or another joined indicator.
 
-**You say:** This is today's lab method. Say the trap aloud: do not join on municipality name fields.
+**You say:** This is today's lab method. Trap: do not join on municipality name fields.
 
 **Visual:** Reuse the CSV or table screenshot from Day 1 v2.
 
 ---
 
-## Slide 6. Spatial join: match by location
+## Slide 7. Spatial join: match by location
 
-**On the slide:** `day-01/spatial-join-basic-idea.png` with the lines: match features by where they are, example: which zone contains each point, no shared key is required, not today's lab but the name will come back later this week.
+**On the slide:** `day-01/spatial-join-basic-idea.png` with the lines: match features by where they are, example: which zone contains each point, no shared key is required, not today's lab.
 
-**You say:** Spatial join is point-in-polygon thinking, not `ZONE_NO` matching. Name it now so it does not feel new on Day 4.
+**You say:** Spatial join is point-in-polygon thinking. Name it now so Day 4 is familiar.
 
 **Visual:** Reuse the basic spatial join diagram from Day 1.
 
 ---
 
-## Slide 7. Before you join
+## Slide 8. Before you join
 
-**On the slide:** Use `ZONE_NO`, not municipality name fields. Same type on both sides: number with number. One row per zone in the jobs table. Same year and same unit: 2020 zones.
+**On the slide:** Use `ZONE_NO`, not municipality name fields. Same type on both sides: number with number. One row per zone in the economic table. Same year and same unit: 2020 zones.
 
 **You say:** Wrong key, type mismatch, and duplicate rows cause most join failures.
 
@@ -74,29 +84,29 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 ---
 
-## Slide 8. Count or share
+## Slide 9. Count or share
 
-**On the slide:** `Total_Econ` tells you where economic activity is large. `Private` is still a count. `Prvt_Pct` tells you where private-sector work is dominant.
+**On the slide:** `Total_Econ` is economically active people in the zone. `Private` is still a count. `Prvt_Pct` is private share in percent.
 
-**You say:** The hypothesis uses dominance, so the final map should be a share. Counts still help with orientation and scale.
+**You say:** Hypothesis is about dominance, so the final map is a share. Counts help with scale.
 
 **Visual:** Field names only, no map needed.
 
 ---
 
-## Slide 9. A count map answers a size question
+## Slide 10. Map Total_Econ first
 
-**On the slide:** `total-economy-by-zone-2020.jpg` with the short lines: dark zones on `Total_Econ` have more economic activity, and the legend is a count.
+**On the slide:** `total-economy-by-zone-2020.jpg`. Darker zones have more economically active people. The legend is a count.
 
-**You say:** Point at Doha and nearby zones. Do not let students stop here if the question is about dominance.
+**You say:** Point at Doha and nearby zones. If the claim is dominance, do not stop on `Total_Econ`.
 
 **Visual:** The total economy map, legend visible.
 
 ---
 
-## Slide 10. A share map answers a composition question
+## Slide 11. Final map: Prvt_Pct
 
-**On the slide:** `sector-shares-by-zone-2020.png` with the lines: use `Prvt_Pct` for the final hypothesis map, and the legend is in percent.
+**On the slide:** `sector-shares-by-zone-2020.png`. Use `Prvt_Pct` for the hypothesis map. The legend is in percent.
 
 **You say:** If needed, use zone 57 or zone 21 as a table readout example.
 
@@ -104,29 +114,29 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 ---
 
-## Slide 11. What must be on the page
+## Slide 12. What must be on the page
 
 **On the slide:** Title in plain English. Legend in words. Year: 2020. Source: Qatar Census 2020 / Qatar Atlas.
 
-**You say:** One clean page is enough. No extra widgets unless they help a reader.
+**You say:** One clean page is enough.
 
 **Visual:** A four-line checklist.
 
 ---
 
-## Slide 12. Today's join rule
+## Slide 13. Today's join rule
 
-**On the slide:** `Data\zones\zone-2020.shp` as the layer, `Data\tables\jobs-by-zone-2020.csv` as the table, `ZONE_NO` ↔ `ZONE_NO`, then check `Total_Econ`, `Private`, and `Prvt_Pct`. Other sector percentages exist, but students do not need them today. Do not join on municipality name fields.
+**On the slide:** `Data\zones\zone-2020.shp` as the layer, economic-sector table by `ZONE_NO`, `ZONE_NO` ↔ `ZONE_NO`, then check `Total_Econ`, `Private`, and `Prvt_Pct`. Other sector percentages exist; students do not need them today. Do not join on municipality name fields.
 
-**You say:** Keep the rule short and mechanical. Students only need one layer, one table, one key, and three fields to check.
+**You say:** One layer, one table, one key, three fields to check.
 
 **Visual:** A compact checklist, not a full data dictionary.
 
 ---
 
-## Slide 13. Lab A — your turn
+## Slide 14. Lab A: your turn
 
-**On the slide:** Open the Day 2 Exercise page. Add the zones file and the jobs table. Join on `ZONE_NO`. Check that the joined layer still has 91 zones.
+**On the slide:** Open the Day 2 Exercise page. Add the zones file and the economic-sector layer. Join on `ZONE_NO`. Check that the joined layer still has 91 zones.
 
 **You say:** Walk the room and stop people who map the wrong layer.
 
@@ -134,10 +144,10 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 ---
 
-## Slide 14. Lab B — your turn
+## Slide 15. Lab B: your turn
 
-**On the slide:** Map `Prvt_Pct`. Export one A4 layout PDF. Write three bullets: what the count shows, what the share shows, one limit.
+**On the slide:** Map `Prvt_Pct`. Export one A4 layout PDF. Write three short findings: what the count shows, what the share shows, one limit.
 
-**You say:** Close by previewing Day 3: honest maps, rates, classes, layout.
+**You say:** Close by previewing Day 3: buffer, outside blocks, layout.
 
 **Visual:** Title plus the three output tasks.

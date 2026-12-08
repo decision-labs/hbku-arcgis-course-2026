@@ -5,12 +5,11 @@ autoscale: true
 
 ## Join a table to zones
 
-Data wrangling for one policy-readable map.
+Join economically active people by sector onto zones, then map one indicator.
 
 HBKU College of Public Policy · Decision Labs
 
-^ Today is not a software tour.
-^ The task is simple: join one table to zones and export one clean map.
+^ Open with the task: join one table to zones and export one clean map.
 
 ---
 
@@ -19,49 +18,47 @@ HBKU College of Public Policy · Decision Labs
 ## Start here
 
 1. Course site: https://decision-labs.github.io/hbku-arcgis-course-2026/
-    15|2. Short link: https://tinyurl.com/25txvfvc
+2. Short link: https://tinyurl.com/25txvfvc
 3. Course chat: https://tlk.io/hbku-arcgis-2026
 4. Hassan is available on the course chat during the course.
 
-^ Use this as the quick welcome reset before the join lab starts.
+^ Quick welcome reset before the join lab starts.
 
 ---
 
 ## Today's flow
 
 1. Short concepts: attribute joins, spatial joins, counts, shares
-2. Lab A: add the jobs table, then join on `ZONE_NO`
-3. Short concepts: what to map, and what not to claim
-4. Lab B: one indicator map and three policy bullets
+2. Lab A: inspect the files and join the economic-sector table to zones
+3. Short concepts: Total_Econ vs Prvt_Pct
+4. Lab B: one indicator map and three short findings
 
-^ The click-paths live on the exercise page.
-^ The deliverable is one map and three plain-language bullets.
-
----
-
-## Today's policy question
-
-Where does private-sector employment dominate by zone?
-
-Count answers size.
-
-Share answers composition.
-
-^ Keep the question policy-facing.
-^ This is why the final map should be a share, not just a count.
+^ Click-paths live on the exercise page.
+^ Deliverable: one map and three plain sentences.
 
 ---
 
-## The jobs data starts as a table
+## Hypothesis
+
+Private-sector employment dominates in some zones.
+
+`Total_Econ` is size (economically active people).
+
+`Prvt_Pct` is composition (private share).
+
+^ Final map is Prvt_Pct because the claim is dominance.
+
+---
+
+## The economic data starts as a table
 
 Rows are zones.
 
-Columns are counts and shares by sector.
+Columns are economically active people by sector (2020).
 
 A join brings those columns onto the zone polygons.
 
-^ Joining is the key Day 2 habit.
-^ Tomorrow depends on this being clear.
+^ Joining is the key Day 2 skill.
 
 ---
 
@@ -71,14 +68,14 @@ A join brings those columns onto the zone polygons.
 
 Match rows with the same field value.
 
-Today: `ZONE_NO` in the jobs table matches `ZONE_NO` on zones.
+Today: `ZONE_NO` on the economic table matches `ZONE_NO` on zones.
 
 The table stays attached to the zone polygons.
 
 Then you can map `Prvt_Pct`, or another joined indicator.
 
 ^ This is today's lab method.
-^ Say the trap aloud: do not join on municipality name fields.
+^ Trap: do not join on municipality name fields.
 
 ---
 
@@ -92,10 +89,10 @@ Example: which zone contains each point.
 
 No shared key is required.
 
-Not today's lab, but the name will come back later this week.
+Not today's lab. The name returns later this week.
 
-^ Spatial join is point-in-polygon thinking, not `ZONE_NO` matching.
-^ Name it now so it does not feel new on Day 4.
+^ Spatial join is point-in-polygon thinking.
+^ Name it now so Day 4 is familiar.
 
 ---
 
@@ -103,7 +100,7 @@ Not today's lab, but the name will come back later this week.
 
 - Use `ZONE_NO`, not municipality name fields
 - Same type on both sides: number with number
-- One row per zone in the jobs table
+- One row per zone in the economic table
 - Same year and same unit: 2020 zones
 
 ^ Wrong key, type mismatch, and duplicate rows cause most join failures.
@@ -112,35 +109,35 @@ Not today's lab, but the name will come back later this week.
 
 ## Count or share
 
-`Total_Econ` tells you where economic activity is large.
+`Total_Econ`: economically active people in the zone.
 
-`Private` is still a count.
+`Private`: private-sector count (still a count).
 
-`Prvt_Pct` tells you where private-sector work is dominant.
+`Prvt_Pct`: private share of that total, in percent.
 
-^ The hypothesis uses dominance, so the final map should be a share.
-^ Counts still help with orientation and scale.
+^ Hypothesis is about dominance, so the final map is a share.
+^ Counts help with scale.
 
 ---
 
 ![left fit](day-02/total-economy-by-zone-2020.jpg)
 
-## A count map answers a size question
+## Map Total_Econ first
 
-Dark zones on `Total_Econ` have more economic activity.
+Darker zones have more economically active people.
 
-The legend is a count, not a percentage.
+The legend is a count.
 
 ^ Point at Doha and nearby zones.
-^ Do not let students stop here if the question is about dominance.
+^ If the claim is dominance, do not stop on Total_Econ.
 
 ---
 
 ![left fit](day-02/sector-shares-by-zone-2020.png)
 
-## A share map answers a composition question
+## Final map: Prvt_Pct
 
-Use `Prvt_Pct` for the final hypothesis map.
+Use `Prvt_Pct` for the hypothesis map.
 
 The legend is in percent.
 
@@ -156,28 +153,27 @@ The legend is in percent.
 - Source: Qatar Census 2020 / Qatar Atlas
 
 ^ One clean page is enough.
-^ No extra widgets unless they help a reader.
 
 ---
 
 ## Today's join rule
 
 - Layer: `Data\zones\zone-2020.shp` → 91 zones, QND95 (`EPSG:2932`)
-- Table: `Data\tables\jobs-by-zone-2020.csv` → 91 rows
+- Economic layer / table: sector counts by `ZONE_NO` → 91 rows
 - Join: `ZONE_NO` ↔ `ZONE_NO`
 - Check after the join: `Total_Econ`, `Private`, `Prvt_Pct`
-- Other sector percentages exist, but you do not need them today
+- Other sector percentages exist; you do not need them today
 - Do not join on municipality name fields
 
-^ Keep the rule short and mechanical. Students only need one layer, one table, one key, and three fields to check. The municipality name is there for reading, not for joining.
+^ One layer, one table, one key, three fields to check.
 
 ---
 
-## Lab A — your turn
+## Lab A: your turn
 
 Open the Day 2 Exercise page.
 
-Add the zones file and the jobs table.
+Add the zones file and the economic-sector layer.
 
 Join on `ZONE_NO`.
 
@@ -187,12 +183,12 @@ Check that the joined layer still has 91 zones.
 
 ---
 
-## Lab B — your turn
+## Lab B: your turn
 
 Map `Prvt_Pct`.
 
 Export one A4 layout PDF.
 
-Write three bullets: what the count shows, what the share shows, one limit.
+Write three short findings: what the count shows, what the share shows, one limit.
 
-^ Close by previewing Day 3: honest maps, rates, classes, layout.
+^ Close by previewing Day 3: buffer, outside blocks, layout.

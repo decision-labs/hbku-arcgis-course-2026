@@ -242,7 +242,7 @@ export const day3Slides: Slide[] = [
     body: [
       'Symbolize the outside layer.',
       'Export one A4 layout PDF.',
-      'Write three short memo points: pattern on the map, one limit of the data or method, one follow-up check (optional stretch: drive-time isochrones).',
+      'Write three short findings: pattern on the map, one limit of the data or method, one follow-up check (optional stretch: drive-time isochrones).',
     ],
     notes: [
       'Close by reminding them that the map should be readable by someone who missed the class.',

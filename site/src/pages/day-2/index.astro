@@ -8,20 +8,20 @@ import { chatLabel, chatUrl, courseUrl, shortCourseUrl, teachingAssistantName } 
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Day 2" description="Data wrangling — join a jobs table to zones, then map one indicator.">
+<BaseLayout title="Day 2" description="Data wrangling: join economically active people by sector onto zones, then map one indicator.">
   <div class="wrap">
     <p class="label">Wednesday, 10:00–14:00</p>
     <h1>Day 2 — Join a table to zones</h1>
-    <HypothesisCallout text="Private-sector jobs dominate in some zones." />
+    <HypothesisCallout text="Private-sector employment dominates in some zones." />
     <p class="lede">
       Today’s learning outcome is to complete a <code>ZONE_NO</code> join and map one indicator
-      for analysis.
+      for analysis. The economic counts are economically active people by sector (2020).
     </p>
 
     <h2>Today’s flow</h2>
     <ol class="clean">
       <li>Short concepts: join keys, counts, shares, and what the hypothesis asks</li>
-      <li><strong>Lab A:</strong> add the zone layer, add the jobs table, join on <code>ZONE_NO</code></li>
+      <li><strong>Lab A:</strong> add zones and the economic-sector layer, join on <code>ZONE_NO</code></li>
       <li>Short concepts: what counts show, what shares show, and what not to claim</li>
       <li><strong>Lab B:</strong> map one indicator, export one layout, write three policy bullets</li>
     </ol>
@@ -58,9 +58,9 @@ const base = import.meta.env.BASE_URL;
 
     <h2>Start downloads</h2>
     <p>
-      The participant pack should contain a clean zone layer and a jobs table. The zone
-      start data must not ship with a pre-solved <code>POP_DENS</code> field if density is
-      later part of the exercise.
+      The participant pack should contain a clean zone layer and the economic-sector layer
+      (counts of economically active people by sector). The zone start data must not ship with a
+      pre-solved <code>POP_DENS</code> field if density is later part of the exercise.
     </p>
     <div class="btn-row">
       <DriveLink href={links.day02StartDatasets} label="Day 2 datasets" />

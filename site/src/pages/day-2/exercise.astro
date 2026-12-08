@@ -56,49 +56,21 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
   <div class="wrap exercise-prose">
     <p class="meta"><a href={`${base}day-2/`}>Day 2</a></p>
     <h1>Day 2 exercises</h1>
-    <HypothesisCallout text="Private-sector jobs dominate in some zones." />
+    <HypothesisCallout text="Private-sector employment dominates in some zones." />
     <p class="lede">
-      Download the <a href={`${base}day-2/data/`} target="_blank" rel="noopener noreferrer">Day 2 start package</a>, unzip it, and keep the
-      root folder named <code>Day-02</code>. Paths below are inside that folder
-      (use backslashes in ArcGIS Pro on Windows).
+      Put the economic-sector table onto the zone map (join on zone number). The counts are
+      <strong>economically active people in 2020</strong>, split by sector (private, government,
+      and the other sector fields). Turn those counts into <strong>percentages</strong>, then map
+      the private-sector share. Optionally add charts and a population-vs-economy scatter, then write
+      a few short findings.
     </p>
-
-    <div class="stub-note">
-      <strong>Today’s flow.</strong> Add zones and the economic-sector layer → calculate sector
-      percentage fields → join onto zones → map a count and a share → two stacked charts →
-      one scatter with a linear trend → three policy bullets.
-      Start from a blank map project, not a solved <code>.aprx</code>.
-    </div>
-
-    <div class="stub-note">
-      <strong>Population maps vs zone totals.</strong>
-      The readable population / density layouts are
-      <a href={`${base}day-1/exercise/#lab-pop`}>Day 1 Lab B</a>.
-      Day 2 zones do <strong>not</strong> ship with <code>Tot_Pop</code>.
-      For the scatter (Exercise 8), rebuild zone totals from Day 1 census blocks:
-      <strong>Summary Statistics</strong> (SUM <code>Population</code> by zone) →
-      <strong>Join Field</strong> onto <code>zone-2020</code>.
-    </div>
-
-    <div class="stub-note">
-      <strong>You calculate the shares.</strong>
-      The economic shapefile ships with <strong>counts only</strong>
-      (<code>Government</code>, <code>GovEst</code>, <code>Mixed</code>, <code>Private</code>,
-      <code>Diplomatic</code>, <code>NonProfit</code>, <code>Household</code>, <code>Total_Econ</code>).
-      There are no <code>*_Pct</code> fields yet. You add and calculate them with
-      <strong>Calculate Field</strong> before you map.
-    </div>
-
-    <div class="stub-note">
-      <strong>Today&apos;s join rules.</strong>
-      Zones: <code>Data\zones\zone-2020.shp</code> (<code>ZONE_NO</code>; no <code>Tot_Pop</code> yet).
-      Economic layer: <code>Data\economic\Population_by_Major_Economic_Sectors_by_Zone_2020\Population_by_Major_Economic_Sectors_by_Zone_2020.shp</code>.
-      After you create the percentage fields, <strong>Join Field</strong> economic attributes onto zones on
-      <code>ZONE_NO</code> ↔ <code>ZONE_NO</code>.
-      Later, join block-level population totals the same way:
-      blocks <code>ZONENO2020</code> ↔ zones <code>ZONE_NO</code>.
-      Do not join on municipality names.
-    </div>
+    <p class="lede">
+      Download the <a href={`${base}day-2/data/`} target="_blank" rel="noopener noreferrer">Day 2 start package</a>,
+      unzip it, and keep the root folder named <code>Day-02</code>. Start from a blank map project.
+      Join on <code>ZONE_NO</code>. Do not join on municipality names. The economic layer ships with
+      counts only. You calculate the <code>*_Pct</code> fields. Paths below use Windows-style
+      backslashes in ArcGIS Pro.
+    </p>
 
     <nav aria-label="Exercise list">
       <p class="label">On this page</p>

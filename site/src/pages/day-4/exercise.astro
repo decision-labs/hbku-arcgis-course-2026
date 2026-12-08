@@ -23,36 +23,15 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
     <h1>Day 4 exercises</h1>
     <HypothesisCallout text="Residential areas in some Doha zones sit farther from the nearest mapped school than others." />
     <p class="lede">
-      Download the <a href={`${base}day-4/data/`} target="_blank" rel="noopener noreferrer">Day 4 start package</a> (recommended for the workshop), unzip it, and keep the
-      root folder named <code>Day-04</code>. Paths below are inside that folder
-      (use backslashes in ArcGIS Pro on Windows).
+      Add the public and private school points and the zone layer that already has mean nearest-school
+      distance. Read a few zones in the table, map <code>NEAR_DIST</code>, and export one page that
+      says what those distances show.
     </p>
-
-    <div class="stub-note">
-      <strong>Today&apos;s flow.</strong> Add the school points and the school-access zones, read
-      three zones in the table, then map <code>NEAR_DIST</code>. The start pack should open with a
-      blank project, not a solved <code>.aprx</code>. Distances are already on the zone layer.
-    </div>
-
-    <div class="stub-note">
-      <strong>Today&apos;s distance rule.</strong> <code>NEAR_DIST</code> is mean straight-line
-      distance in metres on <code>QND95 (EPSG:2932)</code>. It is not road distance, walking
-      distance, capacity, or seats. Do not rebuild the 35,221 residential points.
-    </div>
-
-    <div class="stub-note">
-      <strong>Today&apos;s layers.</strong>
-      Public schools: <code>Data\schools\doha-public-schools.shp</code> (65).
-      Private schools: <code>Data\schools\doha-private-schools.shp</code> (76).
-      School access: <code>Data\zones\doha-zones-school-access.shp</code> with
-      <code>NEAR_DIST</code> and <code>Join_Count</code>.
-      Optional: <code>Data\zones\doha-zones.shp</code>.
-    </div>
-
-    <div class="stub-note">
-      <strong>Archive label.</strong> Reshma&apos;s zip called this case Day-03. On the course site
-      it is Day 4 (Day 3 is healthcare). Keep the workshop folder named <code>Day-04</code>.
-    </div>
+    <p class="lede">
+      Download the <a href={`${base}day-4/data/`} target="_blank" rel="noopener noreferrer">Day 4 start package</a>,
+      unzip it, and keep the root folder named <code>Day-04</code>. Distances are already on the zone
+      layer (straight-line metres in QND95). Start from a blank map project.
+    </p>
 
     <nav aria-label="Exercise list">
       <p class="label">On this page</p>
