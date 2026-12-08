@@ -14,7 +14,7 @@ Site link key: `day03StartDatasets`
 | `facilities/healthcare-facilities.gpkg` | GeoPackage | 42 | QND95 | Optional |
 | `blocks/census-blocks-2020.shp` | Shapefile | 6,704 | QND95 | Census 2020 blocks / population |
 | `zones/zone-2020.shp` | Shapefile | 91 | QND95 | Optional zone context |
-| `isochrones/` | GeoPackage | — | QND95 | **Optional stretch** — 15-min HMC drive isochrones (when generated) |
+| `isochrones/*.shp` | Shapefile | 15 + union | QND95 | **Optional stretch** — 15-min HMC drive isochrones (`.gpkg` optional backup) |
 
 ## Provenance
 

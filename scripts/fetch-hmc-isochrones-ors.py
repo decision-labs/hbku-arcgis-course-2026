@@ -33,6 +33,28 @@ BATCH_SIZE = 5  # ORS free tier typically caps locations per request
 QND95 = "EPSG:2932"
 WGS84 = "EPSG:4326"
 
+PER_STEM = "hmc-15min-drive-isochrones"
+UNION_STEM = "hmc-15min-drive-isochrones-union"
+
+
+def write_shapefile(gdf: gpd.GeoDataFrame, shp_path: Path) -> None:
+    """Write one shapefile with UTF-8 .cpg for ArcGIS Pro."""
+    stem = shp_path.stem
+    for ext in (".shp", ".shx", ".dbf", ".prj", ".cpg", ".sbn", ".sbx"):
+        sidecar = shp_path.parent / f"{stem}{ext}"
+        if sidecar.exists():
+            sidecar.unlink()
+    gdf.to_file(shp_path, driver="ESRI Shapefile", encoding="UTF-8")
+    (shp_path.parent / f"{stem}.cpg").write_text("UTF-8\n", encoding="ascii")
+
+
+def copy_shapefile_tree(src_shp: Path, dest_dir: Path) -> None:
+    stem = src_shp.stem
+    for ext in (".shp", ".shx", ".dbf", ".prj", ".cpg"):
+        side = src_shp.parent / f"{stem}{ext}"
+        if side.exists():
+            (dest_dir / side.name).write_bytes(side.read_bytes())
+
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
@@ -139,9 +161,12 @@ def main() -> int:
 
     out = gpd.GeoDataFrame(rows, geometry="geometry", crs=WGS84).to_crs(QND95)
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    per_path = args.out_dir / "hmc-15min-drive-isochrones.gpkg"
-    union_path = args.out_dir / "hmc-15min-drive-isochrones-union.gpkg"
+    per_path = args.out_dir / f"{PER_STEM}.gpkg"
+    union_path = args.out_dir / f"{UNION_STEM}.gpkg"
+    per_shp = args.out_dir / f"{PER_STEM}.shp"
+    union_shp = args.out_dir / f"{UNION_STEM}.shp"
     out.to_file(per_path, layer="hmc_15min_drive", driver="GPKG")
+    write_shapefile(out, per_shp)
 
     union_geom = unary_union(list(out.geometry))
     union_gdf = gpd.GeoDataFrame(
@@ -157,6 +182,7 @@ def main() -> int:
         crs=QND95,
     )
     union_gdf.to_file(union_path, layer="hmc_15min_drive_union", driver="GPKG")
+    write_shapefile(union_gdf, union_shp)
 
     # WGS84 GeoJSON for the course site stretch widget / maps.
     site_geojson = ROOT / "site/public/data/day-03/hmc-15min-drive-isochrones.geojson"
@@ -182,14 +208,17 @@ def main() -> int:
         "coordinate_system_pack": "QND95 (EPSG:2932)",
         "coordinate_system_api": "WGS84 lon/lat",
         "outputs": {
-            "per_facility": per_path.name,
-            "union": union_path.name,
+            "per_facility_shp": per_shp.name,
+            "union_shp": union_shp.name,
+            "per_facility_gpkg": per_path.name,
+            "union_gpkg": union_path.name,
         },
         "caveats": [
             "Optional stretch only; Day 3 required lab stays the 5 km Euclidean buffer.",
             "ORS uses static OpenStreetMap road speeds; not live traffic, beds, or appointments.",
             "Compare with the 5 km buffer; do not treat as a drop-in replacement.",
             "No ArcGIS Network Analyst license required to regenerate.",
+            "ArcGIS Pro: Add Data from the .shp files; GeoPackage copies are optional backup.",
         ],
         "skipped": skipped,
         "captured_at_utc": captured_at,
@@ -199,12 +228,15 @@ def main() -> int:
     if args.also_package:
         pkg = ROOT / "gdrive/day-03/start/package/Day-03/Data/isochrones"
         pkg.mkdir(parents=True, exist_ok=True)
+        copy_shapefile_tree(per_shp, pkg)
+        copy_shapefile_tree(union_shp, pkg)
         for src in (per_path, union_path, args.out_dir / "capture-meta.json"):
-            dest = pkg / src.name
-            dest.write_bytes(src.read_bytes())
+            (pkg / src.name).write_bytes(src.read_bytes())
         print(f"Also wrote package copy → {pkg}")
 
-    print(f"Wrote {per_path} ({len(out)} features)")
+    print(f"Wrote {per_shp} ({len(out)} features)")
+    print(f"Wrote {per_path}")
+    print(f"Wrote {union_shp}")
     print(f"Wrote {union_path}")
     print(f"Wrote {args.out_dir / 'capture-meta.json'}")
     print(f"Wrote {site_geojson}")

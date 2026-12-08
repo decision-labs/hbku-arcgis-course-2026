@@ -11,14 +11,17 @@
   "coordinate_system_pack": "QND95 (EPSG:2932)",
   "coordinate_system_api": "WGS84 lon/lat",
   "outputs": {
-    "per_facility": "hmc-15min-drive-isochrones.gpkg",
-    "union": "hmc-15min-drive-isochrones-union.gpkg"
+    "per_facility_shp": "hmc-15min-drive-isochrones.shp",
+    "union_shp": "hmc-15min-drive-isochrones-union.shp",
+    "per_facility_gpkg": "hmc-15min-drive-isochrones.gpkg",
+    "union_gpkg": "hmc-15min-drive-isochrones-union.gpkg"
   },
   "caveats": [
     "Optional stretch only; Day 3 required lab stays the 5 km Euclidean buffer.",
     "ORS uses static OpenStreetMap road speeds; not live traffic, beds, or appointments.",
     "Compare with the 5 km buffer; do not treat as a drop-in replacement.",
-    "No ArcGIS Network Analyst license required to regenerate."
+    "No ArcGIS Network Analyst license required to regenerate.",
+    "ArcGIS Pro: Add Data from the .shp files; GeoPackage copies are optional backup."
   ],
   "skipped": [],
   "captured_at_utc": "2026-12-08T18:38:59.915685+00:00"

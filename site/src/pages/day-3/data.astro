@@ -44,7 +44,7 @@ const base = import.meta.env.BASE_URL;
       <li><strong>Distance rule:</strong> 5 km is straight-line distance in QND95 (<code>EPSG:2932</code>)</li>
       <li>
         <strong>Optional stretch (not required):</strong>
-        <code>Data\isochrones\</code> — 15-minute HMC drive-time isochrones when present in the pack.
+        <code>Data\isochrones\hmc-15min-drive-isochrones.shp</code> — 15-minute HMC drive-time polygons when present.
         Compare with the 5 km buffer; do not replace the required lab.
       </li>
     </ul>
@@ -124,7 +124,8 @@ const base = import.meta.env.BASE_URL;
         <a href="https://openrouteservice.org/" target="_blank" rel="noopener noreferrer">OpenRouteService</a>
         (<code>driving-car</code>, 900 seconds), the course script
         <code>scripts/fetch-hmc-isochrones-ors.py</code>, or QGIS / ArcGIS Online alternatives.
-        Pack path when present: <code>Data\isochrones\hmc-15min-drive-isochrones.gpkg</code>.
+        Pack path when present: <code>Data\isochrones\hmc-15min-drive-isochrones.shp</code> (optional
+        <code>.gpkg</code> backup in the same folder).
       </p>
       <OrsIsochroneStretch
         hospitalsUrl={`${base}data/day-03/hmc-hospitals.geojson`}

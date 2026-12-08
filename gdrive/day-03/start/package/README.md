@@ -16,7 +16,7 @@ Day-03/
     facilities/hmc.shp
     blocks/census-blocks-2020.shp (+ sidecars)
     zones/zone-2020.shp (+ sidecars)
-    isochrones/   (optional stretch — 15-min HMC drive polygons when present)
+    isochrones/hmc-15min-drive-isochrones.shp (+ sidecars; .gpkg optional backup)
 ```
 
 ## How to start
