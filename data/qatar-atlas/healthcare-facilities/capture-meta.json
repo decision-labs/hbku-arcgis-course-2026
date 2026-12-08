@@ -1,0 +1,27 @@
+{
+  "title": "Qatar healthcare facilities (PHCC and HMC)",
+  "service_root": "https://services.gisqatar.org.qa/server/rest/services/Vector/PHCC/MapServer",
+  "layers": [
+    {
+      "id": 0,
+      "name": "PHCC.HMC_Facilities",
+      "label": "Hamad Medical Corporation (HMC)",
+      "url": "https://services.gisqatar.org.qa/server/rest/services/Vector/PHCC/MapServer/0",
+      "geometryType": "esriGeometryPoint",
+      "reported_count": 15
+    },
+    {
+      "id": 1,
+      "name": "PHCC.PHCC_GIS_LOC",
+      "label": "Primary Health Care Corporation (PHCC)",
+      "url": "https://services.gisqatar.org.qa/server/rest/services/Vector/PHCC/MapServer/1",
+      "geometryType": "esriGeometryPoint",
+      "reported_count": 27
+    }
+  ],
+  "notes": [
+    "Live GIS Qatar Vector/PHCC MapServer layers used as provenance for Day 3/4 healthcare points.",
+    "Course Day-04 Healthcare.gdb also has PHCC_HMC, PHCC_PHCC, and Healthcare_Facilities feature classes (counts align with PREP-PLAN: 27 PHCC + 15 HMC)."
+  ],
+  "captured_at_utc": "2026-12-08T15:20:00+00:00"
+}

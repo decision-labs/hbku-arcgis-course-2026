@@ -19,6 +19,20 @@ const base = import.meta.env.BASE_URL;
       <DriveLink href={links.day03StartDatasets} label="Day 3 datasets" />
       <DriveLink href={links.day03StartPackage} label="Day 3 package" secondary />
     </div>
+
+    <h2>Source / metadata</h2>
+    <p>Official facility points (GIS Qatar <code>Vector/PHCC</code> MapServer):</p>
+    <ul>
+      <li>
+        Primary Health Care Corporation (PHCC) — 27 points —
+        <a href={links.day03PhccFacilitiesMapServer} target="_blank" rel="noopener noreferrer">MapServer /1</a>
+      </li>
+      <li>
+        Hamad Medical Corporation (HMC) — 15 points —
+        <a href={links.day03HmcFacilitiesMapServer} target="_blank" rel="noopener noreferrer">MapServer /0</a>
+      </li>
+    </ul>
+
     <p class="meta"><a href={base}>Back to home</a></p>
   </div>
 </BaseLayout>

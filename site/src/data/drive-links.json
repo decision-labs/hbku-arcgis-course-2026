@@ -19,5 +19,7 @@
   "qatarAtlasPortal": "https://gis.psa.gov.qa/QatarAtlas/",
   "qatarAtlasZoneDownload": "https://gis.psa.gov.qa/QatarAtlas/Downloads/Zone.zip",
   "day02JobsEconomicSectorsMapServer": "https://services.gisqatar.org.qa/server/rest/services/Vector/Census_District/MapServer/24",
+  "day03HmcFacilitiesMapServer": "https://services.gisqatar.org.qa/server/rest/services/Vector/PHCC/MapServer/0",
+  "day03PhccFacilitiesMapServer": "https://services.gisqatar.org.qa/server/rest/services/Vector/PHCC/MapServer/1",
   "day01StartPackageFull": "https://hbku-arcgis-course-2026-day01-202612.s3.eu-central-1.amazonaws.com/day-01/start/day-01-start-package.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIASWPAEQR5AQADKMGX%2F20261208%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20261208T095318Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=21a7d5a5501356b61c402d571711bc0555df1f54839ac69468905fca843bf014"
 }
