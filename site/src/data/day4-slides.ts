@@ -124,8 +124,9 @@ export const day4Slides: Slide[] = [
     id: 'layers',
     title: "Today's layers",
     body: [
-      'Schools: `Data\\\\schools\\\\public-schools.shp` and `Data\\\\schools\\\\private-schools.shp`',
-      'Zones: `Data\\\\zones\\\\doha-zones.shp`',
+      'Schools: `Data\\\\schools\\\\doha-public-schools.shp` and `Data\\\\schools\\\\doha-private-schools.shp`',
+      'Optional combined layer: `Data\\\\schools\\\\doha-schools.shp`',
+      'Zones: `Data\\\\zones\\\\doha-zones.shp` and `Data\\\\zones\\\\doha-municipality.shp`',
       'Access layer: `Data\\\\zones\\\\doha-zones-school-access.shp`',
       'Key field: `NEAR_DIST` in metres',
     ],
