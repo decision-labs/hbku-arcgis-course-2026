@@ -48,11 +48,32 @@ const zoneFields: SchemaField[] = [
 
 export const day3SchemaLayers: SchemaLayer[] = [
   {
-    title: 'Healthcare facilities',
+    title: 'Combined facilities (required for the lab)',
     path: 'Data\\facilities\\healthcare-facilities.shp',
     summary:
-      '42 points in QND95. Separate files: phcc.shp (27) and hmc.shp (15). Combined layer also ships as healthcare-facilities.gpkg.',
+      'Classroom merge of PHCC + HMC into one point layer (42 features, QND95). Use this file for Add Data and for the 5 km buffer. Also ships as healthcare-facilities.gpkg.',
     fields: facilityFields,
+  },
+  {
+    title: 'PHCC only (optional)',
+    path: 'Data\\facilities\\phcc.shp',
+    summary:
+      '27 Primary Health Care Corporation centres from the official GIS Qatar layer. Optional: inspect or symbolise primary care separately. Not required for the buffer.',
+    fields: [
+      { name: 'HC_NAME', meaning: 'Health centre name.', lab: true },
+      { name: 'HC_KEY / HC_CODE', meaning: 'Source identifiers.' },
+    ],
+  },
+  {
+    title: 'HMC only (optional)',
+    path: 'Data\\facilities\\hmc.shp',
+    summary:
+      '15 Hamad Medical Corporation hospitals and specialty sites. Optional: inspect or symbolise hospitals separately. Not required for the buffer. Attribute table is thinner than PHCC.',
+    fields: [
+      { name: 'HC_NAME', meaning: 'Facility name.', lab: true },
+      { name: 'HC_KEY', meaning: 'Source identifier.' },
+      { name: 'X / Y', meaning: 'Point coordinates.' },
+    ],
   },
   {
     title: 'Census blocks',
@@ -69,8 +90,10 @@ export const day3SchemaLayers: SchemaLayer[] = [
 ];
 
 export const day3SchemaNotes: string[] = [
+  'Why the combined file: the lab asks for one 5 km buffer around all mapped facilities. Buffering healthcare-facilities.shp once is simpler than buffering PHCC and HMC and then merging the results.',
+  'Necessary for the exercise: healthcare-facilities.shp (or the .gpkg) plus the census blocks. phcc.shp and hmc.shp are optional extras.',
+  'Agency totals for teaching: 27 PHCC + 15 HMC = 42. Facility_T on the combined layer is a classroom label and may not match those separate-file counts one-for-one.',
   'Lab fields are marked lab. You mainly need facility points plus Population on blocks.',
-  'Agency totals for teaching: 27 PHCC + 15 HMC = 42 mapped facilities. Facility_T on the combined layer is a classroom label and may not match those separate-file counts one-for-one.',
   '5 km is straight-line map distance in QND95 metres, not road distance or travel time.',
   'These 42 facilities may not include every public or private clinic in Qatar.',
   'Shapefile names truncate long source fields (for example HC_SHORT_N, ZONE_, MUNICIPALI).',

@@ -56,8 +56,10 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
 
     <div class="stub-note">
       <strong>Today&apos;s layers.</strong>
-      Facilities: <code>Data\facilities\healthcare-facilities.shp</code> (42 points:
-      27 PHCC + 15 HMC). Blocks: <code>Data\blocks\census-blocks-2020.shp</code>.
+      Required facilities file: <code>Data\facilities\healthcare-facilities.shp</code>
+      (combined PHCC + HMC, 42 points). That one layer is what you buffer.
+      Optional agency splits: <code>phcc.shp</code> (27) and <code>hmc.shp</code> (15) for inspection only.
+      Blocks: <code>Data\blocks\census-blocks-2020.shp</code>.
       Optional context: <code>Data\zones\zone-2020.shp</code>.
     </div>
 
@@ -95,7 +97,7 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
     <SchemaGuide
       id="schema-metadata"
       title="Schema and metadata"
-      lede="PHCC / HMC meanings, key fields, and what the lab needs. Expand if a field name is unclear."
+      lede="Why the combined facilities file exists, what PHCC / HMC mean, and which fields the lab needs."
       acronyms={day3SchemaAcronyms}
       layers={day3SchemaLayers}
       notes={day3SchemaNotes}
@@ -155,7 +157,11 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
       </section>
 
       <ExerciseSection id="ex1" number={1} title="Add the facilities">
-        <p><strong>Data:</strong> <code>Data\facilities\healthcare-facilities.shp</code></p>
+        <p>
+          <strong>Data:</strong> <code>Data\facilities\healthcare-facilities.shp</code>
+          (required). This is the combined PHCC + HMC layer so you can run one buffer.
+          <code>phcc.shp</code> and <code>hmc.shp</code> are optional.
+        </p>
         <ol class="exercise-checklist">
           <ExerciseStep id="d3-ex1-1">
             Map →
@@ -168,7 +174,10 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
           <ExerciseStep id="d3-ex1-2">Add <code>Data\facilities\healthcare-facilities.shp</code>.</ExerciseStep>
           <ExerciseStep id="d3-ex1-3">Zoom to the layer and confirm that the points sit in Qatar.</ExerciseStep>
           <ExerciseStep id="d3-ex1-4">Open the attribute table and check the record count. It should be 42 facilities.</ExerciseStep>
-          <ExerciseStep id="d3-ex1-5">Optional: add <code>phcc.shp</code> and <code>hmc.shp</code> separately if you want to inspect the two point sets.</ExerciseStep>
+          <ExerciseStep id="d3-ex1-5">
+            Optional only: add <code>phcc.shp</code> and <code>hmc.shp</code> if you want to see
+            primary-care centres and hospitals as separate layers. Skip this for the main lab path.
+          </ExerciseStep>
         </ol>
       </ExerciseSection>
 

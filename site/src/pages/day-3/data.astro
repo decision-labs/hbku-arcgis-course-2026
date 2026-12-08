@@ -28,8 +28,16 @@ const base = import.meta.env.BASE_URL;
       the exercise page stay the same.
     </p>
     <ul>
-      <li><strong>Facilities:</strong> <code>Data\facilities\healthcare-facilities.shp</code> (42 points)</li>
-      <li><strong>Optional separate points:</strong> <code>Data\facilities\phcc.shp</code> and <code>Data\facilities\hmc.shp</code></li>
+      <li>
+        <strong>Facilities (required):</strong>
+        <code>Data\facilities\healthcare-facilities.shp</code> — combined PHCC + HMC, 42 points.
+        Use this for the 5 km buffer.
+      </li>
+      <li>
+        <strong>Separate agency files (optional):</strong>
+        <code>Data\facilities\phcc.shp</code> (27) and <code>Data\facilities\hmc.shp</code> (15).
+        Inspection only; not needed for the buffer.
+      </li>
       <li><strong>Blocks:</strong> <code>Data\blocks\census-blocks-2020.shp</code> (Qatar Census 2020)</li>
       <li><strong>Optional context:</strong> <code>Data\zones\zone-2020.shp</code></li>
       <li><strong>Distance rule:</strong> 5 km is straight-line distance in QND95 (<code>EPSG:2932</code>)</li>
@@ -54,7 +62,7 @@ const base = import.meta.env.BASE_URL;
     <SchemaGuide
       id="schema-metadata"
       title="Schema and metadata"
-      lede="PHCC / HMC meanings, key fields, and lab notes for the Day 3 healthcare pack."
+      lede="Why healthcare-facilities.shp is required, what phcc / hmc are for, and key fields."
       acronyms={day3SchemaAcronyms}
       layers={day3SchemaLayers}
       notes={day3SchemaNotes}
