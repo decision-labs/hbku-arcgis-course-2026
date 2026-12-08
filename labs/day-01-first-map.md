@@ -118,13 +118,18 @@ Do not rely on a finished layout from a solution project. Build a new page for y
 
 13. Same text tool: click below the map.
 14. Type: Source: Qatar Census 2020, National Planning Council.
-15. Fix the legend heading via the layer name (not by editing the legend box itself).
-16. In **Contents**, under the **Map Frame** / **Map**, right-click the coloured layer (e.g. `census-blocks-2020`) → **Properties**.
-17. **General** → edit **Name** to a readable legend title (e.g. Census Blocks 2020). Apply / OK — the legend heading updates.
+15. Add a custom legend title in the **Element** pane.
+16. Select the **Legend** on the layout (or in Contents).
+17. Open the **Element** pane (right-click **Legend** → **Properties** if needed).
+18. Under Legend options: check Title **Show**, type a short custom title (e.g. Total Population).
 
-![Layer Properties General Name set to Census Blocks 2020; layout legend heading matches](../site/public/slides/day-01/ui/legend-layer-name.png)
+![Element Legend Options: Title Show checked with text Total Population; layout legend shows that title](../site/public/slides/day-01/ui/legend-element-title.png)
 
-18. Click Save.
+19. Optional: to rename the layer heading under that title, in Contents under the Map Frame / Map, right-click the coloured layer → **Properties** → **General** → edit **Name** (e.g. Census Blocks 2020).
+
+![Layer Properties General Name set to Census Blocks 2020; layout legend layer heading matches](../site/public/slides/day-01/ui/legend-layer-name.png)
+
+20. Click Save.
 
 ## Export the page
 
@@ -147,5 +152,5 @@ The page is clear and ready to share.
 
 - The place is Qatar.
 - The year is 2020.
-- The legend heading is readable (layer **Name**, e.g. Census Blocks 2020).
+- The legend has a short custom title (Element → Title **Show**, e.g. Total Population).
 - The source line reads: Source: Qatar Census 2020, National Planning Council.

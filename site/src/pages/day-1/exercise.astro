@@ -22,6 +22,7 @@ const insertNewLayoutCue = `${uiBase}/insert-new-layout.png`;
 const insertMapFrameCue = `${uiBase}/insert-map-frame.png`;
 const insertMapSurroundsCue = `${uiBase}/insert-map-surrounds.png`;
 const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
+const legendElementTitleCue = `${uiBase}/legend-element-title.png`;
 const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
 ---
 
@@ -490,21 +491,33 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
             <code>Source: Qatar Census 2020, National Planning Council.</code>
           </ExerciseStep>
           <ExerciseStep id="d1-lab-10">
-            Fix the legend heading via the layer name (not by editing the legend box itself):
+            Add a custom legend title in the <strong>Element</strong> pane:
             <ul>
+              <li>Select the <strong>Legend</strong> on the layout (or in Contents).</li>
               <li>
-                In <strong>Contents</strong>, under the <strong>Map Frame</strong> / <strong>Map</strong>,
-                right-click the coloured layer (e.g. <code>census-blocks-2020</code>) → <strong>Properties</strong>.
+                Open the <strong>Element</strong> pane (right-click <strong>Legend</strong> → <strong>Properties</strong> if needed).
               </li>
               <li>
-                <strong>General</strong> → edit <strong>Name</strong> to a readable legend title
-                (e.g. <em>Census Blocks 2020</em>). Apply / OK — the legend heading updates.
+                Under Legend options: check Title <strong>Show</strong>, type a short custom title
+                (e.g. <em>Total Population</em>).
               </li>
             </ul>
             <img
               class="ui-shot ui-shot-map"
+              src={legendElementTitleCue}
+              alt="Element Legend Options: Title Show checked with text Total Population; layout legend shows that title"
+              width="1024"
+              height="640"
+            />
+            <p>
+              Optional: to rename the layer heading under that title, in Contents under the Map Frame / Map,
+              right-click the coloured layer → <strong>Properties</strong> → <strong>General</strong> → edit
+              <strong>Name</strong> (e.g. <em>Census Blocks 2020</em>).
+            </p>
+            <img
+              class="ui-shot ui-shot-map"
               src={legendLayerNameCue}
-              alt="Layer Properties General Name set to Census Blocks 2020; layout legend heading matches"
+              alt="Layer Properties General Name set to Census Blocks 2020; layout legend layer heading matches"
               width="1024"
               height="640"
             />
