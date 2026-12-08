@@ -136,7 +136,7 @@ Within 400 m: 16,913 points (48.02%). Beyond 400 m: 18,308 points (51.98%). The 
 
 ## If you see a red exclamation mark
 
-A red exclamation mark means Pro lost the folder path. The school points, the residential points, and Doha_Zones_School_Access are in `Spatial Distribution and Accessibility of Educational Facilities.gdb`, next to the project file. If the geodatabase fails, the two JPEGs in that same folder are the map.
+A red exclamation mark means ArcGIS Pro lost the folder path. The school points, the residential points, and Doha_Zones_School_Access are in `Spatial Distribution and Accessibility of Educational Facilities.gdb`, next to the project file. If the geodatabase fails, the two JPEGs in that same folder are the map.
 
 ## You are done when
 

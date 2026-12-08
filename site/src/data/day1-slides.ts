@@ -32,7 +32,7 @@ export const day1Slides: Slide[] = [
       caption: 'Municipalities as a first look at geography in Qatar.',
     },
     notes: [
-      'Welcome. Hold Pro for the first concept block.',
+      'Welcome. Hold ArcGIS Pro for the first concept block.',
       'Today: morning concepts → Lab A → lunch → short concepts on projections, QND95, formats, layout, and count vs density → Lab B.',
     ],
   },
@@ -76,14 +76,14 @@ export const day1Slides: Slide[] = [
     title: 'Today’s flow',
     emphasis: 'title',
     body: [
-      '1. Morning concepts: why place, laws, GIS, Pro, geometry',
-      '2. Lab A: open Pro, add layers, read the table (Exercises 1–6)',
+      '1. Morning concepts: why place, laws, GIS, ArcGIS Pro, geometry',
+      '2. Lab A: open ArcGIS Pro, add layers, read the table (Exercises 1–6)',
       '3. Lunch',
       '4. Short concepts: QND95, layout, count vs density',
       '5. Lab B: one population map and a page you can export',
     ],
     notes: [
-      'Say the shape of the day. We start with the morning concept block, then open Pro together for Lab A before lunch.',
+      'Say the shape of the day. We start with the morning concept block, then open ArcGIS Pro together for Lab A before lunch.',
       'After lunch, a short concept block on projections, QND95, formats, layout, and count vs density leads into the deliverable map.',
       'Steps live on the Exercise page.',
     ],
@@ -307,7 +307,7 @@ export const day1Slides: Slide[] = [
     ],
   },
 
-  // --- GIS + Pro + geometry (still morning concepts) ---
+  // --- GIS + ArcGIS Pro + geometry (still morning concepts) ---
   {
     id: 'what-is-gis',
     title: 'What is GIS?',
@@ -345,7 +345,7 @@ export const day1Slides: Slide[] = [
       'This week: add a layer, read its table, colour the map, make a layout.',
     ],
     notes: [
-      'Pro is specific; map habits are portable.',
+      'ArcGIS Pro is specific; map habits are portable.',
     ],
   },
   {
@@ -607,7 +607,7 @@ Support: points.geojson, Roads.shp, output_hh.tif.`,
     emphasis: 'title',
     body: [
       'Open the Day 1 Exercise page. Do Exercises 1–6.',
-      '1. New project and the Pro window',
+      '1. New project and the ArcGIS Pro window',
       '2. Navigate Qatar on a basemap',
       '3. Add census zones',
       '4. Open the attribute table',
@@ -763,7 +763,7 @@ Support: points.geojson, Roads.shp, output_hh.tif.`,
     id: 'close',
     title: 'Close',
     body: [
-      'Today: why place matters, open Pro, one Qatar population page',
+      'Today: why place matters, open ArcGIS Pro, one Qatar population page',
       'Tomorrow: join a table to zones and map one clean indicator',
     ],
     notes: [

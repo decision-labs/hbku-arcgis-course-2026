@@ -113,7 +113,7 @@ If the page is still unfinished near 14:00, watch the export on the instructor s
 
 ## If you see a red exclamation mark
 
-A red exclamation mark means Pro lost the folder path. In Pro, browse to your unzipped `Day-01\Data\` folder and add the GeoJSON again. Do not open the solution package to “fix” paths.
+A red exclamation mark means ArcGIS Pro lost the folder path. In ArcGIS Pro, browse to your unzipped `Day-01\Data\` folder and add the GeoJSON again. Do not open the solution package to “fix” paths.
 
 ## You are done when
 

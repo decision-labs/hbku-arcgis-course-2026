@@ -118,7 +118,7 @@ Write three sentences. Use 2,254,665 (79.2%) and 591,453 (20.8%). One sentence s
 
 ## If you see a red exclamation mark
 
-A red exclamation mark means Pro lost the folder path. Census Blocks_2020 points at `../../Day-03/Case study-02/data/Census_Data`. Zone2020 points at `../../Day-03/Case study-02/data/Zone/Zone`. Day-02, Day-03, and Day-04 have to sit as sibling folders. Facilities live in Healthcare.gdb, with the outside-5 km layer and the summary tables. If the geodatabase fails, the JPEGs remain.
+A red exclamation mark means ArcGIS Pro lost the folder path. Census Blocks_2020 points at `../../Day-03/Case study-02/data/Census_Data`. Zone2020 points at `../../Day-03/Case study-02/data/Zone/Zone`. Day-02, Day-03, and Day-04 have to sit as sibling folders. Facilities live in Healthcare.gdb, with the outside-5 km layer and the summary tables. If the geodatabase fails, the JPEGs remain.
 
 ## You are done when
 

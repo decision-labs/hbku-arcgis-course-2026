@@ -42,13 +42,13 @@ HBKU College of Public Policy · Decision Labs
 
 # Today’s flow
 
-1. Morning concepts: why place, laws, GIS, Pro, geometry
-2. **Lab A:** open Pro, add layers, read the table (Exercises 1–6)
+1. Morning concepts: why place, laws, GIS, ArcGIS Pro, geometry
+2. **Lab A:** open ArcGIS Pro, add layers, read the table (Exercises 1–6)
 3. Lunch
 4. Short concepts: QND95, layout, count vs density
 5. **Lab B:** one population map and a page you can export
 
-^ Say the shape of the day out loud. We start with the morning concept block, then open Pro together for Lab A before lunch. After lunch, a short concept block on projections, QND95, formats, layout, and count vs density leads into the deliverable map. Steps live on the Exercise page.
+^ Say the shape of the day out loud. We start with the morning concept block, then open ArcGIS Pro together for Lab A before lunch. After lunch, a short concept block on projections, QND95, formats, layout, and count vs density leads into the deliverable map. Steps live on the Exercise page.
 
 ---
 
@@ -442,7 +442,7 @@ Support: points.geojson, Roads.shp, output_hh.tif.
 
 Open the Day 1 Exercise page. Do **Exercises 1–6**.
 
-1. New project and the Pro window
+1. New project and the ArcGIS Pro window
 2. Navigate Qatar on a basemap
 3. Add census zones
 4. Open the attribute table
@@ -561,7 +561,7 @@ Done when the page is clear and ready to share.
 
 # Close
 
-- Today: why place matters, open Pro, one Qatar population page
+- Today: why place matters, open ArcGIS Pro, one Qatar population page
 - Tomorrow: join a table to zones and map one clean indicator
 
-^ Thank them. Recap in one breath: why place, Lab A in Pro, Lab B page with source. Tomorrow we join. Pack up when the PDF is saved or note what to finish after class.
+^ Thank them. Recap in one breath: why place, Lab A in ArcGIS Pro, Lab B page with source. Tomorrow we join. Pack up when the PDF is saved or note what to finish after class.

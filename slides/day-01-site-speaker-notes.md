@@ -22,7 +22,7 @@ Keep this short. Shoaib is CTO at Decision Labs and creator of Geobase. On the M
 
 ## 2. Today’s flow
 
-Say the shape of the day out loud. We start with the morning concept block, then open Pro together for Lab A before lunch. After lunch, a short concept block on projections, QND95, formats, layout, and count vs density leads into the deliverable map. Steps live on the Exercise page.
+Say the shape of the day out loud. We start with the morning concept block, then open ArcGIS Pro together for Lab A before lunch. After lunch, a short concept block on projections, QND95, formats, layout, and count vs density leads into the deliverable map. Steps live on the Exercise page.
 
 ---
 
@@ -282,4 +282,4 @@ Open the Exercise page and jump to the afternoon lab. Colour one field. Build yo
 
 ## 45. Close
 
-Thank them. Recap in one breath: why place, Lab A in Pro, Lab B page with source. Tomorrow we join. Pack up when the PDF is saved or note what to finish after class.
+Thank them. Recap in one breath: why place, Lab A in ArcGIS Pro, Lab B page with source. Tomorrow we join. Pack up when the PDF is saved or note what to finish after class.
