@@ -7,28 +7,28 @@ import { chatLabel, chatUrl, courseUrl, shortCourseUrl, teachingAssistantName } 
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Day 4" description="Optional schools extension — map Doha schools and mean nearest-school distance by zone.">
+<BaseLayout title="Day 4" description="Schools in Doha and nearest-school distance by zone.">
   <div class="wrap">
-    <p class="label">Optional extension</p>
-    <h1>Day 4 — Schools and mean nearest distance</h1>
+    <p class="label">Friday, 10:00–14:00</p>
+    <h1>Day 4 — Which Doha zones sit farther from schools</h1>
     <p class="lede">
-      Hypothesis: mean straight-line distance to the nearest school varies across Doha zones,
-      and some high means rest on very small samples. Today&apos;s habit is reading
-      <code>NEAR_DIST</code> and <code>Join_Count</code> together.
+      Hypothesis: residential areas in some Doha zones sit farther from the nearest mapped
+      school than others. Today&apos;s habit is to read a distance layer carefully, then make one
+      page that says what the zone means do and do not show.
     </p>
 
     <h2>Today&apos;s flow</h2>
     <ol class="clean">
-      <li>Short concepts: school points, residential points, and straight-line distance</li>
-      <li><strong>Lab A:</strong> add public and private schools, then the school-access zones</li>
-      <li>Short concepts: sample size, nulls, and what not to claim</li>
-      <li><strong>Lab B:</strong> map <code>NEAR_DIST</code>, export one layout, write three policy bullets</li>
+      <li>Short concepts: mapped schools, residential points, and nearest distance</li>
+      <li><strong>Lab A:</strong> add the schools and the zone-access layer, then read the table</li>
+      <li>Short concepts: thresholds, zone means, and weak comparisons</li>
+      <li><strong>Lab B:</strong> symbolize <code>NEAR_DIST</code>, export one layout, write three policy bullets</li>
     </ol>
 
     <ul class="clean">
-      <li>The start pack opens with a blank project. Distances are already on the zone layer.</li>
-      <li>Do not rebuild the 35,221 residential points in class.</li>
-      <li>Reshma&apos;s archive labeled this case Day-03. On the course site it is Day 4.</li>
+      <li>The participant start pack opens with a blank project, not a finished <code>.aprx</code>.</li>
+      <li>The public-facing output is one zone-access page, not a replay of every analysis step.</li>
+      <li>Use QND95 where distance matters. In this lab, <code>NEAR_DIST</code> is straight-line metres.</li>
     </ul>
 
     <nav class="hub-links" aria-label="Day 4">
@@ -57,8 +57,9 @@ const base = import.meta.env.BASE_URL;
 
     <h2>Start downloads</h2>
     <p>
-      The participant pack has school points, Doha zones, and the school-access summary with
-      <code>NEAR_DIST</code> already computed. It does not ship a finished <code>.aprx</code>.
+      The participant pack should contain the school layers, the Doha zones layer, and the zone
+      access layer used on the exercise page. It must not ship with a finished ArcGIS Pro
+      project or a hard-coded <code>D:</code> path.
     </p>
     <div class="btn-row">
       <DriveLink href={links.day04StartDatasets} label="Day 4 datasets" />
@@ -67,8 +68,8 @@ const base = import.meta.env.BASE_URL;
 
     <h2>Solution downloads</h2>
     <p>
-      Solution materials are for instructors or after class. They match the classroom layers and
-      carry the published case figures for checks.
+      Solution materials are for instructors or after class. They can include the residential
+      points used in the original case, the combined school layer, and the worked access layer.
     </p>
     <div class="btn-row">
       <DriveLink href={links.day04SolutionDatasets} label="Solution datasets" secondary />
@@ -77,12 +78,16 @@ const base = import.meta.env.BASE_URL;
 
     <h2>Published figures in class</h2>
     <p>
-      Mean nearest-school distance on residential points: <strong>545.30 m</strong>.
-      Within 400 m: <strong>16,913</strong> points (<strong>48.02%</strong>).
-      Zone 50: <strong>1,522.53 m</strong>, <strong>3,320</strong> points.
-      Zone 57: <strong>10,941.88 m</strong>, <strong>1</strong> point.
-      Zone 58: <code>NEAR_DIST</code> is null.
+      The Day 4 slides use these published figures from the downloaded case: mean nearest-school
+      distance <strong>545.30 m</strong>; within 400 m <strong>16,913 points</strong> (<strong>48.02%</strong>);
+      beyond 400 m <strong>18,308 points</strong> (<strong>51.98%</strong>).
     </p>
+
+    <div class="stub-note">
+      <strong>Source archive note.</strong> In the downloaded workshop files, this schools case is
+      labelled <code>Day-03</code>. On this site it is published as <strong>Day 4</strong>, so the
+      course sequence stays consistent with the healthcare Day 3 materials already on the site.
+    </div>
 
     <p class="meta">
       Need source links or download notes? See the <a href={`${base}day-4/data/`}>Day 4 Data page</a>.

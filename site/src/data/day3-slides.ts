@@ -1,6 +1,68 @@
 import type { Slide } from './day1-slides';
+import { chatLabel, courseUrl, shortCourseUrl, teachingAssistantName } from './site';
 
 export const day3Slides: Slide[] = [
+  {
+    id: 'title',
+    title: 'Who is outside 5 km of healthcare',
+    body: [
+      'Day 3: straight-line distance, population coverage, and one readable map page.',
+      'HBKU College of Public Policy · Decision Labs',
+    ],
+    image: {
+      src: 'slides/day-03/facilities.jpg',
+      alt: 'Mapped PHCC and HMC healthcare facilities in Qatar',
+      caption: 'Mapped PHCC and HMC facilities used in the Day 3 case.',
+    },
+    notes: [
+      'Today the question is not whether a facility exists somewhere in the country.',
+      'The question is who sits outside 5 km of the mapped facilities.',
+    ],
+  },
+  {
+    id: 'start-here',
+    title: 'Start here',
+    body: [
+      `Course site: ${courseUrl}`,
+      `Short link: ${shortCourseUrl}`,
+      `Course chat: ${chatLabel}`,
+      `${teachingAssistantName} is available on the chat during the course.`,
+    ],
+    image: {
+      src: 'slides/day-01/course-site-qr.png',
+      alt: 'QR code for the course site',
+      caption: 'Keep the course site open for slides, exercise, and data.',
+    },
+    notes: [
+      'Use this as the quick reset before the first lab block.',
+    ],
+  },
+  {
+    id: 'day-flow',
+    title: 'Today’s flow',
+    emphasis: 'title',
+    body: [
+      '1. Short concepts: mapped facilities, straight-line distance, and block totals',
+      '2. Lab A: add the layers, build the 5 km buffer, make the outside layer',
+      '3. Short concepts: what the coverage figures say, and what they do not say',
+      '4. Lab B: export one outside-5-km layout and write three short bullets',
+    ],
+    notes: [
+      'The click-paths stay on the Exercise page.',
+      'The public-facing output is one map page, not a list of tools.',
+    ],
+  },
+  {
+    id: 'policy-question',
+    title: 'Today’s policy question',
+    body: [
+      'Which census blocks sit outside 5 km of a mapped PHCC or HMC facility?',
+      'How much of the population is inside that distance, and how much is outside?',
+    ],
+    notes: [
+      'Keep the question tied to people and place, not to the tool names.',
+    ],
+  },
   {
     id: 'facilities',
     title: '27 PHCC health centres and 15 HMC facilities',
@@ -11,12 +73,11 @@ export const day3Slides: Slide[] = [
     image: {
       src: 'slides/day-03/facilities.jpg',
       alt: 'Mapped PHCC and HMC healthcare facilities in Qatar',
-      caption: 'Mapped PHCC and HMC healthcare facilities used in the Day 3 exercise.',
+      caption: 'The mapped points concentrate around Doha.',
     },
     notes: [
       'The layer is Healthcare_Facilities. The outlines are Zone2020.',
       'Red points are HMC. Blue points are PHCC.',
-      'The points concentrate around Doha.',
       'These 42 facilities may not include every public or private clinic in Qatar.',
     ],
   },
@@ -31,6 +92,34 @@ export const day3Slides: Slide[] = [
       'A 5 km buffer on this map is a circle of 5,000 metres.',
       'The distance is a straight line from each mapped facility.',
       'Road distance is separate. Travel time is separate. Beds and capacity are separate.',
+    ],
+  },
+  {
+    id: 'layers',
+    title: "Today's layers",
+    body: [
+      'Facilities: `Data\\\\facilities\\\\healthcare-facilities.shp`',
+      'Blocks: `Data\\\\blocks\\\\census-blocks-2020.shp`',
+      'Optional context: `Data\\\\zones\\\\zone-2020.shp`',
+      'Projection: QND95 (`EPSG:2932`), where distance is in metres',
+    ],
+    notes: [
+      'Keep the file paths short and mechanical.',
+      'The start pack is a blank-project pack, not a solved ArcGIS Pro project.',
+    ],
+  },
+  {
+    id: 'lab-a',
+    title: 'Lab A — your turn',
+    emphasis: 'title',
+    body: [
+      'Open the Day 3 Exercise page.',
+      'Add facilities and census blocks.',
+      'Build a 5 km buffer and an outside-blocks layer.',
+      'Stop when your map is ready for interpretation.',
+    ],
+    notes: [
+      'Walk the room and stop people if they map the original blocks instead of the outside layer.',
     ],
   },
   {
@@ -132,7 +221,7 @@ export const day3Slides: Slide[] = [
   },
   {
     id: 'map-page',
-    title: 'On the map page',
+    title: 'What must be on the page',
     body: [
       'Title',
       'Legend',
@@ -142,8 +231,21 @@ export const day3Slides: Slide[] = [
     notes: [
       'The title names the outside blocks, Qatar, and 2020.',
       'If the legend still says Population, label it people.',
-      'Write the source as: Source: Qatar Census 2020, National Planning Council.',
-      'The straight-line line is part of the page.',
+      'Write the source exactly as shown.',
+      'The straight-line note belongs on the page, not only in your talk.',
+    ],
+  },
+  {
+    id: 'lab-b',
+    title: 'Lab B — your turn',
+    emphasis: 'title',
+    body: [
+      'Symbolize the outside layer.',
+      'Export one A4 layout PDF.',
+      'Write three bullets: where outside blocks appear, what 5 km does not measure, one data limit.',
+    ],
+    notes: [
+      'Close by reminding them that the map should be readable by someone who missed the class.',
     ],
   },
   {

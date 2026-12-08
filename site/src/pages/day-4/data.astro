@@ -22,46 +22,67 @@ const base = import.meta.env.BASE_URL;
       the exercise page stay the same.
     </p>
     <ul>
-      <li><strong>Public schools:</strong> <code>Data\schools\doha-public-schools.shp</code> (65)</li>
-      <li><strong>Private schools:</strong> <code>Data\schools\doha-private-schools.shp</code> (76)</li>
-      <li><strong>Combined (optional):</strong> <code>Data\schools\doha-schools.shp</code> (141)</li>
-      <li><strong>Zones:</strong> <code>Data\zones\doha-zones.shp</code> (57)</li>
-      <li><strong>School access:</strong> <code>Data\zones\doha-zones-school-access.shp</code> with <code>NEAR_DIST</code> and <code>Join_Count</code></li>
-      <li><strong>CRS:</strong> QND95 (<code>EPSG:2932</code>); distances are in metres</li>
+      <li><strong>Schools:</strong> <code>Data\schools\public-schools.shp</code> and <code>Data\schools\private-schools.shp</code></li>
+      <li><strong>Zones:</strong> <code>Data\zones\doha-zones.shp</code></li>
+      <li><strong>Access layer:</strong> <code>Data\zones\doha-zones-school-access.shp</code></li>
+      <li><strong>Distance field:</strong> <code>NEAR_DIST</code> in metres</li>
+      <li><strong>Projection:</strong> QND95 (<code>EPSG:2932</code>)</li>
     </ul>
     <p>
-      The start pack excludes any finished <code>.aprx</code> and the 35,221 residential points.
-      Distances are already on the zone layer.
+      The start pack excludes any finished <code>.aprx</code> and any <code>D:</code> path
+      assumptions from the source archive.
     </p>
     <div class="btn-row">
       <DriveLink href={links.day04StartPackage} label="Download Day 4 start package" />
     </div>
 
     <p class="label">Datasets only (optional / advanced)</p>
-    <p>Same layers, but without the workshop folder wrapper.</p>
+    <p>
+      Same layers, but without the workshop folder wrapper. The solution download adds the
+      residential points and the combined school layer from the original case project.
+    </p>
     <div class="btn-row">
       <DriveLink href={links.day04StartDatasets} label="Download Day 4 datasets only" secondary />
     </div>
 
     <h2>Source / metadata</h2>
+    <p>
+      Provenance for the Day 4 schools pack. Where the source archive preserved no public URL,
+      that is stated plainly.
+    </p>
     <ul>
       <li>
-        <strong>School points</strong> — Qatar GISnet POIs, GIS Center, Ministry of Municipality.
-        Classroom counts: 65 public, 76 private, 141 combined in Doha Municipality.
+        <strong>Schools</strong> (<code>schools/public-schools.shp</code>,
+        <code>schools/private-schools.shp</code>) — the downloaded case cites Qatar GISnet POIs,
+        GIS Center, Ministry of Municipality. The archive preserves the ArcGIS Pro project and the
+        exported JPEGs, but not a public REST link for those point layers.
       </li>
       <li>
-        <strong>Zones / school access</strong> — Doha Municipality zones with mean nearest-school
-        distance already computed for class. Residential land use: Ministry of Municipality.
+        <strong>Zones</strong> (<code>zones/doha-zones.shp</code>) — Doha Municipality zones,
+        exported from the downloaded schools case in QND95. The source deck states 57 zones.
       </li>
       <li>
-        <strong>Archive label</strong> — Reshma&apos;s zip called this case Day-03. The course site
-        uses Day 4 for schools (Day 3 is healthcare).
+        <strong>Zone access layer</strong> (<code>zones/doha-zones-school-access.shp</code>) —
+        the downloaded case layer used for the published map of mean nearest-school distance by
+        zone. Read field <code>NEAR_DIST</code> in metres.
+      </li>
+      <li>
+        <strong>Residential land use / points</strong> — the source deck states that 35,221
+        residential points were derived from residential land-use polygons from the Ministry of
+        Municipality. Those reference layers are included in the solution materials.
       </li>
     </ul>
 
+    <div class="stub-note">
+      <strong>Source archive note.</strong> The downloaded workshop archive labels this schools case
+      as <code>Day-03</code>. The course site publishes it as <strong>Day 4</strong> so the site
+      sequence stays aligned with the healthcare Day 3 case.
+    </div>
+
     <h2>Solution (instructor / after class)</h2>
     <p>
-      Solution materials match the classroom layers and carry the published case figures for checks.
+      Solution materials include the residential points and combined school layers used in the
+      original downloaded project, alongside the worked zone-access layer.
     </p>
     <div class="btn-row">
       <DriveLink href={links.day04SolutionDatasets} label="Download Day 4 solution datasets" secondary />
