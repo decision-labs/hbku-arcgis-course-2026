@@ -14,7 +14,7 @@ Site link key: `day03StartDatasets`
 | `facilities/healthcare-facilities.gpkg` | GeoPackage | 42 | QND95 | Optional |
 | `blocks/census-blocks-2020.shp` | Shapefile | 6,704 | QND95 | Census 2020 blocks / population |
 | `zones/zone-2020.shp` | Shapefile | 91 | QND95 | Optional zone context |
-| `isochrones/*.shp` | Shapefile | 15 + union | QND95 | **Optional stretch** — 15-min HMC drive isochrones (`.gpkg` optional backup) |
+| `isochrones/healthcare-15min-drive-isochrones.shp` | Shapefile | 42 + union | QND95 | **Optional stretch** — 15-min drive isochrones from all mapped PHCC + HMC (`.gpkg` optional backup) |
 
 ## Provenance
 
@@ -25,7 +25,7 @@ Site link key: `day03StartDatasets`
 
 ## Optional stretch
 
-- `isochrones/` holds OpenRouteService 15-minute driving polygons from `hmc.shp` only.
+- `isochrones/` holds OpenRouteService 15-minute driving polygons from `healthcare-facilities.shp` (42 points).
 - Not part of the required PDF. Compare with the 5 km Euclidean buffer; do not replace it.
 - Regenerate: `scripts/fetch-hmc-isochrones-ors.py` with `ORS_API_KEY`.
 

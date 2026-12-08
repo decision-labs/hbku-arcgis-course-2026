@@ -1,28 +1,34 @@
 {
-  "title": "HMC 15-minute driving isochrones (OpenRouteService)",
+  "title": "PHCC + HMC 15-minute driving isochrones (OpenRouteService)",
   "optional_stretch": true,
   "service": "https://api.heigit.org/openrouteservice/v2/isochrones/driving-car",
   "profile": "driving-car",
   "range_type": "time",
   "range_seconds": 900,
-  "origins": "hmc.shp (Hamad Medical Corporation)",
-  "origin_count_requested": 15,
-  "origin_count_returned": 15,
+  "origins": "healthcare-facilities.shp (combined PHCC + HMC mapped points)",
+  "origin_shapefile": "healthcare-facilities.shp",
+  "origin_count_requested": 42,
+  "origin_count_returned": 42,
   "coordinate_system_pack": "QND95 (EPSG:2932)",
   "coordinate_system_api": "WGS84 lon/lat",
   "outputs": {
-    "per_facility_shp": "hmc-15min-drive-isochrones.shp",
-    "union_shp": "hmc-15min-drive-isochrones-union.shp",
-    "per_facility_gpkg": "hmc-15min-drive-isochrones.gpkg",
-    "union_gpkg": "hmc-15min-drive-isochrones-union.gpkg"
+    "per_facility_shp": "healthcare-15min-drive-isochrones.shp",
+    "union_shp": "healthcare-15min-drive-isochrones-union.shp",
+    "per_facility_gpkg": "healthcare-15min-drive-isochrones.gpkg",
+    "union_gpkg": "healthcare-15min-drive-isochrones-union.gpkg"
+  },
+  "legacy_hmc_only": {
+    "note": "Earlier pack builds used hmc-15min-drive-isochrones.shp (15 HMC points only).",
+    "files_may_still_exist": true
   },
   "caveats": [
     "Optional stretch only; Day 3 required lab stays the 5 km Euclidean buffer.",
     "ORS uses static OpenStreetMap road speeds; not live traffic, beds, or appointments.",
     "Compare with the 5 km buffer; do not treat as a drop-in replacement.",
     "No ArcGIS Network Analyst license required to regenerate.",
-    "ArcGIS Pro: Add Data from the .shp files; GeoPackage copies are optional backup."
+    "ArcGIS Pro: Add Data from the .shp files; GeoPackage copies are optional backup.",
+    "Facility_T on each polygon is the classroom PHCC or HMC label from the combined points layer."
   ],
   "skipped": [],
-  "captured_at_utc": "2026-12-08T18:38:59.915685+00:00"
+  "captured_at_utc": "2026-12-08T22:33:56.788065+00:00"
 }

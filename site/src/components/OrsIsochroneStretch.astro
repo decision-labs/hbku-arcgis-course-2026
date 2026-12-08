@@ -33,7 +33,7 @@ const inputId = `ors-api-key-${Math.random().toString(36).slice(2, 9)}`;
 
   <div class="ors-stretch-actions">
     <button type="button" class="ors-stretch-btn" data-ors-fetch>
-      Fetch 15-minute drive isochrones (HMC)
+      Fetch 15-minute drive isochrones (PHCC + HMC)
     </button>
     <button type="button" class="ors-stretch-btn ors-stretch-btn-secondary" data-ors-clear>
       Clear key from this session
@@ -46,15 +46,15 @@ const inputId = `ors-api-key-${Math.random().toString(36).slice(2, 9)}`;
   {precomputedUrl ? (
     <p class="ors-stretch-footnote">
       Precomputed class layer (when faculty has run the script):{' '}
-      <a href={precomputedUrl} download="hmc-15min-drive-isochrones.geojson">
+      <a href={precomputedUrl} download="healthcare-15min-drive-isochrones.geojson">
         download GeoJSON
       </a>
-      . Same layer in the pack: <code>Data\isochrones\hmc-15min-drive-isochrones.shp</code> (GeoJSON here is for the website).
+      . Same layer in the pack: <code>Data\isochrones\healthcare-15min-drive-isochrones.shp</code> (GeoJSON here is for the website).
     </p>
   ) : null}
 
   <p class="ors-stretch-footnote">
-    Live call uses <code>driving-car</code> with range <code>900</code> seconds for the 15 HMC points.
+    Live call uses <code>driving-car</code> with range <code>900</code> seconds for all 42 mapped PHCC + HMC points.
     Rate limits apply on the free tier. The pack file is enough for class — this button is stretch only.
   </p>
 </div>
@@ -106,15 +106,15 @@ const inputId = `ors-api-key-${Math.random().toString(36).slice(2, 9)}`;
       }
 
       fetchBtn.disabled = true;
-      status.textContent = 'Loading HMC hospital points…';
+      status.textContent = 'Loading healthcare facility points…';
       result.hidden = true;
 
       try {
         const hospRes = await fetch(hospitalsUrl);
-        if (!hospRes.ok) throw new Error(`Could not load hospitals (${hospRes.status}).`);
+        if (!hospRes.ok) throw new Error(`Could not load facilities (${hospRes.status}).`);
         const hospitals = await hospRes.json();
         const features = hospitals.features || [];
-        if (!features.length) throw new Error('No hospital features found.');
+        if (!features.length) throw new Error('No facility features found.');
 
         const locations = features.map((f) => [
           f.geometry.coordinates[0],
@@ -159,7 +159,7 @@ const inputId = `ors-api-key-${Math.random().toString(36).slice(2, 9)}`;
         const blob = new Blob([JSON.stringify(fc)], { type: 'application/geo+json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'hmc-15min-drive-isochrones.geojson';
+        a.download = 'healthcare-15min-drive-isochrones.geojson';
         a.click();
         URL.revokeObjectURL(a.href);
       } catch (err) {

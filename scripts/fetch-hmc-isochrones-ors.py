@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Precompute 15-minute driving isochrones for Day 3 HMC hospitals via OpenRouteService.
+"""Precompute 15-minute driving isochrones for Day 3 healthcare facilities via OpenRouteService.
 
+Default origins: combined PHCC + HMC points in healthcare-facilities.shp (42 features).
 Requires ORS_API_KEY in the environment. Never commit the key.
 
 Example:
   export ORS_API_KEY=...
   python scripts/fetch-hmc-isochrones-ors.py
-  python scripts/fetch-hmc-isochrones-ors.py --limit 1   # smoke one hospital
+  python scripts/fetch-hmc-isochrones-ors.py --limit 2   # smoke two facilities
 """
 
 from __future__ import annotations
@@ -23,9 +24,10 @@ import geopandas as gpd
 import requests
 from shapely.geometry import mapping, shape
 from shapely.ops import unary_union
+from shapely.validation import make_valid
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_HMC = ROOT / "gdrive/day-03/start/datasets/facilities/hmc.shp"
+DEFAULT_FACILITIES = ROOT / "gdrive/day-03/start/datasets/facilities/healthcare-facilities.shp"
 DEFAULT_OUT = ROOT / "gdrive/day-03/start/datasets/isochrones"
 ORS_URL = "https://api.heigit.org/openrouteservice/v2/isochrones/driving-car"
 RANGE_SECONDS = 900
@@ -33,8 +35,8 @@ BATCH_SIZE = 5  # ORS free tier typically caps locations per request
 QND95 = "EPSG:2932"
 WGS84 = "EPSG:4326"
 
-PER_STEM = "hmc-15min-drive-isochrones"
-UNION_STEM = "hmc-15min-drive-isochrones-union"
+PER_STEM = "healthcare-15min-drive-isochrones"
+UNION_STEM = "healthcare-15min-drive-isochrones-union"
 
 
 def write_shapefile(gdf: gpd.GeoDataFrame, shp_path: Path) -> None:
@@ -56,11 +58,28 @@ def copy_shapefile_tree(src_shp: Path, dest_dir: Path) -> None:
             (dest_dir / side.name).write_bytes(side.read_bytes())
 
 
+def validate_geometries(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """Repair invalid polygons where needed."""
+    fixed = gdf.copy()
+    invalid = ~fixed.geometry.is_valid
+    if invalid.any():
+        n = int(invalid.sum())
+        print(f"Repairing {n} invalid geometry(ies) with make_valid…")
+        fixed.loc[invalid, "geometry"] = fixed.loc[invalid, "geometry"].apply(make_valid)
+    return fixed
+
+
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--hmc", type=Path, default=DEFAULT_HMC, help="Path to hmc.shp")
+    p.add_argument(
+        "--facilities",
+        type=Path,
+        default=DEFAULT_FACILITIES,
+        help="Path to healthcare-facilities.shp (combined PHCC + HMC)",
+    )
+    p.add_argument("--hmc", type=Path, default=None, help="(Deprecated) alias for --facilities")
     p.add_argument("--out-dir", type=Path, default=DEFAULT_OUT, help="Output directory")
-    p.add_argument("--limit", type=int, default=0, help="Only first N hospitals (smoke)")
+    p.add_argument("--limit", type=int, default=0, help="Only first N facilities (smoke)")
     p.add_argument("--sleep", type=float, default=1.5, help="Seconds between ORS batches")
     p.add_argument(
         "--also-package",
@@ -99,14 +118,21 @@ def fetch_batch(session: requests.Session, key: str, locations: list[list[float]
     return resp.json()
 
 
+def facility_type(row) -> str | None:
+    if hasattr(row, "Facility_T") and row.Facility_T:
+        return str(row.Facility_T)
+    return None
+
+
 def main() -> int:
     args = parse_args()
     key = require_key()
-    if not args.hmc.exists():
-        print(f"Missing HMC shapefile: {args.hmc}", file=sys.stderr)
+    facilities_path = args.hmc if args.hmc is not None else args.facilities
+    if not facilities_path.exists():
+        print(f"Missing facilities shapefile: {facilities_path}", file=sys.stderr)
         return 1
 
-    gdf = gpd.read_file(args.hmc)
+    gdf = gpd.read_file(facilities_path)
     if gdf.crs is None:
         gdf = gdf.set_crs(QND95)
     gdf_wgs = gdf.to_crs(WGS84)
@@ -127,7 +153,13 @@ def main() -> int:
             payload = fetch_batch(session, key, locations)
         except Exception as exc:  # noqa: BLE001 — surface and continue for smoke docs
             for r in batch:
-                skipped.append({"HC_KEY": getattr(r, "HC_KEY", None), "error": str(exc)})
+                skipped.append(
+                    {
+                        "HC_KEY": getattr(r, "HC_KEY", None),
+                        "Facility_T": facility_type(r),
+                        "error": str(exc),
+                    }
+                )
             print(f"  batch failed: {exc}", file=sys.stderr)
             time.sleep(args.sleep)
             continue
@@ -144,6 +176,7 @@ def main() -> int:
                 {
                     "HC_KEY": getattr(r, "HC_KEY", None),
                     "HC_NAME": getattr(r, "HC_NAME", None),
+                    "Facility_T": facility_type(r),
                     "value": props.get("value", RANGE_SECONDS),
                     "center_lon": locations[i][0],
                     "center_lat": locations[i][1],
@@ -160,19 +193,20 @@ def main() -> int:
         return 2
 
     out = gpd.GeoDataFrame(rows, geometry="geometry", crs=WGS84).to_crs(QND95)
+    out = validate_geometries(out)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     per_path = args.out_dir / f"{PER_STEM}.gpkg"
     union_path = args.out_dir / f"{UNION_STEM}.gpkg"
     per_shp = args.out_dir / f"{PER_STEM}.shp"
     union_shp = args.out_dir / f"{UNION_STEM}.shp"
-    out.to_file(per_path, layer="hmc_15min_drive", driver="GPKG")
+    out.to_file(per_path, layer="healthcare_15min_drive", driver="GPKG")
     write_shapefile(out, per_shp)
 
     union_geom = unary_union(list(out.geometry))
     union_gdf = gpd.GeoDataFrame(
         [
             {
-                "label": "HMC 15-minute drive (union)",
+                "label": "PHCC + HMC 15-minute drive (union)",
                 "range_seconds": RANGE_SECONDS,
                 "facility_count": len(out),
                 "geometry": union_geom,
@@ -181,28 +215,31 @@ def main() -> int:
         geometry="geometry",
         crs=QND95,
     )
-    union_gdf.to_file(union_path, layer="hmc_15min_drive_union", driver="GPKG")
+    union_gdf = validate_geometries(union_gdf)
+    union_gdf.to_file(union_path, layer="healthcare_15min_drive_union", driver="GPKG")
     write_shapefile(union_gdf, union_shp)
 
-    # WGS84 GeoJSON for the course site stretch widget / maps.
-    site_geojson = ROOT / "site/public/data/day-03/hmc-15min-drive-isochrones.geojson"
-    site_geojson.parent.mkdir(parents=True, exist_ok=True)
+    site_dir = ROOT / "site/public/data/day-03"
+    site_dir.mkdir(parents=True, exist_ok=True)
+    site_geojson = site_dir / "healthcare-15min-drive-isochrones.geojson"
+    facilities_geojson = site_dir / "healthcare-facilities.geojson"
     out_wgs = out.to_crs(WGS84)
     site_geojson.write_text(out_wgs.to_json(), encoding="utf-8")
 
-    hmc_wgs_path = ROOT / "site/public/data/day-03/hmc-hospitals.geojson"
-    gdf_wgs_export = gdf_wgs[["HC_KEY", "HC_NAME", "geometry"]].copy()
-    hmc_wgs_path.write_text(gdf_wgs_export.to_json(), encoding="utf-8")
+    fac_cols = [c for c in ("HC_KEY", "HC_CODE", "HC_NAME", "Facility_T", "geometry") if c in gdf_wgs.columns]
+    gdf_wgs_export = gdf_wgs[fac_cols].copy()
+    facilities_geojson.write_text(gdf_wgs_export.to_json(), encoding="utf-8")
 
     captured_at = datetime.now(timezone.utc).isoformat()
     meta = {
-        "title": "HMC 15-minute driving isochrones (OpenRouteService)",
+        "title": "PHCC + HMC 15-minute driving isochrones (OpenRouteService)",
         "optional_stretch": True,
         "service": ORS_URL,
         "profile": "driving-car",
         "range_type": "time",
         "range_seconds": RANGE_SECONDS,
-        "origins": "hmc.shp (Hamad Medical Corporation)",
+        "origins": "healthcare-facilities.shp (combined PHCC + HMC mapped points)",
+        "origin_shapefile": facilities_path.name,
         "origin_count_requested": len(gdf_wgs),
         "origin_count_returned": len(out),
         "coordinate_system_pack": "QND95 (EPSG:2932)",
@@ -213,12 +250,17 @@ def main() -> int:
             "per_facility_gpkg": per_path.name,
             "union_gpkg": union_path.name,
         },
+        "legacy_hmc_only": {
+            "note": "Earlier pack builds used hmc-15min-drive-isochrones.shp (15 HMC points only).",
+            "files_may_still_exist": True,
+        },
         "caveats": [
             "Optional stretch only; Day 3 required lab stays the 5 km Euclidean buffer.",
             "ORS uses static OpenStreetMap road speeds; not live traffic, beds, or appointments.",
             "Compare with the 5 km buffer; do not treat as a drop-in replacement.",
             "No ArcGIS Network Analyst license required to regenerate.",
             "ArcGIS Pro: Add Data from the .shp files; GeoPackage copies are optional backup.",
+            "Facility_T on each polygon is the classroom PHCC or HMC label from the combined points layer.",
         ],
         "skipped": skipped,
         "captured_at_utc": captured_at,
@@ -240,7 +282,7 @@ def main() -> int:
     print(f"Wrote {union_path}")
     print(f"Wrote {args.out_dir / 'capture-meta.json'}")
     print(f"Wrote {site_geojson}")
-    print(f"Wrote {hmc_wgs_path}")
+    print(f"Wrote {facilities_geojson}")
     if skipped:
         print(f"Skipped {len(skipped)} batch error(s); see capture-meta.json", file=sys.stderr)
     return 0

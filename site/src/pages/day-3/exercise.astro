@@ -363,14 +363,14 @@ const addMapToLayoutVideo = `${day3UiBase}/day-3-add-map-to-layout.mp4`;
       <h2 id="stretch-isochrones-title">Stretch: 15-minute drive isochrones</h2>
       <p>
         Required work stops at the <strong>5 km straight-line buffer</strong> around all 42 mapped
-        facilities. This stretch is optional: compare that circle with a <strong>drive-time</strong>
-        surface for the 15 HMC hospitals only.
+        facilities. This stretch is optional: compare that circle with <strong>drive-time</strong>
+        polygons from the same 42 PHCC + HMC points.
       </p>
 
       <h3>What a drive-time isochrone is</h3>
       <p>
         An isochrone is a polygon of places reachable from a point <strong>within a set travel time
-        on the road network</strong>. Here: 15 minutes by car from HMC hospitals. It is not a circle.
+        on the road network</strong>. Here: 15 minutes by car from each mapped PHCC and HMC facility. It is not a circle.
         The shape follows roads, one-ways, and the speed assumptions in the routing data.
       </p>
 
@@ -393,19 +393,18 @@ const addMapToLayoutVideo = `${day3UiBase}/day-3-add-map-to-layout.mp4`;
 
       <h3>If the pack includes the layer</h3>
       <p>
-        When present: <code>Data\isochrones\hmc-15min-drive-isochrones.shp</code>
-        (plus <code>hmc-15min-drive-isochrones-union.shp</code> if you want the dissolved surface).
+        When present: <code>Data\isochrones\healthcare-15min-drive-isochrones.shp</code>
+        (plus <code>healthcare-15min-drive-isochrones-union.shp</code> if you want the dissolved surface).
         Add Data in ArcGIS Pro beside your 5 km buffer and compare.
-        Do not replace the required outside-5 km layout. Stretch question is narrower:
-        15-minute drive from <strong>HMC hospitals</strong>, not all 42 facilities.
+        Do not replace the required outside-5 km layout.
       </p>
       <p>
         Steal line: <em>A circle overstates access where roads are sparse; drive-time polygons still ignore congestion and capacity.</em>
       </p>
 
       <OrsIsochroneStretch
-        hospitalsUrl={`${base}data/day-03/hmc-hospitals.geojson`}
-        precomputedUrl={`${base}data/day-03/hmc-15min-drive-isochrones.geojson`}
+        hospitalsUrl={`${base}data/day-03/healthcare-facilities.geojson`}
+        precomputedUrl={`${base}data/day-03/healthcare-15min-drive-isochrones.geojson`}
       />
     </section>
   </div>
