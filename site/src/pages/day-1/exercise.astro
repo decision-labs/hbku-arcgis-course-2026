@@ -14,6 +14,9 @@ const layerSymbolCue = `${uiBase}/contents-layer-symbol.png`;
 const pyramidsStatsCue = `${uiBase}/build-pyramids-statistics.png`;
 const demZoneOutlinesCue = `${uiBase}/dem-with-zone-outlines.png`;
 const mapPropertiesCrsCue = `${uiBase}/map-properties-crs.png`;
+const symbologyRightClickCue = `${uiBase}/symbology-right-click.png`;
+const symbologyGraduatedColorsCue = `${uiBase}/symbology-graduated-colors.png`;
+const symbologyFieldPopulationCue = `${uiBase}/symbology-field-population.png`;
 ---
 
 <BaseLayout title="Day 1 exercises" description="Numbered Day 1 exercise steps with Qatar data paths.">
@@ -376,7 +379,40 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
             <code>Dens_2020</code> (shapefile) or <code>Density_2020</code> (FGDB) and <code>Area_SqKM</code>, 91 features.
           </ExerciseStep>
           <ExerciseStep id="d1-lab-5">
-            Symbology → Graduated Colors → field <code>Population</code> (blocks) or <code>Dens_2020</code> / <code>Density_2020</code> (zones). Normalization: None. Light-to-dark ramp; reverse if needed.
+            In Contents, right-click the layer you will colour (<strong>census-blocks-2020</strong> or <strong>census-zones-2020</strong>).
+            Click <strong>Symbology</strong>.
+            <img
+              class="ui-shot ui-shot-map"
+              src={symbologyRightClickCue}
+              alt="Contents: right-click census-zones-2020 with Symbology highlighted in the context menu"
+              width="1024"
+              height="624"
+            />
+          </ExerciseStep>
+          <ExerciseStep id="d1-lab-5b">
+            In the Symbology pane, open the <strong>Primary symbology</strong> dropdown (often shows Single Symbol).
+            Choose <strong>Graduated Colors</strong>.
+            <img
+              class="ui-shot ui-shot-map"
+              src={symbologyGraduatedColorsCue}
+              alt="Symbology pane for census-blocks-2020: Primary symbology menu open with Graduated Colors hovered"
+              width="1024"
+              height="640"
+            />
+          </ExerciseStep>
+          <ExerciseStep id="d1-lab-5c">
+            Open the <strong>Field</strong> dropdown.
+            For blocks, choose <code>Population</code>.
+            For zones, choose <code>Dens_2020</code> (shapefile) or <code>Density_2020</code> (FGDB).
+            Set Normalization to <strong>None</strong>.
+            Light-to-dark ramp; reverse if dark colours sit on the small numbers.
+            <img
+              class="ui-shot ui-shot-map"
+              src={symbologyFieldPopulationCue}
+              alt="Symbology pane Graduated Colors: Field dropdown open with Population hovered for census-blocks-2020"
+              width="1024"
+              height="640"
+            />
           </ExerciseStep>
           <ExerciseStep id="d1-lab-6">Save the project.</ExerciseStep>
           <ExerciseStep id="d1-lab-7">Insert → New Layout → A4 Landscape → Map Frame → Legend → title and source text.</ExerciseStep>

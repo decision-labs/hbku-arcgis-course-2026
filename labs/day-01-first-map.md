@@ -58,12 +58,21 @@ Blocks carry the count in `Population`. Zones carry density (`Dens_2020` / `Dens
 
 Choose one field. On the census blocks, use `Population`. On the zones, use `Dens_2020` (shapefile) or `Density_2020` (FGDB). Darker means more.
 
-1. In Contents, right-click the layer that is turned on.
-2. Click Symbology.
-3. Click the Primary symbology dropdown.
-4. Click Graduated Colors.
-5. Click the Field dropdown.
+1. In Contents, right-click the layer you will colour (`census-blocks-2020` or `census-zones-2020`).
+2. Click **Symbology**.
+
+![Contents: right-click census-zones-2020 with Symbology highlighted](../site/public/slides/day-01/ui/symbology-right-click.png)
+
+3. In the Symbology pane, open the **Primary symbology** dropdown (often shows Single Symbol).
+4. Choose **Graduated Colors**.
+
+![Symbology pane: Primary symbology menu with Graduated Colors hovered](../site/public/slides/day-01/ui/symbology-graduated-colors.png)
+
+5. Click the **Field** dropdown.
 6. Click `Population` if the layer is the blocks. Click `Dens_2020` (or `Density_2020`) if the layer is the zones.
+
+![Symbology pane Graduated Colors: Field dropdown with Population hovered](../site/public/slides/day-01/ui/symbology-field-population.png)
+
 7. Set Normalization to None.
 8. Open the Color scheme menu and click a ramp that runs from light to dark.
 9. Look at the map. If the dark colours sit on the small numbers, open the Color scheme menu again and click the reverse control at the bottom of that menu.
