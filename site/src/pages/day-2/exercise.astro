@@ -67,9 +67,11 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
     <p class="lede">
       Download the <a href={`${base}day-2/data/`} target="_blank" rel="noopener noreferrer">Day 2 start package</a>,
       unzip it, and keep the root folder named <code>Day-02</code>. Start from a blank map project.
-      Join on <code>ZONE_NO</code>. Do not join on municipality names. The economic layer ships with
-      counts only. You calculate the <code>*_Pct</code> fields. Paths below use Windows-style
-      backslashes in ArcGIS Pro.
+      Join on <code>ZONE_NO</code>. Do not join on municipality names. In class, add the economic-sector
+      shapefile with <strong>Add Data</strong> (no CSV import). The pack also includes
+      <code>Data\tables\jobs-by-zone-2020.csv</code> with the same sector counts if you want to
+      practice adding a standalone table. You calculate the <code>*_Pct</code> fields on the
+      economic layer. Paths below use Windows-style backslashes in ArcGIS Pro.
     </p>
 
     <nav aria-label="Exercise list">
@@ -130,7 +132,8 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
         </li>
         <li>
           Economic sectors by zone (<code>Population_by_Major_Economic_Sectors_by_Zone_2020.shp</code>) —
-          counts only in the start pack (you calculate <code>*_Pct</code>) ·
+          primary classroom file (you calculate <code>*_Pct</code>) ·
+          same counts also in <code>tables/jobs-by-zone-2020.csv</code> ·
           <a href={links.day02JobsEconomicSectorsMapServer} target="_blank" rel="noopener noreferrer"
             >MapServer /24</a
           >
@@ -171,10 +174,12 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
 
       <ExerciseSection id="ex1" number={1} title="Add zones and the economic-sector layer">
         <p>
-          <strong>Data:</strong>
+          <strong>Data (class path):</strong>
           <code>Data\zones\zone-2020.shp</code>
           and
-          <code>Data\economic\Population_by_Major_Economic_Sectors_by_Zone_2020\Population_by_Major_Economic_Sectors_by_Zone_2020.shp</code>
+          <code>Data\economic\Population_by_Major_Economic_Sectors_by_Zone_2020\Population_by_Major_Economic_Sectors_by_Zone_2020.shp</code>.
+          Optional reference table:
+          <code>Data\tables\jobs-by-zone-2020.csv</code> (same counts).
         </p>
         <ol class="exercise-checklist">
           <ExerciseStep id="d2-ex1-1">
@@ -188,6 +193,11 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
           <ExerciseStep id="d2-ex1-2">Add <code>Data\zones\zone-2020.shp</code>.</ExerciseStep>
           <ExerciseStep id="d2-ex1-3">
             Add <code>Data\economic\Population_by_Major_Economic_Sectors_by_Zone_2020\Population_by_Major_Economic_Sectors_by_Zone_2020.shp</code>.
+            Use Add Data on the shapefile. You do not need to import the CSV for today’s workflow.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex1-3b">
+            Optional: Add <code>Data\tables\jobs-by-zone-2020.csv</code> as a standalone table if you
+            want to compare table-only data to the shapefile layer.
           </ExerciseStep>
           <ExerciseStep id="d2-ex1-4">
             Open the economic layer attribute table. Confirm these count fields:

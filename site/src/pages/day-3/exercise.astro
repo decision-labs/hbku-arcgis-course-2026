@@ -35,6 +35,8 @@ const insertMapSurroundsCue = `${uiBase}/insert-map-surrounds.png`;
 const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
 const bufferDemoVideo = `${day3UiBase}/health-geoprocessing-buffer.mp4`;
 const pairwiseEraseVideo = `${day3UiBase}/pairwise-erase.mp4`;
+const showOutsideVideo = `${day3UiBase}/day-3-show-outside.mp4`;
+const addMapToLayoutVideo = `${day3UiBase}/day-3-add-map-to-layout.mp4`;
 ---
 
 <BaseLayout title="Day 3 exercises" description="Day 3 healthcare workflow: add facilities and blocks, build a 5 km buffer, map the blocks outside it, and export one layout.">
@@ -252,15 +254,35 @@ const pairwiseEraseVideo = `${day3UiBase}/pairwise-erase.mp4`;
       </section>
 
       <ExerciseSection id="ex5" number={5} title="Symbolize the outside blocks">
+        <p>Turn on the outside blocks, facilities, and the 5 km buffer so the map reads as “who sits outside.”</p>
+        <video
+          class="ui-video"
+          controls
+          playsinline
+          preload="metadata"
+          src={showOutsideVideo}
+        >
+          Show the outside blocks with facilities and the 5 km buffer.
+        </video>
         <ol class="exercise-checklist">
           <ExerciseStep id="d3-ex5-1">Turn on the outside layer, the facilities layer, and the 5 km buffer layer.</ExerciseStep>
           <ExerciseStep id="d3-ex5-2">Keep the facilities visible on top so a reader can see the mapped points.</ExerciseStep>
           <ExerciseStep id="d3-ex5-3">Use a readable polygon colour ramp for the outside blocks. The map should answer “where is outside 5 km?” quickly.</ExerciseStep>
-          <ExerciseStep id="d3-ex5-4">If you keep the zone layer on, make it faint. It is context, not the main message.</ExerciseStep>
+          <ExerciseStep id="d3-ex5-4">Zones are useful context (optional). If you keep the zone layer on, make it faint.</ExerciseStep>
         </ol>
       </ExerciseSection>
 
       <ExerciseSection id="ex6" number={6} title="Export one layout">
+        <p>New A4 landscape layout, then a map frame for the outside-blocks map.</p>
+        <video
+          class="ui-video"
+          controls
+          playsinline
+          preload="metadata"
+          src={addMapToLayoutVideo}
+        >
+          Add the map to an A4 layout.
+        </video>
         <ol class="exercise-checklist">
           <ExerciseStep id="d3-ex6-1">
             Click the <strong>Insert</strong> tab → <strong>New Layout</strong> → A4 Landscape

@@ -4,7 +4,8 @@ Day 2 start package: economic sectors by zone (counts only) + zones (no Tot_Pop)
 2. Read the Day 2 Exercise page for the numbered steps.
 3. Open ArcGIS Pro and create a new blank map project.
 4. Add Data\zones\zone-2020.shp
-5. Add Data\economic\Population_by_Major_Economic_Sectors_by_Zone_2020\Population_by_Major_Economic_Sectors_by_Zone_2020.shp
+5. Add Data\economic\Population_by_Major_Economic_Sectors_by_Zone_2020\Population_by_Major_Economic_Sectors_by_Zone_2020.shp (class path; Add Data on the shapefile).
+   Optional: Data\tables\jobs-by-zone-2020.csv has the same counts if you want a standalone table exercise.
 6. On the economic layer, Add Field for the seven *_Pct columns and Calculate Field each share.
 7. Join Field (ZONE_NO) onto zone-2020.
 8. Map Total_Econ then Prvt_Pct, export one layout PDF.

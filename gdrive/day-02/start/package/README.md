@@ -13,15 +13,16 @@ Day-02/
   Data/
     zones/zone-2020.shp (+ .dbf .shx .prj .cpg)
     economic/Population_by_Major_Economic_Sectors_by_Zone_2020/
-      Population_by_Major_Economic_Sectors_by_Zone_2020.shp (+ sidecars)
-    tables/jobs-by-zone-2020-counts-only.csv   (optional reference)
+      Population_by_Major_Economic_Sectors_by_Zone_2020.shp (+ sidecars) — primary in class
+    tables/jobs-by-zone-2020.csv   (same counts; optional standalone table)
 ```
 
 ## How to start
 
 1. Read `Day-02/START-HERE.txt`.
 2. Open ArcGIS Pro and create a **new blank** map project.
-3. Add the zones shapefile and the economic-sector shapefile.
+3. Add the zones shapefile and the economic-sector shapefile (Add Data on the `.shp`; no CSV import needed).
+   Optional: `tables/jobs-by-zone-2020.csv` has the same counts if you want to practice adding a standalone table.
 4. **Calculate** the seven `*_Pct` fields on the economic layer (they are not precomputed).
 5. Join Field on `ZONE_NO`, map `Prvt_Pct`, build charts.
 6. For the scatter: bring in Day 1 census blocks, Summary Statistics → Join Field to make `Tot_Pop`, then plot vs `Total_Econ`.

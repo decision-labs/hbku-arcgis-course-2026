@@ -9,7 +9,8 @@ Site link key: `day02StartDatasets`
 | Path | Format | Rows / features | CRS | Role |
 |------|--------|-----------------|-----|------|
 | `zones/zone-2020.shp` (+ sidecars) | Shapefile | 91 polygons | EPSG:2932 (QND95 / Qatar National Grid, metres) | Clean zone geometry for the join |
-| `economic/Population_by_Major_Economic_Sectors_by_Zone_2020/Population_by_Major_Economic_Sectors_by_Zone_2020.shp` (+ sidecars) | Shapefile | 91 polygons | source CRS (join attributes onto QND95 zones) | Economic-sector counts by zone |
+| `economic/Population_by_Major_Economic_Sectors_by_Zone_2020/Population_by_Major_Economic_Sectors_by_Zone_2020.shp` (+ sidecars) | Shapefile | 91 polygons | source CRS (join attributes onto QND95 zones) | Economic-sector counts by zone (primary in class) |
+| `tables/jobs-by-zone-2020.csv` | CSV | 91 rows | n/a (standalone table) | Same sector counts; add as a table in Pro if you want that route |
 
 ## Key fields
 
@@ -29,8 +30,8 @@ Site link key: `day02StartDatasets`
 ## Why this split
 
 - The participant zone layer is a clean shapefile export in **QND95** with no solved `POP_DENS` field.
-- The economic source ships as a polygon shapefile with **counts only**. Join its attributes onto the
-  QND95 zone layer in ArcGIS Pro, then calculate shares.
+- The **shapefile** is the primary classroom file: Add Data, then join attributes onto QND95 zones and calculate shares.
+- **`jobs-by-zone-2020.csv`** carries the same sector counts for anyone who wants to practice adding a standalone table.
 - `ZONE_NO` is numeric on both sides and matches **91 to 91**.
 
 ## Field-name fixes from shapefile export

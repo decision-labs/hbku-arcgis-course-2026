@@ -27,11 +27,15 @@ const base = import.meta.env.BASE_URL;
     <ul>
       <li><strong>Zones:</strong> <code>Data\zones\zone-2020.shp</code> (<code>ZONE_NO</code>; no prebuilt <code>Tot_Pop</code>)</li>
       <li>
-        <strong>Economic sectors:</strong>
+        <strong>Economic sectors (class path):</strong>
         <code>Data\economic\Population_by_Major_Economic_Sectors_by_Zone_2020\Population_by_Major_Economic_Sectors_by_Zone_2020.shp</code>.
-        Counts of <strong>economically active people</strong> by zone and sector
-        (<code>Total_Econ</code>, <code>Private</code>, <code>Government</code>, <code>GovEst</code>,
-        <code>Mixed</code>, <code>Diplomatic</code>, <code>NonProfit</code>, <code>Household</code>).
+        Add with <strong>Add Data</strong>. Counts of <strong>economically active people</strong> by zone and sector
+        (<code>Total_Econ</code>, <code>Private</code>, <code>Government</code>, and the other sector count fields).
+      </li>
+      <li>
+        <strong>Same counts as CSV (optional):</strong>
+        <code>Data\tables\jobs-by-zone-2020.csv</code>.
+        Add as a standalone table in Pro if you want that route. The exercise joins from the economic shapefile.
       </li>
       <li>
         <strong>Census blocks (for scatter Tot_Pop):</strong> Day 1
