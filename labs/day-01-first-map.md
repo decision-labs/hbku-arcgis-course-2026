@@ -8,7 +8,7 @@ Numbered Day 1 exercise steps are on the course site under **Day 1 → Exercise*
 2. Time: after the short afternoon concepts block (Lab B on the slides).
 3. Use the **Day 1 start pack** (datasets or full package). Do not open a solution `.aprx`.
 4. Add census blocks and zones.
-5. Turn blocks and zones on and off in Contents.
+5. In Contents, leave census-blocks-2020 and census-zones-2020 checked (turn other layers off).
 6. Open the attribute table. Find `Population` on the blocks (6,704 features) and `Dens_2020` on the zones shapefile (91 zones; FGDB/GPKG uses `Density_2020`).
 7. Colour one field with graduated colours. Darker means more.
 8. Make your own page with a title, a legend, and the source line, then export it.
@@ -36,11 +36,8 @@ If you only downloaded **start datasets** (no `Day-01` folder), create a blank p
 Contents is the list of layers, usually on the left.
 
 1. If you cannot see the layer list, click the View tab, then click Contents.
-2. Find the census blocks layer and the zones layer.
-3. Click the zones check box so that layer turns off. The blocks stay on.
-4. Click the census blocks check box so the blocks turn off.
-5. Click the zones check box so the zones turn on.
-6. Leave on only the layer you will colour.
+2. Find **census-blocks-2020** and **census-zones-2020**.
+3. Leave those two checked. Turn other layers off (points, roads, basemap, or anything left from earlier exercises).
 
 ## Open the attribute table
 
