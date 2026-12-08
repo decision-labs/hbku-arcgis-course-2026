@@ -9,6 +9,7 @@ on:
       - 'three-day-outline.pdf'
       - 'slides/day-01/**'
       - 'slides/day-02/**'
+      - 'slides/day-03/**'
       - 'slides/day-01-v2/satellite-doha.png'
       - 'slides/day-01-v2/population-density.jpeg'
   workflow_dispatch:
@@ -34,10 +35,11 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - name: Refresh public slide assets
         run: |
-          mkdir -p site/public/slides/day-01 site/public/slides/day-01-v2 site/public/slides/day-02 site/public/files
+          mkdir -p site/public/slides/day-01 site/public/slides/day-01-v2 site/public/slides/day-02 site/public/slides/day-03 site/public/files
           cp slides/day-01/*.{png,jpg,jpeg,webp} site/public/slides/day-01/ 2>/dev/null || true
           cp slides/day-01-v2/satellite-doha.png slides/day-01-v2/population-density.jpeg site/public/slides/day-01-v2/ 2>/dev/null || true
           cp slides/day-02/*.{png,jpg,jpeg,webp} site/public/slides/day-02/ 2>/dev/null || true
+          cp slides/day-03/*.{png,jpg,jpeg,webp} site/public/slides/day-03/ 2>/dev/null || true
           cp three-day-outline.pdf site/public/files/ 2>/dev/null || true
       - name: Install and build
         working-directory: site

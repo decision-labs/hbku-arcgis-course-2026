@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DriveLink from '../../components/DriveLink.astro';
+import links from '../../data/drive-links.json';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Day 3 data" description="Download the Day 3 start package and optional datasets for the healthcare 5 km buffer workflow.">
+  <div class="wrap">
+    <p class="meta"><a href={`${base}day-3/`}>Day 3</a></p>
+    <h1>Day 3: Data</h1>
+    <p class="lede">
+      Download the Day 3 start package for the workshop. It keeps the folder paths on the
+      <a href={`${base}day-3/exercise/`}>exercise page</a> unchanged.
+    </p>
+
+    <h2>Start (participants)</h2>
+    <p class="label">Recommended workshop download</p>
+    <p>
+      Unzip wherever you like. Keep the root folder named <code>Day-03</code> so the paths on
+      the exercise page stay the same.
+    </p>
+    <ul>
+      <li><strong>Facilities:</strong> <code>Data\facilities\healthcare-facilities.shp</code> (42 points)</li>
+      <li><strong>Optional separate points:</strong> <code>Data\facilities\phcc.shp</code> and <code>Data\facilities\hmc.shp</code></li>
+      <li><strong>Blocks:</strong> <code>Data\blocks\census-blocks-2020.shp</code> (Qatar Census 2020)</li>
+      <li><strong>Optional context:</strong> <code>Data\zones\zone-2020.shp</code></li>
+      <li><strong>Distance rule:</strong> 5 km is straight-line distance in QND95 (<code>EPSG:2932</code>)</li>
+    </ul>
+    <p>
+      The start pack excludes the finished outside-blocks layer, the finished buffer layer,
+      and any solved <code>.aprx</code>.
+    </p>
+    <div class="btn-row">
+      <DriveLink href={links.day03StartPackage} label="Download Day 3 start package" />
+    </div>
+
+    <p class="label">Datasets only (optional / advanced)</p>
+    <p>
+      Same layers, but without the workshop folder wrapper. Includes the combined facilities
+      layer plus separate PHCC and HMC shapefiles.
+    </p>
+    <div class="btn-row">
+      <DriveLink href={links.day03StartDatasets} label="Download Day 3 datasets only" secondary />
+    </div>
+
+    <h2>Source / metadata</h2>
+    <p>
+      Provenance for the Day 3 healthcare pack. Links open in a new tab.
+    </p>
+    <ul>
+      <li>
+        <strong>Facilities</strong> (<code>facilities/healthcare-facilities.shp</code>) —
+        classroom combined layer built from official GIS Qatar healthcare points:
+        <a href={links.day03PhccFacilitiesMapServer} target="_blank" rel="noopener noreferrer">PHCC MapServer /1</a>
+        ·
+        <a href={links.day03HmcFacilitiesMapServer} target="_blank" rel="noopener noreferrer">HMC MapServer /0</a>
+        · 42 total mapped facilities (27 PHCC + 15 HMC), exported in QND95.
+      </li>
+      <li>
+        <strong>Blocks</strong> (<code>blocks/census-blocks-2020.shp</code>) —
+        Qatar Census 2020 blocks (6,704 polygons).
+        <a href={links.day01BlocksFeatureService} target="_blank" rel="noopener noreferrer">FeatureServer /18</a>
+        ·
+        <a href={links.day01BlocksItemPage} target="_blank" rel="noopener noreferrer">item page</a>
+      </li>
+      <li>
+        <strong>Zones</strong> (<code>zones/zone-2020.shp</code>) —
+        Qatar Atlas zone boundaries (91 polygons, optional context).
+        <a href={links.qatarAtlasZoneDownload} target="_blank" rel="noopener noreferrer">Zone.zip download</a>
+        ·
+        <a href={links.qatarAtlasPortal} target="_blank" rel="noopener noreferrer">Qatar Atlas portal</a>
+      </li>
+    </ul>
+
+    <h2>Solution (instructor / after class)</h2>
+    <p>
+      Solution materials include the finished 5 km buffer layer and the outside-blocks layer
+      used in the slide figures.
+    </p>
+    <div class="btn-row">
+      <DriveLink href={links.day03SolutionDatasets} label="Download Day 3 solution datasets" secondary />
+      <DriveLink href={links.day03SolutionPackage} label="Download Day 3 solution package" secondary />
+    </div>
+
+    <p class="meta">
+      Layout source line for this day: <code>Source: Qatar Census 2020, National Planning Council.</code>
+    </p>
+  </div>
+</BaseLayout>

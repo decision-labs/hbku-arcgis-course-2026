@@ -1,0 +1,307 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExerciseChecklist from '../../components/ExerciseChecklist.astro';
+import ExerciseSection from '../../components/ExerciseSection.astro';
+import ExerciseStep from '../../components/ExerciseStep.astro';
+import links from '../../data/drive-links.json';
+import { exerciseStorageKey } from '../../data/exercise-storage';
+
+const base = import.meta.env.BASE_URL;
+const uiBase = `${base}slides/day-01/ui`;
+const addDataIcon = `${uiBase}/add-data.png`;
+const insertNewLayoutCue = `${uiBase}/insert-new-layout-a4-landscape.png`;
+const insertMapFrameCue = `${uiBase}/insert-map-frame-button.png`;
+const insertMapSurroundsCue = `${uiBase}/insert-map-surrounds.png`;
+const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
+---
+
+<BaseLayout title="Day 3 exercises" description="Day 3 healthcare workflow: add facilities and blocks, build a 5 km buffer, map the blocks outside it, and export one layout.">
+  <div class="wrap exercise-prose">
+    <p class="meta"><a href={`${base}day-3/`}>Day 3</a></p>
+    <h1>Day 3 exercises</h1>
+    <p class="lede">
+      Download the <a href={`${base}day-3/data/`} target="_blank" rel="noopener noreferrer">Day 3 start package</a> (recommended for the workshop), unzip it, and keep the
+      root folder named <code>Day-03</code>. Paths below are inside that folder
+      (use backslashes in ArcGIS Pro on Windows).
+    </p>
+
+    <div class="stub-note">
+      <strong>Today&apos;s flow.</strong> Add the facilities and the census blocks, build a 5 km
+      straight-line buffer, then map the blocks outside that distance. The start pack should
+      open with a blank project, not a solved <code>.aprx</code>.
+    </div>
+
+    <div class="stub-note">
+      <strong>Today&apos;s distance rule.</strong> The 5 km buffer is straight-line map distance,
+      not road distance, travel time, beds, or capacity. Keep the data frame in
+      <code>QND95 (EPSG:2932)</code> where distance is in metres.
+    </div>
+
+    <div class="stub-note">
+      <strong>Today&apos;s layers.</strong>
+      Facilities: <code>Data\facilities\healthcare-facilities.shp</code> (42 points:
+      27 PHCC + 15 HMC). Blocks: <code>Data\blocks\census-blocks-2020.shp</code>.
+      Optional context: <code>Data\zones\zone-2020.shp</code>.
+    </div>
+
+    <nav aria-label="Exercise list">
+      <p class="label">On this page</p>
+      <ol class="exercise-toc">
+        <li><a href="#sources">Data sources</a></li>
+        <li><a href="#setup">Shared setup</a></li>
+        <li><a href="#lab-a">Lab A: add the layers and build the buffer</a></li>
+        <li><a href="#ex1">Exercise 1: add the facilities</a></li>
+        <li><a href="#ex2">Exercise 2: add the census blocks</a></li>
+        <li><a href="#ex3">Exercise 3: build a 5 km straight-line buffer</a></li>
+        <li><a href="#ex4">Exercise 4: make the outside-blocks layer</a></li>
+        <li><a href="#lab-b">Lab B: make the page</a></li>
+        <li><a href="#ex5">Exercise 5: symbolize the outside blocks</a></li>
+        <li><a href="#ex6">Exercise 6: export one layout</a></li>
+        <li><a href="#ex7">Exercise 7: write three policy bullets</a></li>
+      </ol>
+    </nav>
+
+    <section id="sources" class="laws-cheatsheet" aria-labelledby="sources-title">
+      <h2 id="sources-title">Data sources</h2>
+      <p>
+        Compact list for layout source lines. Full detail is on the
+        <a href={`${base}day-3/data/`} target="_blank" rel="noopener noreferrer">Data</a> page.
+      </p>
+      <ul>
+        <li>
+          Facilities (<code>healthcare-facilities.shp</code>) —
+          <a href={links.day03PhccFacilitiesMapServer} target="_blank" rel="noopener noreferrer">PHCC MapServer /1</a>
+          ·
+          <a href={links.day03HmcFacilitiesMapServer} target="_blank" rel="noopener noreferrer">HMC MapServer /0</a>
+        </li>
+        <li>
+          Census blocks (<code>census-blocks-2020.shp</code>) —
+          <a href={links.day01BlocksFeatureService} target="_blank" rel="noopener noreferrer">FeatureServer /18</a>
+          ·
+          <a href={links.day01BlocksItemPage} target="_blank" rel="noopener noreferrer">item page</a>
+        </li>
+        <li>
+          Zones (<code>zone-2020.shp</code>, optional context) —
+          <a href={links.qatarAtlasZoneDownload} target="_blank" rel="noopener noreferrer">Zone.zip</a>
+          ·
+          <a href={links.qatarAtlasPortal} target="_blank" rel="noopener noreferrer">Atlas portal</a>
+        </li>
+      </ul>
+    </section>
+
+    <ExerciseChecklist storageKey={exerciseStorageKey(3)}>
+      <ExerciseSection id="setup" title="Shared setup">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d3-setup-1">
+            Open the <a href={`${base}day-3/data/`} target="_blank" rel="noopener noreferrer">Data page</a> and download the Day 3 start package.
+          </ExerciseStep>
+          <ExerciseStep id="d3-setup-2">
+            Unzip wherever you keep course files. The root folder should stay named <code>Day-03</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d3-setup-3">Read <code>Day-03\START-HERE.txt</code>.</ExerciseStep>
+          <ExerciseStep id="d3-setup-4">
+            Open ArcGIS Pro → <strong>New Project</strong> → <strong>Map</strong>. Save it in your
+            workshop folder. Do not begin from a finished Day 3 <code>.aprx</code>.
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <section id="lab-a" class="exercise-lab-banner" aria-labelledby="lab-a-title">
+        <h2 id="lab-a-title">Lab A — add the layers and build the buffer</h2>
+        <p>
+          Start when the slides say <strong>Lab A — your turn</strong>. Goal: put the facilities
+          and census blocks on the same map, then build a 5 km straight-line buffer.
+        </p>
+      </section>
+
+      <ExerciseSection id="ex1" number={1} title="Add the facilities">
+        <p><strong>Data:</strong> <code>Data\facilities\healthcare-facilities.shp</code></p>
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d3-ex1-1">
+            Map →
+            <span class="ui-control">
+              <img class="ui-icon" src={addDataIcon} alt="" aria-hidden="true" />
+              <strong>Add Data</strong>
+            </span>
+            → browse to your <code>Day-03</code> folder.
+          </ExerciseStep>
+          <ExerciseStep id="d3-ex1-2">Add <code>Data\facilities\healthcare-facilities.shp</code>.</ExerciseStep>
+          <ExerciseStep id="d3-ex1-3">Zoom to the layer and confirm that the points sit in Qatar.</ExerciseStep>
+          <ExerciseStep id="d3-ex1-4">Open the attribute table and check the record count. It should be 42 facilities.</ExerciseStep>
+          <ExerciseStep id="d3-ex1-5">Optional: add <code>phcc.shp</code> and <code>hmc.shp</code> separately if you want to inspect the two point sets.</ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex2" number={2} title="Add the census blocks">
+        <p><strong>Data:</strong> <code>Data\blocks\census-blocks-2020.shp</code></p>
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d3-ex2-1">
+            Use
+            <span class="ui-control">
+              <img class="ui-icon" src={addDataIcon} alt="" aria-hidden="true" />
+              <strong>Add Data</strong>
+            </span>
+            again and add <code>Data\blocks\census-blocks-2020.shp</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d3-ex2-2">Open the block table and confirm that the layer is Census 2020 population by block.</ExerciseStep>
+          <ExerciseStep id="d3-ex2-3">Optional: add <code>Data\zones\zone-2020.shp</code> for orientation only.</ExerciseStep>
+          <ExerciseStep id="d3-ex2-4">Save the project.</ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex3" number={3} title="Build a 5 km straight-line buffer">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d3-ex3-1">
+            Open the geoprocessing search and find <strong>Buffer</strong>.
+          </ExerciseStep>
+          <ExerciseStep id="d3-ex3-2">Input Features: <code>healthcare-facilities</code>.</ExerciseStep>
+          <ExerciseStep id="d3-ex3-3">Distance: <code>5000 Meters</code>.</ExerciseStep>
+          <ExerciseStep id="d3-ex3-4">Output Feature Class: something clear such as <code>healthcare-5km-buffer</code>.</ExerciseStep>
+          <ExerciseStep id="d3-ex3-5">Run the tool and confirm that the result is a ring of circles around the mapped facilities.</ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex4" number={4} title="Make the outside-blocks layer">
+        <p>
+          Goal: create a layer you can map as “outside 5 km”. The preferred route is
+          <strong>Erase</strong> because it removes the buffer area from the block polygons.
+        </p>
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d3-ex4-1">
+            Preferred route: run <strong>Erase</strong> with Input Features =
+            <code>census-blocks-2020</code> and Erase Features = <code>healthcare-5km-buffer</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d3-ex4-2">Name the output <code>census-blocks-outside-5km</code>.</ExerciseStep>
+          <ExerciseStep id="d3-ex4-3">
+            If your ArcGIS Pro setup does not give you <strong>Erase</strong>, use a classroom
+            fallback such as <strong>Select Layer By Location</strong> with the inverse relationship,
+            then export the selected blocks and label the result as an approximation.
+          </ExerciseStep>
+          <ExerciseStep id="d3-ex4-4">Turn the original block layer off once the outside layer is ready.</ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <section id="lab-b" class="exercise-lab-banner" aria-labelledby="lab-b-title">
+        <h2 id="lab-b-title">Lab B — make the page</h2>
+        <p>
+          Start when the slides say <strong>Lab B — your turn</strong>. Goal: symbolize the outside
+          blocks, export one A4 layout, and write three short policy bullets.
+        </p>
+      </section>
+
+      <ExerciseSection id="ex5" number={5} title="Symbolize the outside blocks">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d3-ex5-1">Turn on the outside layer, the facilities layer, and the 5 km buffer layer.</ExerciseStep>
+          <ExerciseStep id="d3-ex5-2">Keep the facilities visible on top so a reader can see the mapped points.</ExerciseStep>
+          <ExerciseStep id="d3-ex5-3">Use a readable polygon colour ramp for the outside blocks. The map should answer “where is outside 5 km?” quickly.</ExerciseStep>
+          <ExerciseStep id="d3-ex5-4">If you keep the zone layer on, make it faint. It is context, not the main message.</ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex6" number={6} title="Export one layout">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d3-ex6-1">
+            Click the <strong>Insert</strong> tab → <strong>New Layout</strong> → A4 Landscape
+            (under <strong>ISO - Landscape</strong>).
+            <img
+              class="ui-shot ui-shot-map"
+              src={insertNewLayoutCue}
+              alt="Insert tab: New Layout gallery open; choose A4 under ISO - Landscape"
+              width="1024"
+              height="950"
+            />
+          </ExerciseStep>
+          <ExerciseStep id="d3-ex6-2">
+            Still on <strong>Insert</strong>: click <strong>Map Frame</strong> and drag a frame for your map.
+            <img
+              class="ui-shot"
+              src={insertMapFrameCue}
+              alt="Insert tab: Map Frame button"
+              width="156"
+              height="206"
+            />
+          </ExerciseStep>
+          <ExerciseStep id="d3-ex6-3">
+            Add a legend.
+            <img
+              class="ui-shot"
+              src={insertMapSurroundsCue}
+              alt="Insert tab Map Surrounds: North Arrow, Scale Bar, and Legend"
+              width="322"
+              height="222"
+            />
+          </ExerciseStep>
+          <ExerciseStep id="d3-ex6-4">
+            Add a title in plain English:
+            <em>Census blocks outside 5 km of a mapped healthcare facility, Qatar, 2020.</em>
+            <img
+              class="ui-shot"
+              src={insertGraphicsTextCue}
+              alt="Insert tab Graphics and Text: Rectangle Text, Straight Text, Dynamic Text, and Picture"
+              width="540"
+              height="234"
+            />
+          </ExerciseStep>
+          <ExerciseStep id="d3-ex6-5">
+            Add this source line: <code>Source: Qatar Census 2020, National Planning Council.</code>
+          </ExerciseStep>
+          <ExerciseStep id="d3-ex6-6">
+            Add this method line: <code>5 km is straight-line distance.</code>
+          </ExerciseStep>
+          <ExerciseStep id="d3-ex6-7">Share → Export Layout → PDF. Open the PDF and read it once.</ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex7" number={7} title="Write three policy bullets">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d3-ex7-1">One bullet on where blocks outside 5 km appear on the map.</ExerciseStep>
+          <ExerciseStep id="d3-ex7-2">One bullet on what the 5 km buffer does not measure: road distance, travel time, or capacity.</ExerciseStep>
+          <ExerciseStep id="d3-ex7-3">One bullet on a data limit: only the mapped facilities are included, and the result depends on the outside-layer method you used.</ExerciseStep>
+        </ol>
+        <p>
+          <strong>You are done when</strong> the page names Qatar, names 2020, keeps the facilities
+          visible, includes a plain-language source line, and states that 5 km is straight-line.
+        </p>
+      </ExerciseSection>
+
+      <h2>If you see a red exclamation mark</h2>
+      <p>
+        ArcGIS Pro lost the path to a file. Browse again to your unzipped <code>Day-03\Data\</code>
+        folder. Do not switch to the solution package just to repair a path.
+      </p>
+    </ExerciseChecklist>
+  </div>
+</BaseLayout>
+
+<style>
+  .ui-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+  }
+
+  .ui-control .ui-icon {
+    display: inline-block;
+    height: 1.35rem;
+    width: auto;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: #fff;
+    vertical-align: text-bottom;
+  }
+
+  .ui-shot {
+    display: block;
+    margin-top: 0.55rem;
+    max-width: min(20rem, 100%);
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: #fff;
+  }
+
+  .ui-shot-map {
+    max-width: min(40rem, 100%);
+  }
+</style>

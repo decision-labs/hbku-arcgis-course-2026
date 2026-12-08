@@ -1,0 +1,36 @@
+{
+  "title": "Qatar healthcare facilities (PHCC and HMC)",
+  "service_root": "https://services.gisqatar.org.qa/server/rest/services/Vector/PHCC/MapServer",
+  "coordinate_system": "QND95 (EPSG:2932)",
+  "classroom_files": {
+    "combined": "healthcare-facilities.shp",
+    "phcc": "phcc.shp",
+    "hmc": "hmc.shp",
+    "optional_gpkg": "healthcare-facilities.gpkg"
+  },
+  "layers": [
+    {
+      "id": 0,
+      "name": "PHCC.HMC_Facilities",
+      "label": "Hamad Medical Corporation (HMC)",
+      "url": "https://services.gisqatar.org.qa/server/rest/services/Vector/PHCC/MapServer/0",
+      "geometryType": "esriGeometryPoint",
+      "reported_count": 15
+    },
+    {
+      "id": 1,
+      "name": "PHCC.PHCC_GIS_LOC",
+      "label": "Primary Health Care Corporation (PHCC)",
+      "url": "https://services.gisqatar.org.qa/server/rest/services/Vector/PHCC/MapServer/1",
+      "geometryType": "esriGeometryPoint",
+      "reported_count": 27
+    }
+  ],
+  "reported_count": 42,
+  "captured_count": 42,
+  "notes": [
+    "Day 3 classroom pack combines PHCC and HMC points into healthcare-facilities.shp.",
+    "Separate phcc.shp and hmc.shp are included for inspection and symbol checks."
+  ],
+  "captured_at_utc": "2026-12-08T15:20:00+00:00"
+}

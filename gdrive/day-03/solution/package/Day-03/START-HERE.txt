@@ -1,0 +1,7 @@
+Day 3 SOLUTION package (instructor / after class).
+
+Contains the participant start layers plus:
+- Data\buffers\healthcare-5km-buffer.shp
+- Data\blocks\census-blocks-outside-5km.shp
+
+Published totals (Census 2020, area-weighted): within 2,254,665 (79.2%); outside 591,453 (20.8%).

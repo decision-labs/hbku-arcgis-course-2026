@@ -2,36 +2,91 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DriveLink from '../../components/DriveLink.astro';
 import links from '../../data/drive-links.json';
+import { chatLabel, chatUrl, courseUrl, shortCourseUrl, teachingAssistantName } from '../../data/site';
 
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Day 3" description="Who is outside 5 km of healthcare — Thursday hub (stub).">
+<BaseLayout title="Day 3" description="Healthcare access and straight-line distance — who is outside 5 km of a mapped facility.">
   <div class="wrap">
     <p class="label">Thursday, 10:00–14:00</p>
     <h1>Day 3 — Who is outside 5 km of healthcare</h1>
-    <p class="lede">Hypothesis: some people live outside 5 km of a health facility.</p>
-    <div class="stub-note">
-      Slides and the full exercise page land after Day 1 is solid. Data download slots are ready now.
-    </div>
+    <p class="lede">
+      Hypothesis: some people live outside 5 km of a mapped PHCC or HMC facility.
+      Today&apos;s habit is straight-line distance, then a map page that says clearly what that
+      distance does and does not mean.
+    </p>
+
+    <h2>Today&apos;s flow</h2>
+    <ol class="clean">
+      <li>Short concepts: mapped facilities, straight-line distance, and area-weighted blocks</li>
+      <li><strong>Lab A:</strong> add facilities and blocks, then build a 5 km buffer</li>
+      <li>Short concepts: what the map can say, and what it cannot say</li>
+      <li><strong>Lab B:</strong> map the blocks outside 5 km, export one layout, write three policy bullets</li>
+    </ol>
+
+    <ul class="clean">
+      <li>The participant start pack should open with a blank project, not a solved <code>.aprx</code>.</li>
+      <li>The public-facing output is one outside-5-km page, not a stack of geoprocessing steps.</li>
+      <li>Use QND95 where distance matters. In this lab, <code>5 km</code> means straight-line map distance.</li>
+    </ul>
+
+    <nav class="hub-links" aria-label="Day 3">
+      <a href={`${base}day-3/slides/`}>Slides</a>
+      <a href={`${base}day-3/exercise/`}>Exercise</a>
+      <a href={`${base}day-3/data/`}>Data</a>
+    </nav>
+
+    <section class="start-card" aria-labelledby="day-3-start-here">
+      <div>
+        <h2 id="day-3-start-here">Start here</h2>
+        <p>Use the course site to move between slides, exercise, and data.</p>
+        <p class="meta"><a href={courseUrl}>{courseUrl}</a></p>
+        <p class="meta">Short link: <a href={shortCourseUrl}>{shortCourseUrl}</a></p>
+        <p class="meta">
+          Need help? {teachingAssistantName} is available on the course{' '}
+          <a href={chatUrl} target="_blank" rel="noopener noreferrer">{chatLabel}</a>.
+        </p>
+      </div>
+      <img
+        class="qr-code"
+        src={`${base}slides/day-01/course-site-qr.png`}
+        alt="QR code for the course site"
+      />
+    </section>
+
     <h2>Start downloads</h2>
+    <p>
+      The participant pack should contain facilities, blocks, and optional zone context.
+      It must not ship with the finished outside layer, the finished buffer layer, or a solved
+      ArcGIS Pro project.
+    </p>
     <div class="btn-row">
       <DriveLink href={links.day03StartDatasets} label="Day 3 datasets" />
-      <DriveLink href={links.day03StartPackage} label="Day 3 package" secondary />
+      <DriveLink href={links.day03StartPackage} label="Recommended workshop download" />
     </div>
 
-    <h2>Source / metadata</h2>
-    <p>Official facility points (GIS Qatar <code>Vector/PHCC</code> MapServer):</p>
-    <ul>
-      <li>
-        Primary Health Care Corporation (PHCC) — 27 points —
-        <a href={links.day03PhccFacilitiesMapServer} target="_blank" rel="noopener noreferrer">MapServer /1</a>
-      </li>
-      <li>
-        Hamad Medical Corporation (HMC) — 15 points —
-        <a href={links.day03HmcFacilitiesMapServer} target="_blank" rel="noopener noreferrer">MapServer /0</a>
-      </li>
-    </ul>
+    <h2>Solution downloads</h2>
+    <p>
+      Solution materials are for instructors or after class. They can include the finished
+      buffer layer, the outside-blocks layer, and a worked example package.
+    </p>
+    <div class="btn-row">
+      <DriveLink href={links.day03SolutionDatasets} label="Solution datasets" secondary />
+      <DriveLink href={links.day03SolutionPackage} label="Solution package" secondary />
+    </div>
+
+    <h2>Published figures in class</h2>
+    <p>
+      The Day 3 slides use these published totals from the worked solution:
+      within 5 km <strong>2,254,665</strong> people (<strong>79.2%</strong>), outside 5 km
+      <strong> 591,453</strong> people (<strong>20.8%</strong>), total
+      <strong> 2,846,118</strong>.
+    </p>
+
+    <p class="meta">
+      Need source links or download notes? See the <a href={`${base}day-3/data/`}>Day 3 Data page</a>.
+    </p>
 
     <p class="meta"><a href={base}>Back to home</a></p>
   </div>

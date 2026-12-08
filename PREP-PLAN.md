@@ -160,7 +160,7 @@ You write three. They are click paths for people who just heard the idea. Each o
 Shared shape for all three:
 
 - Goal, in one sentence a policy student understands
-- Folder to open, exact path under `D:\HBKU\…`
+- Folder to open: paths inside the unzipped package (e.g. `Day-01/Data/…`), no fixed drive letter
 - Numbered clicks, one action per step
 - Field name written as it appears in the table
 - “You are done when…” 

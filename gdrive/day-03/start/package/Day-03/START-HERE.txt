@@ -1,0 +1,16 @@
+Day 3 start package: who is outside 5 km of a mapped healthcare facility.
+
+1. Unzip wherever you keep course files. Keep the root folder named Day-03.
+2. Read the Day 3 Exercise page for the numbered steps.
+3. Open ArcGIS Pro and create a new blank map project (do not rely on D: paths).
+4. Add Data\facilities\healthcare-facilities.shp (42 points: PHCC + HMC).
+5. Add Data\blocks\census-blocks-2020.shp (Census 2020 population).
+6. Optional context: Data\zones\zone-2020.shp.
+7. Build or use a 5 km straight-line buffer around the facilities; map blocks outside that distance.
+8. Export one layout PDF with title, legend, source, and a line that 5 km is straight-line.
+9. Write three short policy bullets.
+
+Checks:
+- Facilities should total 42 (27 PHCC + 15 HMC if added separately).
+- Blocks are QND95. Zoom To Layer if the map looks empty.
+- Do not start from a finished .aprx.

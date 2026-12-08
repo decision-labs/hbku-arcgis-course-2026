@@ -1,0 +1,23 @@
+# Day 3 — start datasets
+
+Health facilities and census blocks for the 5 km buffer exercise (no workshop folder wrapper).
+
+Site link key: `day03StartDatasets`
+
+## Contents
+
+| Path | Format | Features | CRS | Role |
+|------|--------|----------|-----|------|
+| `facilities/healthcare-facilities.shp` | Shapefile | 42 | QND95 | Combined PHCC + HMC points |
+| `facilities/phcc.shp` | Shapefile | 27 | QND95 | PHCC only |
+| `facilities/hmc.shp` | Shapefile | 15 | QND95 | HMC only |
+| `facilities/healthcare-facilities.gpkg` | GeoPackage | 42 | QND95 | Optional |
+| `blocks/census-blocks-2020.shp` | Shapefile | 6,704 | QND95 | Census 2020 blocks / population |
+| `zones/zone-2020.shp` | Shapefile | 91 | QND95 | Optional zone context |
+
+## Provenance
+
+- PHCC: https://services.gisqatar.org.qa/server/rest/services/Vector/PHCC/MapServer/1
+- HMC: https://services.gisqatar.org.qa/server/rest/services/Vector/PHCC/MapServer/0
+- Blocks: PSA / Qatar Atlas FeatureServer (see Day 1 capture-meta)
+- Zones: Qatar Atlas Zone.zip / Day 2 pack

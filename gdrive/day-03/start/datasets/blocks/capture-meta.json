@@ -1,0 +1,22 @@
+{
+  "item_url": "https://psaqatar.maps.arcgis.com/home/item.html?id=877d05724a28443bb761ec49b9f306f0",
+  "item_id": "877d05724a28443bb761ec49b9f306f0",
+  "title": "GIS_Census_Blocks_2020 ORG",
+  "feature_service": "https://services7.arcgis.com/mffQJB8rpVa5We20/arcgis/rest/services/GIS_Census_Blocks_2020_ORG/FeatureServer",
+  "layer_id": 18,
+  "layer_name": "GIS_Census_Blocks_2020_zoomed",
+  "native_spatial_reference": 2932,
+  "classroom_spatial_reference": 2932,
+  "classroom_file": "census-blocks-2020.shp",
+  "captured_at_utc": "2026-12-08T15:20:00+00:00",
+  "reported_count": 6704,
+  "captured_count": 6704,
+  "features_with_geometry": 6704,
+  "population_sum": 2846118,
+  "total_buildings_sum": 222701,
+  "total_households_sum": 364717,
+  "notes": [
+    "Day 3 classroom shapefile keeps blocks in QND95 (EPSG:2932) for the 5 km buffer workflow.",
+    "Population values are Qatar Census 2020 block counts used for the outside-5-km map."
+  ]
+}
