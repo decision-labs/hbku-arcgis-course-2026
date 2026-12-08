@@ -21,6 +21,7 @@ const symbologyGraduatedPopulationResultCue = `${uiBase}/symbology-graduated-pop
 const insertNewLayoutCue = `${uiBase}/insert-new-layout.png`;
 const insertMapFrameCue = `${uiBase}/insert-map-frame.png`;
 const insertMapSurroundsCue = `${uiBase}/insert-map-surrounds.png`;
+const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
 ---
 
 <BaseLayout title="Day 1 exercises" description="Numbered Day 1 exercise steps with Qatar data paths.">
@@ -470,11 +471,22 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
             />
           </ExerciseStep>
           <ExerciseStep id="d1-lab-8">
-            Title example (blocks): <em>Census blocks, population, Qatar, 2020.</em>
+            Still on <strong>Insert</strong>, in <strong>Graphics and Text</strong>:
+            click <strong>Straight Text</strong> (large <strong>A</strong>) or <strong>Rectangle Text</strong> (<strong>A</strong> in a box).
+            Click on the layout above the map and type a short policy title.
+            Blocks example: <em>Census blocks, population, Qatar, 2020.</em>
             Zones: <em>Zones, population density, Qatar, 2020.</em>
+            <img
+              class="ui-shot"
+              src={insertGraphicsTextCue}
+              alt="Insert tab Graphics and Text: Rectangle Text, Straight Text, Dynamic Text, and Picture"
+              width="540"
+              height="234"
+            />
           </ExerciseStep>
           <ExerciseStep id="d1-lab-9">
-            Source line: <code>Source: Qatar Census 2020, National Planning Council.</code>
+            Same text tool: click below the map and type
+            <code>Source: Qatar Census 2020, National Planning Council.</code>
           </ExerciseStep>
           <ExerciseStep id="d1-lab-10">
             Rename the legend heading to <em>people</em>, <em>total population</em>, or <em>people per square kilometre</em>.

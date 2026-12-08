@@ -110,17 +110,19 @@ Do not rely on a finished layout from a solution project. Build a new page for y
 
 ![Insert tab Map Surrounds: North Arrow, Scale Bar, and Legend](../site/public/slides/day-01/ui/insert-map-surrounds.png)
 
-10. On the Insert tab, click Text. If a small menu opens, click Straight Text.
-11. Click above the map.
-12. Type a title with Qatar and 2020 in it. For the blocks, type: Census blocks, population, Qatar, 2020. For the zones, type: Zones, population density, Qatar, 2020.
-13. On the Insert tab, click Text again.
-14. Click below the map.
-15. Type this line: Source: Qatar Census 2020, National Planning Council.
-16. In Contents, under the layer you coloured, click the heading that reads Population, Dens_2020, or Density_2020.
-17. Click that heading again so you can type.
-18. If you mapped Population, type people, or type total population. If you mapped density, type people per square kilometre.
-19. Press Enter.
-20. Click Save.
+10. Still on **Insert**, in **Graphics and Text**: click **Straight Text** (large **A**) or **Rectangle Text** (**A** in a box).
+11. Click on the layout above the map.
+12. Type a short policy title with Qatar and 2020. Blocks: Census blocks, population, Qatar, 2020. Zones: Zones, population density, Qatar, 2020.
+
+![Insert tab Graphics and Text: Rectangle Text, Straight Text, Dynamic Text, and Picture](../site/public/slides/day-01/ui/insert-graphics-text.png)
+
+13. Same text tool: click below the map.
+14. Type: Source: Qatar Census 2020, National Planning Council.
+15. In Contents, under the layer you coloured, click the heading that reads Population, Dens_2020, or Density_2020.
+16. Click that heading again so you can type.
+17. If you mapped Population, type people, or type total population. If you mapped density, type people per square kilometre.
+18. Press Enter.
+19. Click Save.
 
 ## Export the page
 
