@@ -11,7 +11,7 @@ Site link key: `day02StartPackage`
 Day-02/
   START-HERE.txt
   Data/
-    zones/zone-2020.geojson
+    zones/zone-2020.shp (+ sidecars; also .gpkg / .geojson)
     tables/jobs-by-zone-2020.csv
 ```
 
@@ -19,7 +19,7 @@ Day-02/
 
 1. Read `Day-02/START-HERE.txt`.
 2. Open ArcGIS Pro and create a **new blank** map project.
-3. Add `Data\\zones\\zone-2020.geojson`.
+3. Add `Data\\zones\\zone-2020.shp` (preferred for ArcGIS Pro).
 4. Add `Data\\tables\\jobs-by-zone-2020.csv`.
 5. Join on `ZONE_NO`, then map `Prvt_Pct`.
 

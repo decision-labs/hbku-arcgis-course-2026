@@ -8,12 +8,14 @@ Site link key: `day02StartDatasets`
 
 | Path | Format | Rows / features | CRS | Role |
 |------|--------|-----------------|-----|------|
-| `zones/zone-2020.geojson` | GeoJSON | 91 polygons | EPSG:2932 (QND95 / Qatar National Grid, metres) | Clean zone geometry for the join |
+| `zones/zone-2020.shp` (+ sidecars) | Shapefile | 91 polygons | EPSG:2932 (QND95 / Qatar National Grid, metres) | **Primary** zone geometry for ArcGIS Pro |
+| `zones/zone-2020.gpkg` | GeoPackage | 91 | EPSG:2932 | Optional |
+| `zones/zone-2020.geojson` | GeoJSON | 91 | EPSG:2932 | Optional |
 | `tables/jobs-by-zone-2020.csv` | CSV | 91 rows | none (table) | Jobs table for the `ZONE_NO` join |
 
 ## Key fields
 
-**Zone layer:** `ZONE_NO`, `MUNICIPAL_CODE`, `MUNICIPALITY_NAME_EN`, `Area_SqKM`
+**Zone layer:** `ZONE_NO`, `Area_SqKM` (kept). Shapefile truncates `MUNICIPAL_CODE` → `MUNICIPAL_`, `MUNICIPALITY_NAME_EN` → `MUNICIPALI`. Use `ZONE_NO` for the join.
 
 **Jobs table:** `ZONE_NO`, `Total_Econ`, `Private`, `Prvt_Pct`, `Govt_Pct`, `GovEst_Pct`,
 `Mixed_Pct`, `Diplo_Pct`, `NonPrt_Pct`, `Hsehld_Pct`

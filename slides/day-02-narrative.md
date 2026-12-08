@@ -116,7 +116,7 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 ## Slide 12. Today's join rule
 
-**On the slide:** `Data\zones\zone-2020.geojson` as the layer, `Data\tables\jobs-by-zone-2020.csv` as the table, `ZONE_NO` ↔ `ZONE_NO`, then check `Total_Econ`, `Private`, and `Prvt_Pct`. Other sector percentages exist, but students do not need them today. Do not join on municipality name fields.
+**On the slide:** `Data\zones\zone-2020.shp` as the layer, `Data\tables\jobs-by-zone-2020.csv` as the table, `ZONE_NO` ↔ `ZONE_NO`, then check `Total_Econ`, `Private`, and `Prvt_Pct`. Other sector percentages exist, but students do not need them today. Do not join on municipality name fields.
 
 **You say:** Keep the rule short and mechanical. Students only need one layer, one table, one key, and three fields to check.
 

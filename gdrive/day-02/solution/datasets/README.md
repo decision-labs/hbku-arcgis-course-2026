@@ -8,7 +8,7 @@ Site link key: `day02SolutionDatasets`
 
 | Path | Format | Notes |
 |------|--------|-------|
-| `zones/zone-2020.geojson` | GeoJSON | Same clean QND95 zone layer as the participant pack |
+| `zones/zone-2020.shp` (+ `.gpkg` / `.geojson`) | Shapefile (+ optional) | Same clean QND95 zone layer as the participant pack |
 | `zones/zone-2020-with-jobs.geojson` | GeoJSON | Joined reference layer: QND95 zone geometry + Day 2 jobs fields + `Density_2020` |
 | `tables/jobs-by-zone-2020.csv` | CSV | Standalone jobs table used in class |
 

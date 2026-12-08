@@ -44,7 +44,7 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
 
     <div class="stub-note">
       <strong>Today&apos;s join rule.</strong>
-      Layer: <code>Data\zones\zone-2020.geojson</code>.
+      Layer: <code>Data\zones\zone-2020.shp</code> (preferred; <code>.gpkg</code> / <code>.geojson</code> also in the pack).
       Table: <code>Data\tables\jobs-by-zone-2020.csv</code>.
       Join <code>ZONE_NO</code> to <code>ZONE_NO</code>.
       Check <code>Total_Econ</code>, <code>Private</code>, and <code>Prvt_Pct</code> after the join.
@@ -78,7 +78,7 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
       </p>
       <ul>
         <li>
-          Zones (<code>zone-2020.geojson</code>) —
+          Zones (<code>zone-2020.shp</code>) —
           <a href={links.qatarAtlasZoneDownload} target="_blank" rel="noopener noreferrer">Qatar Atlas Zone.zip</a>
           ·
           <a href={links.qatarAtlasPortal} target="_blank" rel="noopener noreferrer">Atlas portal</a>
@@ -119,7 +119,7 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
       </section>
 
       <ExerciseSection id="ex1" number={1} title="Add the zone layer">
-        <p><strong>Data:</strong> <code>Data\zones\zone-2020.geojson</code></p>
+        <p><strong>Data:</strong> <code>Data\zones\zone-2020.shp</code></p>
         <ol class="exercise-checklist">
           <ExerciseStep id="d2-ex1-1">
             Map →
@@ -129,7 +129,7 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
             </span>
             → browse to your <code>Day-02</code> folder.
           </ExerciseStep>
-          <ExerciseStep id="d2-ex1-2">Add <code>Data\zones\zone-2020.geojson</code>.</ExerciseStep>
+          <ExerciseStep id="d2-ex1-2">Add <code>Data\zones\zone-2020.shp</code> (or <code>.gpkg</code> if you prefer).</ExerciseStep>
           <ExerciseStep id="d2-ex1-3">Zoom to the layer and confirm that the zone layer covers Qatar.</ExerciseStep>
           <ExerciseStep id="d2-ex1-4">Open the attribute table and find <code>ZONE_NO</code>.</ExerciseStep>
           <ExerciseStep id="d2-ex1-5">Save the project.</ExerciseStep>

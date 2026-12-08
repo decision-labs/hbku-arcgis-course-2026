@@ -19,7 +19,7 @@ const base = import.meta.env.BASE_URL;
       <a href={`${base}day-2/exercise/`}>exercise page</a> stay the same.
     </p>
     <ul>
-      <li><strong>Zones:</strong> <code>Data\zones\zone-2020.geojson</code></li>
+      <li><strong>Zones:</strong> <code>Data\zones\zone-2020.shp</code> (also <code>.gpkg</code> / <code>.geojson</code>)</li>
       <li><strong>Jobs table:</strong> <code>Data\tables\jobs-by-zone-2020.csv</code></li>
       <li><strong>Join key:</strong> <code>ZONE_NO</code></li>
       <li><strong>Final map field:</strong> <code>Prvt_Pct</code></li>
@@ -34,8 +34,8 @@ const base = import.meta.env.BASE_URL;
 
     <p class="label">Datasets only (optional / advanced)</p>
     <p>
-      Same files, but without the workshop folder layout. Includes <code>zone-2020.geojson</code> and
-      <code>jobs-by-zone-2020.csv</code> with the Day 2 field names used in class.
+      Same files, but without the workshop folder layout. Includes <code>zone-2020.shp</code> (plus
+      <code>.gpkg</code> / <code>.geojson</code>) and <code>jobs-by-zone-2020.csv</code> with the Day 2 field names used in class.
     </p>
     <div class="btn-row">
       <DriveLink href={links.day02StartDatasets} label="Download Day 2 datasets only" secondary />
@@ -47,7 +47,7 @@ const base = import.meta.env.BASE_URL;
     </p>
     <ul>
       <li>
-        <strong>Zones</strong> (<code>zones/zone-2020.geojson</code>) —
+        <strong>Zones</strong> (<code>zones/zone-2020.shp</code>) —
         Qatar Atlas zone boundaries (91 polygons, QND95).
         <a href={links.qatarAtlasZoneDownload} target="_blank" rel="noopener noreferrer">Zone.zip download</a>
         ·

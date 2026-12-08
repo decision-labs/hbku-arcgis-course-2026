@@ -9,7 +9,7 @@ Site link key: `day02SolutionPackage`
 ```
 Day-02/
   Data/
-    zones/zone-2020.geojson
+    zones/zone-2020.shp (+ .gpkg / .geojson)
     tables/jobs-by-zone-2020.csv
     02_Economic_Data/...
     03-Zone/Zone/...

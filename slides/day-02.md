@@ -162,7 +162,7 @@ The legend is in percent.
 
 ## Today's join rule
 
-- Layer: `Data\zones\zone-2020.geojson` → 91 zones, QND95 (`EPSG:2932`)
+- Layer: `Data\zones\zone-2020.shp` → 91 zones, QND95 (`EPSG:2932`)
 - Table: `Data\tables\jobs-by-zone-2020.csv` → 91 rows
 - Join: `ZONE_NO` ↔ `ZONE_NO`
 - Check after the join: `Total_Econ`, `Private`, `Prvt_Pct`
