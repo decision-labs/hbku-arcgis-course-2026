@@ -7,6 +7,18 @@ import links from '../../data/drive-links.json';
 import { exerciseStorageKey } from '../../data/exercise-storage';
 
 const base = import.meta.env.BASE_URL;
+const uiBase = `${base}slides/day-01/ui`;
+const addDataIcon = `${uiBase}/add-data.png`;
+const symbologyRightClickCue = `${uiBase}/symbology-right-click.png`;
+const symbologyGraduatedColorsCue = `${uiBase}/symbology-graduated-colors.png`;
+const symbologyFieldCue = `${uiBase}/symbology-field-population.png`;
+const symbologyGraduatedResultCue = `${uiBase}/symbology-graduated-population-result.png`;
+const insertNewLayoutCue = `${uiBase}/insert-new-layout.png`;
+const insertMapFrameCue = `${uiBase}/insert-map-frame.png`;
+const insertMapSurroundsCue = `${uiBase}/insert-map-surrounds.png`;
+const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
+const legendElementTitleCue = `${uiBase}/legend-element-title.png`;
+const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
 ---
 
 <BaseLayout title="Day 2 exercises" description="Day 2 join workflow: add zones, add a jobs table, join on ZONE_NO, and export one indicator map.">
@@ -106,7 +118,14 @@ const base = import.meta.env.BASE_URL;
       <ExerciseSection id="ex1" number={1} title="Add the zone layer">
         <p><strong>Data:</strong> <code>Data\zones\zone-2020.geojson</code></p>
         <ol class="exercise-checklist">
-          <ExerciseStep id="d2-ex1-1">Map → Add Data → browse to your <code>Day-02</code> folder.</ExerciseStep>
+          <ExerciseStep id="d2-ex1-1">
+            Map →
+            <span class="ui-control">
+              <img class="ui-icon" src={addDataIcon} alt="" aria-hidden="true" />
+              <strong>Add Data</strong>
+            </span>
+            → browse to your <code>Day-02</code> folder.
+          </ExerciseStep>
           <ExerciseStep id="d2-ex1-2">Add <code>Data\zones\zone-2020.geojson</code>.</ExerciseStep>
           <ExerciseStep id="d2-ex1-3">Zoom to the layer and confirm that the zone layer covers Qatar.</ExerciseStep>
           <ExerciseStep id="d2-ex1-4">Open the attribute table and find <code>ZONE_NO</code>.</ExerciseStep>
@@ -117,7 +136,14 @@ const base = import.meta.env.BASE_URL;
       <ExerciseSection id="ex2" number={2} title="Add the jobs table">
         <p><strong>Data:</strong> <code>Data\tables\jobs-by-zone-2020.csv</code></p>
         <ol class="exercise-checklist">
-          <ExerciseStep id="d2-ex2-1">Map → Add Data → add <code>Data\tables\jobs-by-zone-2020.csv</code>.</ExerciseStep>
+          <ExerciseStep id="d2-ex2-1">
+            Map →
+            <span class="ui-control">
+              <img class="ui-icon" src={addDataIcon} alt="" aria-hidden="true" />
+              <strong>Add Data</strong>
+            </span>
+            → add <code>Data\tables\jobs-by-zone-2020.csv</code>.
+          </ExerciseStep>
           <ExerciseStep id="d2-ex2-2">
             In Contents, find the standalone table and open it. Look for <code>ZONE_NO</code>,
             <code>Total_Econ</code>, <code>Private</code>, and <code>Prvt_Pct</code>.
@@ -170,9 +196,13 @@ const base = import.meta.env.BASE_URL;
 
       <ExerciseSection id="ex5" number={5} title="Map a count, then a share">
         <ol class="exercise-checklist">
-          <ExerciseStep id="d2-ex5-1">Right-click the joined zone layer → <strong>Symbology</strong>.</ExerciseStep>
+          <ExerciseStep id="d2-ex5-1">
+            Right-click the joined zone layer → <strong>Symbology</strong>.
+          </ExerciseStep>
           <ExerciseStep id="d2-ex5-2">
             Set <strong>Graduated Colors</strong> on <code>Total_Econ</code>. Normalization: <strong>None</strong>.
+            The screenshots are the Day 1 population map. Choose <code>Total_Econ</code> in the Field dropdown.
+            Aim for the same finished Graduated Colors setup (Field = <code>Total_Econ</code> today):
           </ExerciseStep>
           <ExerciseStep id="d2-ex5-3">
             Look once at the count map. Ask: where is economic activity large?
@@ -188,11 +218,33 @@ const base = import.meta.env.BASE_URL;
 
       <ExerciseSection id="ex6" number={6} title="Export one layout">
         <ol class="exercise-checklist">
-          <ExerciseStep id="d2-ex6-1">Insert → New Layout → A4 Landscape.</ExerciseStep>
-          <ExerciseStep id="d2-ex6-2">Add a map frame for the joined zone layer.</ExerciseStep>
-          <ExerciseStep id="d2-ex6-3">Add a legend and rename the heading in plain English.</ExerciseStep>
+          <ExerciseStep id="d2-ex6-1">
+            Click the <strong>Insert</strong> tab → <strong>New Layout</strong> → A4 Landscape.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex6-2">
+            Still on <strong>Insert</strong>: click <strong>Map Frame</strong> and drag a frame for the joined zone layer.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex6-3">
+            Add a legend and rename the heading in plain English.
+            The screenshots are the Day 1 population layout. Use the same Legend, Title, and layer Name controls, and write a heading for private share of economic activity.
+            <img
+              class="ui-shot"
+              src={insertMapSurroundsCue}
+              alt="Insert tab Map Surrounds: North Arrow, Scale Bar, and Legend"
+              width="322"
+              height="222"
+            />
+          </ExerciseStep>
           <ExerciseStep id="d2-ex6-4">
+            On <strong>Insert</strong>, in <strong>Graphics and Text</strong>, click <strong>Straight Text</strong> or <strong>Rectangle Text</strong>.
             Title example: <em>Private share of economic activity by zone, Qatar, 2020.</em>
+            <img
+              class="ui-shot"
+              src={insertGraphicsTextCue}
+              alt="Insert tab Graphics and Text: Rectangle Text, Straight Text, Dynamic Text, and Picture"
+              width="540"
+              height="234"
+            />
           </ExerciseStep>
           <ExerciseStep id="d2-ex6-5">
             Source line: <code>Source: Qatar Census 2020 / Qatar Atlas.</code>
@@ -225,3 +277,40 @@ const base = import.meta.env.BASE_URL;
     </ExerciseChecklist>
   </div>
 </BaseLayout>
+
+<style>
+  .ui-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+  }
+
+  .ui-control .ui-icon {
+    display: inline-block;
+    height: 1.35rem;
+    width: auto;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: #fff;
+    vertical-align: text-bottom;
+  }
+
+  .ui-shot {
+    display: block;
+    margin-top: 0.55rem;
+    max-width: min(20rem, 100%);
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: #fff;
+  }
+
+  .ui-shot-dialog {
+    max-width: min(28rem, 100%);
+  }
+
+  .ui-shot-map {
+    max-width: min(40rem, 100%);
+  }
+</style>
