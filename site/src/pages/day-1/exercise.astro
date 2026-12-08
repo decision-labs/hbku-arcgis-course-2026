@@ -13,6 +13,7 @@ const locateIcon = `${uiBase}/locate.png`;
 const layerSymbolCue = `${uiBase}/contents-layer-symbol.png`;
 const pyramidsStatsCue = `${uiBase}/build-pyramids-statistics.png`;
 const demZoneOutlinesCue = `${uiBase}/dem-with-zone-outlines.png`;
+const mapPropertiesCrsCue = `${uiBase}/map-properties-crs.png`;
 ---
 
 <BaseLayout title="Day 1 exercises" description="Numbered Day 1 exercise steps with Qatar data paths.">
@@ -330,9 +331,30 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
           <ExerciseStep id="d1-ex6-5">Symbology on the DEM → stretch or classified ramp so higher vs lower elevation reads clearly.</ExerciseStep>
           <ExerciseStep id="d1-ex6-6">Zoom in and out. Notice the grid of cells and how resolution changes on screen.</ExerciseStep>
           <ExerciseStep id="d1-ex6-7">
-            Compare: zones are vector polygons; the DEM is a continuous surface in a raster grid (WGS84 in this file; Pro projects on the fly with your QND95 layers).
+            Compare: zones are vector polygons; the DEM is a continuous surface in a raster grid.
           </ExerciseStep>
-          <ExerciseStep id="d1-ex6-8">Save.</ExerciseStep>
+          <ExerciseStep id="d1-ex6-8">
+            In Contents, right-click <strong>Map</strong> (the top item) → <strong>Properties</strong>.
+          </ExerciseStep>
+          <ExerciseStep id="d1-ex6-9">
+            Open <strong>Coordinate Systems</strong>.
+            Read the current map CRS. With local Qatar data driving the map, expect
+            <strong>QND 1995 Qatar National Grid</strong> (EPSG:2932).
+          </ExerciseStep>
+          <ExerciseStep id="d1-ex6-10">
+            Under <strong>Layers</strong>, glance at the CRS list.
+            Local layers (zones, points) share QND95; the basemap is usually
+            <strong>WGS 1984 Web Mercator</strong>.
+            Pro can display layers that differ — no need to reproject for this lab.
+            <img
+              class="ui-shot ui-shot-dialog"
+              src={mapPropertiesCrsCue}
+              alt="Map Properties Coordinate Systems: current XY is QND 1995 Qatar National Grid; Layers list shows QND95 and WGS 1984 Web Mercator"
+              width="1024"
+              height="624"
+            />
+          </ExerciseStep>
+          <ExerciseStep id="d1-ex6-11">Save.</ExerciseStep>
         </ol>
       </ExerciseSection>
 
