@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ExerciseChecklist from '../../components/ExerciseChecklist.astro';
 import ExerciseSection from '../../components/ExerciseSection.astro';
 import ExerciseStep from '../../components/ExerciseStep.astro';
+import links from '../../data/drive-links.json';
 import { exerciseStorageKey } from '../../data/exercise-storage';
 
 const base = import.meta.env.BASE_URL;
@@ -43,6 +44,7 @@ const base = import.meta.env.BASE_URL;
     <nav aria-label="Exercise list">
       <p class="label">On this page</p>
       <ol class="exercise-toc">
+        <li><a href="#sources">Data sources</a></li>
         <li><a href="#setup">Shared setup</a></li>
         <li><a href="#lab-a">Lab A: add and join</a></li>
         <li><a href="#ex1">Exercise 1: add the zone layer</a></li>
@@ -55,6 +57,26 @@ const base = import.meta.env.BASE_URL;
         <li><a href="#ex7">Exercise 7: write three policy bullets</a></li>
       </ol>
     </nav>
+
+    <section id="sources" class="laws-cheatsheet" aria-labelledby="sources-title">
+      <h2 id="sources-title">Data sources</h2>
+      <p>
+        Compact list for layout source lines. Full detail on the
+        <a href={`${base}day-2/data/`} target="_blank" rel="noopener noreferrer">Data</a> page.
+      </p>
+      <ul>
+        <li>
+          Zones (<code>zone-2020.geojson</code>) —
+          <a href={links.qatarAtlasZoneDownload} target="_blank" rel="noopener noreferrer">Qatar Atlas Zone.zip</a>
+          ·
+          <a href={links.qatarAtlasPortal} target="_blank" rel="noopener noreferrer">Atlas portal</a>
+        </li>
+        <li>
+          Jobs table (<code>jobs-by-zone-2020.csv</code>) —
+          course archive export; <em>no public source URL in the course repo</em>
+        </li>
+      </ul>
+    </section>
 
     <ExerciseChecklist storageKey={exerciseStorageKey(2)}>
       <ExerciseSection id="setup" title="Shared setup">

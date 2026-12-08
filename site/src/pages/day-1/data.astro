@@ -39,15 +39,36 @@ const base = import.meta.env.BASE_URL;
     </div>
 
     <h2>Source / metadata</h2>
-    <p>Online sources for the census layers used in Day 1 (open in a new tab).</p>
+    <p>
+      Public provenance for each Day 1 layer (open in a new tab). Links come from
+      <code>capture-meta.json</code> / dataset READMEs in the course pack. Where the repo has no URL, that is marked clearly — do not invent one for a layout.
+    </p>
     <ul>
       <li>
-        <a href={links.day01BlocksFeatureService} target="_blank" rel="noopener noreferrer">Census blocks 2020 (PSA / Qatar Atlas FeatureServer)</a>
+        <strong>Census zones 2020</strong> (<code>zones/census-zones-2020.shp</code>) —
+        <a href={links.day01ZonesFeatureService} target="_blank" rel="noopener noreferrer">FeatureServer (population density by zone)</a>
+        ·
+        <a href={links.day01ZonesItemPage} target="_blank" rel="noopener noreferrer">ArcGIS item page</a>
+        ·
+        <a href={links.qatarAtlasPortal} target="_blank" rel="noopener noreferrer">Qatar Atlas portal</a>
+      </li>
+      <li>
+        <strong>Census blocks 2020</strong> (<code>blocks/census-blocks-2020.shp</code>) —
+        <a href={links.day01BlocksFeatureService} target="_blank" rel="noopener noreferrer">FeatureServer</a>
         ·
         <a href={links.day01BlocksItemPage} target="_blank" rel="noopener noreferrer">ArcGIS item page</a>
       </li>
       <li>
-        <a href={links.featureServiceDemo} target="_blank" rel="noopener noreferrer">Census zones 2020 density (FeatureServer demo)</a>
+        <strong>Points</strong> (<code>points/points.shp</code>) —
+        OpenStreetMap POI extract (named in pack README). <em>No public source URL documented in the course repo.</em>
+      </li>
+      <li>
+        <strong>Roads</strong> (<code>roads/Roads.shp</code>) —
+        OpenStreetMap / Geofabrik (named in Exercise 5 README). <em>No public source URL documented in the course repo.</em>
+      </li>
+      <li>
+        <strong>DEM</strong> (<code>dem/output_hh.tif</code>) —
+        Copernicus DEM (COP30), per pack README. <em>No public download URL documented in the course repo.</em>
       </li>
     </ul>
 

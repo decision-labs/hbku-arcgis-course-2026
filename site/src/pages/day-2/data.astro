@@ -41,6 +41,27 @@ const base = import.meta.env.BASE_URL;
       <DriveLink href={links.day02StartDatasets} label="Download Day 2 datasets only" secondary />
     </div>
 
+    <h2>Source / metadata</h2>
+    <p>
+      Provenance for the Day 2 join pack. Links open in a new tab. Where the course repo has no public URL, that is marked clearly.
+    </p>
+    <ul>
+      <li>
+        <strong>Zones</strong> (<code>zones/zone-2020.geojson</code>) —
+        Qatar Atlas zone boundaries (91 polygons, QND95).
+        <a href={links.qatarAtlasZoneDownload} target="_blank" rel="noopener noreferrer">Zone.zip download</a>
+        ·
+        <a href={links.qatarAtlasPortal} target="_blank" rel="noopener noreferrer">Qatar Atlas portal</a>
+        · related Day 1 density layer:
+        <a href={links.day01ZonesFeatureService} target="_blank" rel="noopener noreferrer">FeatureServer</a>
+      </li>
+      <li>
+        <strong>Jobs table</strong> (<code>tables/jobs-by-zone-2020.csv</code>) —
+        Attributes exported from the course archive economic-sector layer for the <code>ZONE_NO</code> join.
+        <em>No public FeatureServer / Atlas URL documented in the course repo.</em>
+      </li>
+    </ul>
+
     <h2>Solution (instructor / after class)</h2>
     <p>
       Solution materials can include the finished ArcGIS Pro project, a joined reference layer,

@@ -60,6 +60,7 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
       <ol class="exercise-toc">
         <li><a href="#laws-cheatsheet">Laws of geography cheat sheet</a></li>
         <li><a href="#data-model">Day 1 data model cheat sheet</a></li>
+        <li><a href="#sources">Data sources</a></li>
         <li><a href="#setup">Shared setup</a></li>
         <li><a href="#lab-a">Lab A: Exercises 1–6</a></li>
         <li><a href="#ex1">Exercise 1: new project</a></li>
@@ -129,7 +130,11 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
         Also: <code>Data\day01.gdb</code> → <code>zones</code> (full field names).<br />
         Role: zone polygons for reading the table in Lab A and the zone option in Lab B.<br />
         Key fields (shapefile): <code>ZONE_NO</code>, <code>Tot_Pop</code>, <code>Dens_2020</code>, <code>Area_SqKM</code>.<br />
-        CRS: QND95 (<code>EPSG:2932</code>), 91 features.
+        CRS: QND95 (<code>EPSG:2932</code>), 91 features.<br />
+        Source:
+        <a href={links.day01ZonesFeatureService} target="_blank" rel="noopener noreferrer">FeatureServer</a>
+        ·
+        <a href={links.day01ZonesItemPage} target="_blank" rel="noopener noreferrer">ArcGIS item</a>
       </p>
       <p>
         <strong>Blocks</strong><br />
@@ -138,10 +143,10 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
         Role: finer census units for the population-count map.<br />
         Key fields: <code>Population</code>, <code>ZONENO2020</code>.<br />
         CRS: QND95 (<code>EPSG:2932</code>), 6,704 features.<br />
-        Source / metadata:
-        <a href={links.day01BlocksFeatureService} target="_blank" rel="noopener noreferrer">Census blocks 2020 (PSA / Qatar Atlas FeatureServer)</a>
+        Source:
+        <a href={links.day01BlocksFeatureService} target="_blank" rel="noopener noreferrer">FeatureServer</a>
         ·
-        <a href={links.day01BlocksItemPage} target="_blank" rel="noopener noreferrer">ArcGIS item page</a>
+        <a href={links.day01BlocksItemPage} target="_blank" rel="noopener noreferrer">ArcGIS item</a>
       </p>
       <p>
         <strong>Points</strong><br />
@@ -149,7 +154,8 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
         Also: <code>Data\day01.gdb</code> → <code>points</code>.<br />
         Role: point example in Exercise 5.<br />
         Key fields: none for today&apos;s lab.<br />
-        CRS: QND95 (<code>EPSG:2932</code>).
+        CRS: QND95 (<code>EPSG:2932</code>).<br />
+        Source: OpenStreetMap POI (no URL in course repo).
       </p>
       <p>
         <strong>Roads</strong><br />
@@ -157,19 +163,46 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
         Also: <code>Data\day01.gdb</code> → <code>roads</code>.<br />
         Role: line example in Exercise 5.<br />
         Key fields: none for today&apos;s lab.<br />
-        CRS: WGS84 (<code>EPSG:4326</code>); ArcGIS Pro projects on the fly.
+        CRS: WGS84 (<code>EPSG:4326</code>); ArcGIS Pro projects on the fly.<br />
+        Source: OpenStreetMap / Geofabrik (no URL in course repo).
       </p>
       <p>
         <strong>DEM</strong><br />
         <code>Data\dem\output_hh.tif</code><br />
         Role: raster example in Exercise 6 and the stretch layout.<br />
         Key fields: raster, so think cells not columns.<br />
-        CRS: WGS84 (<code>EPSG:4326</code>).
+        CRS: WGS84 (<code>EPSG:4326</code>).<br />
+        Source: Copernicus DEM (COP30); no download URL in course repo.
       </p>
       <p>
         <strong>Join rule for later:</strong> blocks <code>ZONENO2020</code> ↔ zones <code>ZONE_NO</code>.
         Do not join on municipality names.
       </p>
+    </section>
+
+    <section id="sources" class="laws-cheatsheet" aria-labelledby="sources-title">
+      <h2 id="sources-title">Data sources</h2>
+      <p>
+        Compact list for layout source lines. Full detail on the
+        <a href={`${base}day-1/data/`} target="_blank" rel="noopener noreferrer">Data</a> page.
+      </p>
+      <ul>
+        <li>
+          Zones —
+          <a href={links.day01ZonesFeatureService} target="_blank" rel="noopener noreferrer">FeatureServer</a>
+          ·
+          <a href={links.day01ZonesItemPage} target="_blank" rel="noopener noreferrer">item</a>
+        </li>
+        <li>
+          Blocks —
+          <a href={links.day01BlocksFeatureService} target="_blank" rel="noopener noreferrer">FeatureServer</a>
+          ·
+          <a href={links.day01BlocksItemPage} target="_blank" rel="noopener noreferrer">item</a>
+        </li>
+        <li>Points — OSM POI; <em>URL missing in repo</em></li>
+        <li>Roads — OSM / Geofabrik; <em>URL missing in repo</em></li>
+        <li>DEM — COP30; <em>URL missing in repo</em></li>
+      </ul>
     </section>
 
     <ExerciseChecklist storageKey={exerciseStorageKey(1)}>
