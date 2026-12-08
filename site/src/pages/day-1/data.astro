@@ -38,6 +38,19 @@ const base = import.meta.env.BASE_URL;
       <DriveLink href={links.day01StartDatasets} label="Download Day 1 datasets only" secondary />
     </div>
 
+    <h2>Source / metadata</h2>
+    <p>Online sources for the census layers used in Day 1 (open in a new tab).</p>
+    <ul>
+      <li>
+        <a href={links.day01BlocksFeatureService} target="_blank" rel="noopener noreferrer">Census blocks 2020 (PSA / Qatar Atlas FeatureServer)</a>
+        ·
+        <a href={links.day01BlocksItemPage} target="_blank" rel="noopener noreferrer">ArcGIS item page</a>
+      </li>
+      <li>
+        <a href={links.featureServiceDemo} target="_blank" rel="noopener noreferrer">Census zones 2020 density (FeatureServer demo)</a>
+      </li>
+    </ul>
+
     <h2>Feature service (demo)</h2>
     <p>Add a layer from a feature service URL in ArcGIS Pro (Day 1 teaching point).</p>
     <div class="btn-row">
