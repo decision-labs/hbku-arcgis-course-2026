@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DriveLink from '../../components/DriveLink.astro';
 import ExerciseChecklist from '../../components/ExerciseChecklist.astro';
 import ExerciseSection from '../../components/ExerciseSection.astro';
 import ExerciseStep from '../../components/ExerciseStep.astro';
+import links from '../../data/drive-links.json';
 import { exerciseStorageKey } from '../../data/exercise-storage';
 
 const base = import.meta.env.BASE_URL;
@@ -31,9 +33,15 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
     <p class="meta"><a href={`${base}day-1/`}>Day 1</a></p>
     <h1>Day 1 exercises</h1>
     <p class="lede">
-      Download the <a href={`${base}day-1/data/`} target="_blank" rel="noopener noreferrer">Day 1 start package</a> (recommended for the workshop), unzip it, and keep the root folder named <code>Day-01</code>.
+      Download the Day 1 package below, unzip it, and keep the root folder named <code>Day-01</code>.
       Paths below are inside that folder (use backslashes in ArcGIS Pro on Windows).
+      More options on the <a href={`${base}day-1/data/`} target="_blank" rel="noopener noreferrer">Data</a> page.
     </p>
+
+    <div class="btn-row">
+      <DriveLink href={links.day01StartPackage} label="Package — vectors only (recommended)" />
+      <DriveLink href={links.day01StartPackageFull} label="Full package (includes DEM)" secondary />
+    </div>
 
     <div class="stub-note">
       <strong>Today’s flow.</strong> Morning concepts, then <strong>Lab A</strong> (Exercises 1–6).
@@ -43,6 +51,7 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
 
     <div class="stub-note">
       <strong>Data first.</strong> Use the Day 1 <strong>start</strong> package, not the solution package.
+      The recommended download is vectors only (no DEM) for speed. Grab the full package if you need Exercises 6 and 10.
       There is no starter <code>.aprx</code> in the start pack. Create a blank map project and browse to your unzipped <code>Day-01</code> folder.
     </div>
 
