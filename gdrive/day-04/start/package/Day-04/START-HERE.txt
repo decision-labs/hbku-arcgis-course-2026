@@ -1,0 +1,19 @@
+Day 4 start package: Doha schools and mean nearest-school distance by zone.
+
+1. Unzip this package wherever you keep course files. Keep the root folder named Day-04.
+2. Read the Day 4 Exercise page for the numbered steps.
+3. Open ArcGIS Pro and create a new blank map project.
+4. Add Data\schools\doha-public-schools.shp and Data\schools\doha-private-schools.shp.
+5. Add Data\zones\doha-zones-school-access.shp.
+6. Symbolize NEAR_DIST with graduated colours. Read Zone 50, 57, and 58 in the table.
+7. Export one layout PDF and write three short policy bullets.
+
+Checks:
+- CRS is QND95 / EPSG:2932. Distances are in metres.
+- Public schools: 65. Private schools: 76. Combined: 141. Zones: 57.
+- NEAR_DIST is already on the zone layer. Do not rebuild the residential points.
+
+Do not start from a finished .aprx.
+Do not rely on D: paths.
+
+Label note: Reshma's archive called this pack Day-03 (schools). On the course site it is Day 4.

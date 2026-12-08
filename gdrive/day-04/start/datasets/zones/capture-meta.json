@@ -1,0 +1,17 @@
+{
+  "title": "Doha Municipality zones and school-access summary",
+  "coordinate_system": "QND95 (EPSG:2932)",
+  "classroom_files": {
+    "zones": "doha-zones.shp",
+    "municipality": "doha-municipality.shp",
+    "school_access": "doha-zones-school-access.shp",
+    "optional_gpkg": "doha-zones-school-access.gpkg"
+  },
+  "fields_on_school_access": [
+    "ZONE_NO",
+    "Join_Count",
+    "NEAR_DIST",
+    "Population"
+  ],
+  "note": "NEAR_DIST is mean straight-line distance (m) from residential points in the zone to the nearest of 141 schools. Do not rebuild the 35,221 residential points in class."
+}

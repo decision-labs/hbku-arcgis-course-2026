@@ -1,0 +1,206 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExerciseChecklist from '../../components/ExerciseChecklist.astro';
+import ExerciseSection from '../../components/ExerciseSection.astro';
+import ExerciseStep from '../../components/ExerciseStep.astro';
+import links from '../../data/drive-links.json';
+import { exerciseStorageKey } from '../../data/exercise-storage';
+
+const base = import.meta.env.BASE_URL;
+const uiBase = `${base}slides/day-01/ui`;
+const addDataIcon = `${uiBase}/add-data.png`;
+const symbologyRightClickCue = `${uiBase}/symbology-right-click.png`;
+const symbologyGraduatedColorsCue = `${uiBase}/symbology-graduated-colors.png`;
+const symbologyFieldCue = `${uiBase}/symbology-field-population.png`;
+const insertNewLayoutCue = `${uiBase}/insert-new-layout-a4-landscape.png`;
+const insertMapFrameCue = `${uiBase}/insert-map-frame-button.png`;
+const insertMapSurroundsCue = `${uiBase}/insert-map-surrounds.png`;
+const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
+const legendElementTitleCue = `${uiBase}/legend-element-title.png`;
+---
+
+<BaseLayout title="Day 4 exercises" description="Day 4 schools workflow: map Doha schools and mean nearest-school distance by zone.">
+  <div class="wrap exercise-prose">
+    <p class="meta"><a href={`${base}day-4/`}>Day 4</a></p>
+    <h1>Day 4 exercises</h1>
+    <p class="lede">
+      Download the <a href={`${base}day-4/data/`} target="_blank" rel="noopener noreferrer">Day 4 start package</a>,
+      unzip it, and keep the root folder named <code>Day-04</code>. Paths below are inside that folder.
+    </p>
+
+    <div class="stub-note">
+      <strong>Today&apos;s flow.</strong> Map schools, then map mean nearest-school distance.
+      Distances are already on <code>doha-zones-school-access</code>. Do not rebuild the residential points.
+    </div>
+
+    <div class="stub-note">
+      <strong>Field names for this lab.</strong>
+      Colour <code>NEAR_DIST</code>. Read <code>Join_Count</code> and <code>ZONE_NO</code> in the table.
+      Check Zone 50, Zone 57, and Zone 58 before you write policy bullets.
+    </div>
+
+    <nav aria-label="Exercise list">
+      <p class="label">On this page</p>
+      <ol class="exercise-toc">
+        <li><a href="#sources">Data sources</a></li>
+        <li><a href="#setup">Shared setup</a></li>
+        <li><a href="#lab-a">Lab A: add schools and zones</a></li>
+        <li><a href="#lab-b">Lab B: map NEAR_DIST and export</a></li>
+        <li><a href="#ex7">Exercise 7: three policy bullets</a></li>
+      </ol>
+    </nav>
+
+    <section id="sources" class="laws-cheatsheet" aria-labelledby="sources-title">
+      <h2 id="sources-title">Data sources</h2>
+      <ul>
+        <li>
+          School points — Qatar GISnet POIs, GIS Center, Ministry of Municipality
+          (65 public, 76 private).
+        </li>
+        <li>
+          Residential land use / derived residential points — Ministry of Municipality
+          (already summarised into zone means; do not rebuild).
+        </li>
+        <li>
+          Layout source line:
+          <em>Qatar GISnet, GIS Center, Ministry of Municipality. Residential land use: Ministry of Municipality. Distance is a straight line.</em>
+        </li>
+      </ul>
+    </section>
+
+    <ExerciseChecklist storageKey={exerciseStorageKey(4)}>
+      <ExerciseSection id="setup" title="Shared setup">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d4-setup-1">
+            Open the <a href={`${base}day-4/data/`} target="_blank" rel="noopener noreferrer">Data page</a> and download the Day 4 start package.
+          </ExerciseStep>
+          <ExerciseStep id="d4-setup-2">
+            Unzip wherever you keep course files. The root folder should stay named <code>Day-04</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d4-setup-3">Read <code>Day-04\START-HERE.txt</code>.</ExerciseStep>
+          <ExerciseStep id="d4-setup-4">
+            Open ArcGIS Pro → <strong>New Project</strong> → <strong>Map</strong>. Save it in your workshop folder.
+            Do not begin from a finished Day 4 <code>.aprx</code>.
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <section id="lab-a" class="exercise-lab-banner" aria-labelledby="lab-a-title">
+        <h2 id="lab-a-title">Lab A — add schools and zones</h2>
+        <p>
+          Goal: put public schools, private schools, and the school-access zones in one map.
+        </p>
+      </section>
+
+      <ExerciseSection id="ex1" title="Exercise 1: add the school points">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d4-ex1-1">
+            On the <strong>Map</strong> tab, click <strong>Add Data</strong>
+            <img class="ui-inline" src={addDataIcon} alt="" />.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex1-2">
+            Add <code>Data\schools\doha-public-schools.shp</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex1-3">
+            Add <code>Data\schools\doha-private-schools.shp</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex1-4">
+            Confirm about 65 public points and 76 private points in the tables.
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex2" title="Exercise 2: add the school-access zones">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d4-ex2-1">
+            Add <code>Data\zones\doha-zones-school-access.shp</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex2-2">
+            Open the attribute table. Confirm 57 rows and fields <code>ZONE_NO</code>,
+            <code>NEAR_DIST</code>, and <code>Join_Count</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex2-3">
+            Find Zone 50 (<code>NEAR_DIST</code> about 1,522.53; <code>Join_Count</code> 3,320),
+            Zone 57 (about 10,941.88; 1 point), and Zone 58 (<code>NEAR_DIST</code> null).
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <section id="lab-b" class="exercise-lab-banner" aria-labelledby="lab-b-title">
+        <h2 id="lab-b-title">Lab B — map NEAR_DIST and export</h2>
+        <p>
+          Goal: one readable mean-distance map, then three short policy bullets.
+        </p>
+      </section>
+
+      <ExerciseSection id="ex3" title="Exercise 3: symbolize NEAR_DIST">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d4-ex3-1">
+            Right-click <code>doha-zones-school-access</code> → <strong>Symbology</strong>
+            <img class="ui-inline" src={symbologyRightClickCue} alt="" />.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex3-2">
+            Choose <strong>Graduated Colors</strong>
+            <img class="ui-inline" src={symbologyGraduatedColorsCue} alt="" />.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex3-3">
+            Set Field to <code>NEAR_DIST</code>
+            <img class="ui-inline" src={symbologyFieldCue} alt="" />. Leave Normalization as None.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex3-4">
+            Use a light-to-dark ramp so darker means farther. Reverse the ramp if needed.
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex4" title="Exercise 4: export one layout">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d4-ex4-1">
+            Insert → New Layout → A4 Landscape
+            <img class="ui-inline" src={insertNewLayoutCue} alt="" />.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex4-2">
+            Insert a map frame
+            <img class="ui-inline" src={insertMapFrameCue} alt="" />.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex4-3">
+            Add a legend, north arrow, and scale bar
+            <img class="ui-inline" src={insertMapSurroundsCue} alt="" />.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex4-4">
+            Add a title with Insert Graphics and Text
+            <img class="ui-inline" src={insertGraphicsTextCue} alt="" />.
+            Name the theme mean nearest-school distance in Doha.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex4-5">
+            If the legend still says <code>NEAR_DIST</code>, rename the element title to
+            mean distance to the nearest school (m)
+            <img class="ui-inline" src={legendElementTitleCue} alt="" />.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex4-6">
+            Add the source line and a note that the distance is a straight line. Export a PDF.
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex7" title="Exercise 7: write three policy bullets">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d4-ex7-1">
+            One sentence on where mean distance looks longest, naming a zone only after you read <code>ZONE_NO</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex7-2">
+            One sentence on sample size (for example Zone 50 vs Zone 57).
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex7-3">
+            One sentence on a limit: straight-line distance, not road distance, capacity, or households.
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+    </ExerciseChecklist>
+
+    <p class="meta">
+      Downloads live on the <a href={`${base}day-4/data/`}>Data</a> page.
+      Start package key: <code>day04StartPackage</code>.
+    </p>
+  </div>
+</BaseLayout>

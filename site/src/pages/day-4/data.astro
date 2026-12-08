@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DriveLink from '../../components/DriveLink.astro';
+import links from '../../data/drive-links.json';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Day 4 data" description="Download the Day 4 start package and optional datasets for the Doha schools workflow.">
+  <div class="wrap">
+    <p class="meta"><a href={`${base}day-4/`}>Day 4</a></p>
+    <h1>Day 4: Data</h1>
+    <p class="lede">
+      Download the Day 4 start package for the workshop. It keeps the folder paths on the
+      <a href={`${base}day-4/exercise/`}>exercise page</a> unchanged.
+    </p>
+
+    <h2>Start (participants)</h2>
+    <p class="label">Recommended workshop download</p>
+    <p>
+      Unzip wherever you like. Keep the root folder named <code>Day-04</code> so the paths on
+      the exercise page stay the same.
+    </p>
+    <ul>
+      <li><strong>Public schools:</strong> <code>Data\schools\doha-public-schools.shp</code> (65)</li>
+      <li><strong>Private schools:</strong> <code>Data\schools\doha-private-schools.shp</code> (76)</li>
+      <li><strong>Combined (optional):</strong> <code>Data\schools\doha-schools.shp</code> (141)</li>
+      <li><strong>Zones:</strong> <code>Data\zones\doha-zones.shp</code> (57)</li>
+      <li><strong>School access:</strong> <code>Data\zones\doha-zones-school-access.shp</code> with <code>NEAR_DIST</code> and <code>Join_Count</code></li>
+      <li><strong>CRS:</strong> QND95 (<code>EPSG:2932</code>); distances are in metres</li>
+    </ul>
+    <p>
+      The start pack excludes any finished <code>.aprx</code> and the 35,221 residential points.
+      Distances are already on the zone layer.
+    </p>
+    <div class="btn-row">
+      <DriveLink href={links.day04StartPackage} label="Download Day 4 start package" />
+    </div>
+
+    <p class="label">Datasets only (optional / advanced)</p>
+    <p>Same layers, but without the workshop folder wrapper.</p>
+    <div class="btn-row">
+      <DriveLink href={links.day04StartDatasets} label="Download Day 4 datasets only" secondary />
+    </div>
+
+    <h2>Source / metadata</h2>
+    <ul>
+      <li>
+        <strong>School points</strong> — Qatar GISnet POIs, GIS Center, Ministry of Municipality.
+        Classroom counts: 65 public, 76 private, 141 combined in Doha Municipality.
+      </li>
+      <li>
+        <strong>Zones / school access</strong> — Doha Municipality zones with mean nearest-school
+        distance already computed for class. Residential land use: Ministry of Municipality.
+      </li>
+      <li>
+        <strong>Archive label</strong> — Reshma&apos;s zip called this case Day-03. The course site
+        uses Day 4 for schools (Day 3 is healthcare).
+      </li>
+    </ul>
+
+    <h2>Solution (instructor / after class)</h2>
+    <p>
+      Solution materials match the classroom layers and carry the published case figures for checks.
+    </p>
+    <div class="btn-row">
+      <DriveLink href={links.day04SolutionDatasets} label="Download Day 4 solution datasets" secondary />
+      <DriveLink href={links.day04SolutionPackage} label="Download Day 4 solution package" secondary />
+    </div>
+  </div>
+</BaseLayout>

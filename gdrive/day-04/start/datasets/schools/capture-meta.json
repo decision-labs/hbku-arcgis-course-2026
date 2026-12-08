@@ -1,0 +1,17 @@
+{
+  "title": "Doha schools (public and private)",
+  "source_note": "Exported from Reshma Day-03 schools file geodatabase (site Day 4 = schools). School points are Qatar GISnet POIs, GIS Center, Ministry of Municipality.",
+  "coordinate_system": "QND95 (EPSG:2932)",
+  "classroom_files": {
+    "combined": "doha-schools.shp",
+    "public": "doha-public-schools.shp",
+    "private": "doha-private-schools.shp",
+    "optional_gpkg": "doha-schools.gpkg"
+  },
+  "counts": {
+    "public": 65,
+    "private": 76,
+    "combined": 141
+  },
+  "study_area": "Doha Municipality (57 zones)"
+}

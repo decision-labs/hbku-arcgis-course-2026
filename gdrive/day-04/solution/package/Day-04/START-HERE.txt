@@ -1,0 +1,12 @@
+Day 4 solution package: same classroom layers as the start pack, with the school-access summary already present.
+
+Use this after class or for instructor checks.
+Published figures from the case slides:
+- Mean nearest-school distance on 35,221 residential points: 545.30 m
+- Points within 400 m: 16,913 (48.02%)
+- Zone 50: NEAR_DIST 1,522.53 m, Join_Count 3,320
+- Zone 57: NEAR_DIST 10,941.88 m, Join_Count 1
+- Zone 58: NEAR_DIST null (no residential points)
+
+Source line for layouts:
+Qatar GISnet, GIS Center, Ministry of Municipality. Residential land use: Ministry of Municipality. Distance is a straight line.

@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DriveLink from '../../components/DriveLink.astro';
+import links from '../../data/drive-links.json';
+import { chatLabel, chatUrl, courseUrl, shortCourseUrl, teachingAssistantName } from '../../data/site';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Day 4" description="Optional schools extension — map Doha schools and mean nearest-school distance by zone.">
+  <div class="wrap">
+    <p class="label">Optional extension</p>
+    <h1>Day 4 — Schools and mean nearest distance</h1>
+    <p class="lede">
+      Hypothesis: mean straight-line distance to the nearest school varies across Doha zones,
+      and some high means rest on very small samples. Today&apos;s habit is reading
+      <code>NEAR_DIST</code> and <code>Join_Count</code> together.
+    </p>
+
+    <h2>Today&apos;s flow</h2>
+    <ol class="clean">
+      <li>Short concepts: school points, residential points, and straight-line distance</li>
+      <li><strong>Lab A:</strong> add public and private schools, then the school-access zones</li>
+      <li>Short concepts: sample size, nulls, and what not to claim</li>
+      <li><strong>Lab B:</strong> map <code>NEAR_DIST</code>, export one layout, write three policy bullets</li>
+    </ol>
+
+    <ul class="clean">
+      <li>The start pack opens with a blank project. Distances are already on the zone layer.</li>
+      <li>Do not rebuild the 35,221 residential points in class.</li>
+      <li>Reshma&apos;s archive labeled this case Day-03. On the course site it is Day 4.</li>
+    </ul>
+
+    <nav class="hub-links" aria-label="Day 4">
+      <a href={`${base}day-4/slides/`}>Slides</a>
+      <a href={`${base}day-4/exercise/`}>Exercise</a>
+      <a href={`${base}day-4/data/`}>Data</a>
+    </nav>
+
+    <section class="start-card" aria-labelledby="day-4-start-here">
+      <div>
+        <h2 id="day-4-start-here">Start here</h2>
+        <p>Use the course site to move between slides, exercise, and data.</p>
+        <p class="meta"><a href={courseUrl}>{courseUrl}</a></p>
+        <p class="meta">Short link: <a href={shortCourseUrl}>{shortCourseUrl}</a></p>
+        <p class="meta">
+          Need help? {teachingAssistantName} is available on the course{' '}
+          <a href={chatUrl} target="_blank" rel="noopener noreferrer">{chatLabel}</a>.
+        </p>
+      </div>
+      <img
+        class="qr-code"
+        src={`${base}slides/day-01/course-site-qr.png`}
+        alt="QR code for the course site"
+      />
+    </section>
+
+    <h2>Start downloads</h2>
+    <p>
+      The participant pack has school points, Doha zones, and the school-access summary with
+      <code>NEAR_DIST</code> already computed. It does not ship a finished <code>.aprx</code>.
+    </p>
+    <div class="btn-row">
+      <DriveLink href={links.day04StartDatasets} label="Day 4 datasets" />
+      <DriveLink href={links.day04StartPackage} label="Recommended workshop download" />
+    </div>
+
+    <h2>Solution downloads</h2>
+    <p>
+      Solution materials are for instructors or after class. They match the classroom layers and
+      carry the published case figures for checks.
+    </p>
+    <div class="btn-row">
+      <DriveLink href={links.day04SolutionDatasets} label="Solution datasets" secondary />
+      <DriveLink href={links.day04SolutionPackage} label="Solution package" secondary />
+    </div>
+
+    <h2>Published figures in class</h2>
+    <p>
+      Mean nearest-school distance on residential points: <strong>545.30 m</strong>.
+      Within 400 m: <strong>16,913</strong> points (<strong>48.02%</strong>).
+      Zone 50: <strong>1,522.53 m</strong>, <strong>3,320</strong> points.
+      Zone 57: <strong>10,941.88 m</strong>, <strong>1</strong> point.
+      Zone 58: <code>NEAR_DIST</code> is null.
+    </p>
+
+    <p class="meta">
+      Need source links or download notes? See the <a href={`${base}day-4/data/`}>Day 4 Data page</a>.
+    </p>
+
+    <p class="meta"><a href={base}>Back to home</a></p>
+  </div>
+</BaseLayout>
