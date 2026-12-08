@@ -346,6 +346,11 @@ ul.clean {
   gap: var(--slide-gap);
 }
 
+/* Author display:flex beats the UA [hidden] rule without !important. */
+.slide-stage[hidden] {
+  display: none !important;
+}
+
 .slide-stage h2 {
   margin: 0;
   font-size: var(--slide-title);
