@@ -22,6 +22,7 @@ const insertNewLayoutCue = `${uiBase}/insert-new-layout.png`;
 const insertMapFrameCue = `${uiBase}/insert-map-frame.png`;
 const insertMapSurroundsCue = `${uiBase}/insert-map-surrounds.png`;
 const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
+const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
 ---
 
 <BaseLayout title="Day 1 exercises" description="Numbered Day 1 exercise steps with Qatar data paths.">
@@ -489,7 +490,24 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
             <code>Source: Qatar Census 2020, National Planning Council.</code>
           </ExerciseStep>
           <ExerciseStep id="d1-lab-10">
-            Rename the legend heading to <em>people</em>, <em>total population</em>, or <em>people per square kilometre</em>.
+            Fix the legend heading via the layer name (not by editing the legend box itself):
+            <ul>
+              <li>
+                In <strong>Contents</strong>, under the <strong>Map Frame</strong> / <strong>Map</strong>,
+                right-click the coloured layer (e.g. <code>census-blocks-2020</code>) → <strong>Properties</strong>.
+              </li>
+              <li>
+                <strong>General</strong> → edit <strong>Name</strong> to a readable legend title
+                (e.g. <em>Census Blocks 2020</em>). Apply / OK — the legend heading updates.
+              </li>
+            </ul>
+            <img
+              class="ui-shot ui-shot-map"
+              src={legendLayerNameCue}
+              alt="Layer Properties General Name set to Census Blocks 2020; layout legend heading matches"
+              width="1024"
+              height="640"
+            />
           </ExerciseStep>
           <ExerciseStep id="d1-lab-11">Share → Export Layout → PDF. Open the PDF and read it once.</ExerciseStep>
         </ol>

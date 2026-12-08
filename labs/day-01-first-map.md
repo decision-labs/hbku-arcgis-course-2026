@@ -118,11 +118,13 @@ Do not rely on a finished layout from a solution project. Build a new page for y
 
 13. Same text tool: click below the map.
 14. Type: Source: Qatar Census 2020, National Planning Council.
-15. In Contents, under the layer you coloured, click the heading that reads Population, Dens_2020, or Density_2020.
-16. Click that heading again so you can type.
-17. If you mapped Population, type people, or type total population. If you mapped density, type people per square kilometre.
-18. Press Enter.
-19. Click Save.
+15. Fix the legend heading via the layer name (not by editing the legend box itself).
+16. In **Contents**, under the **Map Frame** / **Map**, right-click the coloured layer (e.g. `census-blocks-2020`) → **Properties**.
+17. **General** → edit **Name** to a readable legend title (e.g. Census Blocks 2020). Apply / OK — the legend heading updates.
+
+![Layer Properties General Name set to Census Blocks 2020; layout legend heading matches](../site/public/slides/day-01/ui/legend-layer-name.png)
+
+18. Click Save.
 
 ## Export the page
 
@@ -145,5 +147,5 @@ The page is clear and ready to share.
 
 - The place is Qatar.
 - The year is 2020.
-- The legend says people, total population, or people per square kilometre.
+- The legend heading is readable (layer **Name**, e.g. Census Blocks 2020).
 - The source line reads: Source: Qatar Census 2020, National Planning Council.
