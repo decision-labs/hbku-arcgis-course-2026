@@ -14,3 +14,5 @@ Checks:
 - Facilities should total 42 (27 PHCC + 15 HMC if added separately).
 - Blocks are QND95. Zoom To Layer if the map looks empty.
 - Do not start from a finished .aprx.
+
+Label note: Reshma's archive called this pack Day-04 (healthcare). On the course site it is Day 3.

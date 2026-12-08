@@ -35,3 +35,4 @@ Day-03/
 
 - Combined facilities layer has **42** points (27 PHCC + 15 HMC).
 - Geometry CRS for facilities/blocks/zones in this pack is **QND95 (EPSG:2932)** where exported from the course Healthcare geodatabase / Day 1–2 packs.
+- Reshma's archive labeled this case **Day-04**; the course site uses **Day 3** for healthcare.

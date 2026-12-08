@@ -22,8 +22,9 @@ const base = import.meta.env.BASE_URL;
       the exercise page stay the same.
     </p>
     <ul>
-      <li><strong>Schools:</strong> <code>Data\schools\public-schools.shp</code> and <code>Data\schools\private-schools.shp</code></li>
-      <li><strong>Zones:</strong> <code>Data\zones\doha-zones.shp</code></li>
+      <li><strong>Schools:</strong> <code>Data\schools\doha-public-schools.shp</code> and <code>Data\schools\doha-private-schools.shp</code></li>
+      <li><strong>Optional combined schools:</strong> <code>Data\schools\doha-schools.shp</code></li>
+      <li><strong>Zones:</strong> <code>Data\zones\doha-zones.shp</code> and <code>Data\zones\doha-municipality.shp</code></li>
       <li><strong>Access layer:</strong> <code>Data\zones\doha-zones-school-access.shp</code></li>
       <li><strong>Distance field:</strong> <code>NEAR_DIST</code> in metres</li>
       <li><strong>Projection:</strong> QND95 (<code>EPSG:2932</code>)</li>
@@ -38,8 +39,7 @@ const base = import.meta.env.BASE_URL;
 
     <p class="label">Datasets only (optional / advanced)</p>
     <p>
-      Same layers, but without the workshop folder wrapper. The solution download adds the
-      residential points and the combined school layer from the original case project.
+      Same layers, but without the workshop folder wrapper.
     </p>
     <div class="btn-row">
       <DriveLink href={links.day04StartDatasets} label="Download Day 4 datasets only" secondary />
@@ -52,24 +52,21 @@ const base = import.meta.env.BASE_URL;
     </p>
     <ul>
       <li>
-        <strong>Schools</strong> (<code>schools/public-schools.shp</code>,
-        <code>schools/private-schools.shp</code>) — the downloaded case cites Qatar GISnet POIs,
+        <strong>Schools</strong> (<code>schools/doha-public-schools.shp</code>,
+        <code>schools/doha-private-schools.shp</code>, <code>schools/doha-schools.shp</code>) —
+        the downloaded case cites Qatar GISnet POIs,
         GIS Center, Ministry of Municipality. The archive preserves the ArcGIS Pro project and the
         exported JPEGs, but not a public REST link for those point layers.
       </li>
       <li>
-        <strong>Zones</strong> (<code>zones/doha-zones.shp</code>) — Doha Municipality zones,
+        <strong>Zones</strong> (<code>zones/doha-zones.shp</code>,
+        <code>zones/doha-municipality.shp</code>) — Doha Municipality zones,
         exported from the downloaded schools case in QND95. The source deck states 57 zones.
       </li>
       <li>
         <strong>Zone access layer</strong> (<code>zones/doha-zones-school-access.shp</code>) —
         the downloaded case layer used for the published map of mean nearest-school distance by
         zone. Read field <code>NEAR_DIST</code> in metres.
-      </li>
-      <li>
-        <strong>Residential land use / points</strong> — the source deck states that 35,221
-        residential points were derived from residential land-use polygons from the Ministry of
-        Municipality. Those reference layers are included in the solution materials.
       </li>
     </ul>
 
@@ -81,8 +78,8 @@ const base = import.meta.env.BASE_URL;
 
     <h2>Solution (instructor / after class)</h2>
     <p>
-      Solution materials include the residential points and combined school layers used in the
-      original downloaded project, alongside the worked zone-access layer.
+      Solution materials include the same school and zone layers used in class, alongside the
+      worked zone-access layer and the two published case figures.
     </p>
     <div class="btn-row">
       <DriveLink href={links.day04SolutionDatasets} label="Download Day 4 solution datasets" secondary />

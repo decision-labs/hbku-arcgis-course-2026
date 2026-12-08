@@ -21,3 +21,8 @@ Site link key: `day03StartDatasets`
 - HMC: https://services.gisqatar.org.qa/server/rest/services/Vector/PHCC/MapServer/0
 - Blocks: PSA / Qatar Atlas FeatureServer (see Day 1 capture-meta)
 - Zones: Qatar Atlas Zone.zip / Day 2 pack
+
+## Mapping note
+
+- Reshma's downloaded archive labeled the healthcare case **Day-04**.
+- The course site publishes healthcare as **Day 3** and schools as **Day 4**.

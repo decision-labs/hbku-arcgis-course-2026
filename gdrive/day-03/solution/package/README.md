@@ -15,3 +15,5 @@ Day-03/
 ```
 
 Do not hand the outside/buffer layers out as the morning start pack if students should build the buffer themselves.
+
+Reshma's downloaded archive labeled the healthcare case **Day-04**; the course site publishes it as **Day 3**.
