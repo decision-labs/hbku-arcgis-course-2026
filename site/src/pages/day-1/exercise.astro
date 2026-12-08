@@ -19,6 +19,7 @@ const symbologyGraduatedColorsCue = `${uiBase}/symbology-graduated-colors.png`;
 const symbologyFieldPopulationCue = `${uiBase}/symbology-field-population.png`;
 const symbologyGraduatedPopulationResultCue = `${uiBase}/symbology-graduated-population-result.png`;
 const insertNewLayoutCue = `${uiBase}/insert-new-layout.png`;
+const insertMapFrameCue = `${uiBase}/insert-map-frame.png`;
 ---
 
 <BaseLayout title="Day 1 exercises" description="Numbered Day 1 exercise steps with Qatar data paths.">
@@ -432,7 +433,6 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
           <ExerciseStep id="d1-lab-7">
             Click the <strong>Insert</strong> tab → <strong>New Layout</strong>.
             Pick a landscape page (prefer <strong>A4 Landscape</strong>; Letter Landscape is fine if that is what you see).
-            Then add Map Frame → Legend → title and source text.
             <img
               class="ui-shot ui-shot-map"
               src={insertNewLayoutCue}
@@ -440,6 +440,19 @@ Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).</code></pre>
               width="1024"
               height="624"
             />
+          </ExerciseStep>
+          <ExerciseStep id="d1-lab-7b">
+            Still on <strong>Insert</strong>: click <strong>Map Frame</strong>.
+            Choose the map (not <strong>None</strong>) — use the thumbnail with the current extent if shown.
+            Click-drag a rectangle on the layout page to place the frame.
+            <img
+              class="ui-shot ui-shot-map"
+              src={insertMapFrameCue}
+              alt="Insert tab: Map Frame dropdown with Default Extent, Map at current scale, and None"
+              width="1024"
+              height="624"
+            />
+            Legend, North Arrow, and Scale Bar are also under Insert (Map Surrounds).
           </ExerciseStep>
           <ExerciseStep id="d1-lab-8">
             Title example (blocks): <em>Census blocks, population, Qatar, 2020.</em>

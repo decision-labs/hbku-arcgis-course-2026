@@ -98,23 +98,24 @@ Do not rely on a finished layout from a solution project. Build a new page for y
 
 ![Insert tab: New Layout gallery with ANSI Portrait and Landscape sizes](../site/public/slides/day-01/ui/insert-new-layout.png)
 
-4. On the Insert tab, click Map Frame.
-5. Click the map that contains the layer you coloured.
-6. Drag a large rectangle on the page, and leave a margin around it.
-7. Click the map frame so its handles show.
-8. On the Insert tab, click Legend.
-9. Drag a rectangle on the page for the legend.
-10. On the Insert tab, click Text. If a small menu opens, click Straight Text.
-11. Click above the map.
-12. Type a title with Qatar and 2020 in it. For the blocks, type: Census blocks, population, Qatar, 2020. For the zones, type: Zones, population density, Qatar, 2020.
-13. On the Insert tab, click Text again.
-14. Click below the map.
-15. Type this line: Source: Qatar Census 2020, National Planning Council.
-16. In Contents, under the layer you coloured, click the heading that reads Population, Dens_2020, or Density_2020.
-17. Click that heading again so you can type.
-18. If you mapped Population, type people, or type total population. If you mapped density, type people per square kilometre.
-19. Press Enter.
-20. Click Save.
+4. Still on the **Insert** tab: click **Map Frame**.
+5. Choose the map (not **None**) — use the thumbnail with the current extent if shown.
+6. Click-drag a rectangle on the layout page to place the frame.
+
+![Insert tab: Map Frame dropdown with Default Extent, Map at current scale, and None](../site/public/slides/day-01/ui/insert-map-frame.png)
+
+7. Legend, North Arrow, and Scale Bar are also under Insert (Map Surrounds). Click **Legend**, then drag a rectangle on the page for the legend.
+8. On the Insert tab, click Text. If a small menu opens, click Straight Text.
+9. Click above the map.
+10. Type a title with Qatar and 2020 in it. For the blocks, type: Census blocks, population, Qatar, 2020. For the zones, type: Zones, population density, Qatar, 2020.
+11. On the Insert tab, click Text again.
+12. Click below the map.
+13. Type this line: Source: Qatar Census 2020, National Planning Council.
+14. In Contents, under the layer you coloured, click the heading that reads Population, Dens_2020, or Density_2020.
+15. Click that heading again so you can type.
+16. If you mapped Population, type people, or type total population. If you mapped density, type people per square kilometre.
+17. Press Enter.
+18. Click Save.
 
 ## Export the page
 
