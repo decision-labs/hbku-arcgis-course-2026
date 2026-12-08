@@ -370,7 +370,7 @@ It is a place on the Earth, and the facts about that place. Hardware, software, 
 
 # Census blocks
 
-- File: `census-blocks-2020.gpkg` (layer `blocks`)
+- File: `census-blocks-2020.shp` (also `day01.gdb` → `blocks`)
 - Finer layer for population count in the course pack.
 
 ^ Keep the file name visible. This folder does not currently have a dedicated blocks map image, so use the map as a geography cue while stressing that blocks are the finer census layer.
@@ -381,7 +381,7 @@ It is a place on the Earth, and the facts about that place. Hardware, software, 
 
 # Census zones
 
-- File: `census-zones-2020.gpkg` (layer `zones`)
+- File: `census-zones-2020.shp` (also `day01.gdb` → `zones`)
 - Larger reporting units for density, layouts, and joins.
 
 ^ This is the easier reporting layer to read on a map. It is the layer we open first in Lab A and the layer we join to tomorrow.
@@ -400,8 +400,8 @@ It is a place on the Earth, and the facts about that place. Hardware, software, 
 
 # Our data model
 
-- `census-zones-2020.gpkg` (layer `zones`) is the main layer for Day 1.
-- `census-blocks-2020.gpkg` (layer `blocks`) gives the finer population units.
+- `census-zones-2020.shp` is the main layer for Day 1 (optional `day01.gdb` → `zones`).
+- `census-blocks-2020.shp` gives the finer population units.
 - Join rule: blocks `ZONENO2020` → zones `ZONE_NO`.
 - Tomorrow's jobs CSV also joins on `ZONE_NO`.
 
@@ -414,8 +414,8 @@ It is a place on the Earth, and the facts about that place. Hardware, software, 
 ```text
 +----------------------------------+      ZONENO2020 -> ZONE_NO      +----------------------------------+
 | Census blocks                    | ------------------------------> | Census zones                     |
-| file: census-blocks-2020.gpkg    |                                 | file: census-zones-2020.gpkg    |
-| folder: Data\blocks              |                                 | folder: Data\zones              |
+| file: census-blocks-2020.shp     |                                 | file: census-zones-2020.shp     |
+| folder: Data\ (or Data\blocks)   |                                 | folder: Data\ (or Data\zones)   |
 | key: ZONENO2020                  |                                 | key: ZONE_NO                    |
 | field: Population                |                                 | main map layer                  |
 +----------------------------------+                                 +----------------------------------+
@@ -431,7 +431,7 @@ It is a place on the Earth, and the facts about that place. Hardware, software, 
                                                               | key: ZONE_NO                    |
                                                               +----------------------------------+
 
-Support: points.gpkg, roads.gpkg, output_hh.tif (GeoTIFF).
+Support: points.shp, Roads.shp, day01.gdb, output_hh.tif (GeoTIFF).
 ```
 
 ^ Read this as a simple zone-centered model, not a workflow chart. Keep zones in the center. Point left for blocks and say the key out loud: `ZONENO2020` to `ZONE_NO`. Point right for tomorrow's jobs CSV. Support layers stay in the one-line footnote because they are context, not the main join logic.
@@ -501,14 +501,13 @@ Source: ResearchGate figure after Jacques Leblanc (2008).
 
 # Common GIS data formats
 
-- Shapefile: older; field names truncated to 10 characters.
-- File geodatabase: Esri folder of layers.
-- GeoPackage: single-file vector store; works well in ArcGIS Pro.
-- GeoJSON: text; keeps longer field names (optional alternate in the pack).
+- Shapefile: primary in this course pack; field names truncated to 10 characters (`Dens_2020`).
+- File geodatabase: also in the pack (`Data\day01.gdb`) with full field names.
+- GeoPackage / GeoJSON: optional copies in the pack.
 - CSV / Excel: tables to join when a key matches.
-- GeoTIFF: raster imagery or surfaces.
+- GeoTIFF: raster imagery or surfaces (`output_hh.tif`).
 
-^ Your pack uses GeoPackage for vectors in ArcGIS Pro and a GeoTIFF for the DEM. Shapefile truncates field names and can break joins. Prefer GeoPackage for census zones in class.
+^ Shapefile is primary for Add Data. day01.gdb is also in the pack if you want full field names. ZONE_NO survives on the shapefile. Density_2020 becomes Dens_2020 on the shapefile. DEM stays GeoTIFF.
 
 ---
 

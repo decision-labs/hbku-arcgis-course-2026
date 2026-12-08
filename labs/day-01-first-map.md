@@ -9,7 +9,7 @@ Numbered Day 1 exercise steps are on the course site under **Day 1 → Exercise*
 3. Use the **Day 1 start pack** (datasets or full package). Do not open a solution `.aprx`.
 4. Add census blocks and zones. Leave Join, Calculate Field, and the Analysis tab alone for this exercise.
 5. Turn blocks and zones on and off in Contents.
-6. Open the attribute table. Find `Population` on the blocks (6,704 features) and `Density_2020` on the zones (91 zones).
+6. Open the attribute table. Find `Population` on the blocks (6,704 features) and `Dens_2020` on the zones shapefile (91 zones; FGDB/GPKG uses `Density_2020`).
 7. Colour one field with graduated colours. Darker means more.
 8. Make your own page with a title, a legend, and the source line, then export it.
 9. Done looks like a clear page you can share: Qatar, 2020, a legend in words, and the source line.
@@ -21,13 +21,15 @@ Numbered Day 1 exercise steps are on the course site under **Day 1 → Exercise*
 3. Open File Explorer and go to your `Day-01` folder.
 4. Read `START-HERE.txt` if it is present.
 5. Open ArcGIS Pro → create a **new blank** map project.
-6. Add these layers from `Data\` inside `Day-01` (GeoPackage — preferred in ArcGIS Pro):
-   - `Data\blocks\census-blocks-2020.gpkg` → layer `blocks`
-   - `Data\zones\census-zones-2020.gpkg` → layer `zones`
+6. Add these layers from `Data\` inside `Day-01` (**shapefile — primary**):
+   - `Data\blocks\census-blocks-2020.shp`
+   - `Data\zones\census-zones-2020.shp`
+
+Optional: Add Data → `Data\day01.gdb` → `blocks` / `zones` (full field names). Matching `.gpkg` / `.geojson` copies are optional.
 
 When the map draws, continue if Qatar looks like Qatar. Blocks and zones in this pack use Qatar National Grid, QND95 (EPSG:2932), metres.
 
-If you only downloaded **start datasets** (no `Day-01` folder), create a blank project and add `blocks/census-blocks-2020.gpkg` (layer `blocks`) and `zones/census-zones-2020.gpkg` (layer `zones`) from that download. Matching `.geojson` files are optional/alternate only.
+If you only downloaded **start datasets** (no `Day-01` folder), create a blank project and add `blocks/census-blocks-2020.shp` and `zones/census-zones-2020.shp` (or `day01.gdb` → `blocks` / `zones`).
 
 ## Turn layers on and off
 
@@ -49,22 +51,22 @@ Contents is the list of layers, usually on the left.
 5. Close the table.
 6. In Contents, right-click the zones layer.
 7. Click Attribute Table.
-8. Find `Density_2020` and `Area_SqKM` (full names — this pack uses GeoPackage, not shapefile).
+8. Find `Dens_2020` and `Area_SqKM` on the shapefile (`Density_2020` if you loaded `day01.gdb` / GeoPackage).
 9. Read the feature count. It is 91.
 10. Close the table.
 
-Blocks carry the count in `Population`. Zones carry `Density_2020` (people per square kilometre) and `Area_SqKM`. Join key later in the week: blocks `ZONENO2020` ↔ zones `ZONE_NO`.
+Blocks carry the count in `Population`. Zones carry density (`Dens_2020` / `Density_2020`, people per square kilometre) and `Area_SqKM`. Join key later in the week: blocks `ZONENO2020` ↔ zones `ZONE_NO`.
 
 ## Colour one field
 
-Choose one field. On the census blocks, use `Population`. On the zones, use `Density_2020`. Darker means more.
+Choose one field. On the census blocks, use `Population`. On the zones, use `Dens_2020` (shapefile) or `Density_2020` (FGDB). Darker means more.
 
 1. In Contents, right-click the layer that is turned on.
 2. Click Symbology.
 3. Click the Primary symbology dropdown.
 4. Click Graduated Colors.
 5. Click the Field dropdown.
-6. Click `Population` if the layer is the blocks. Click `Density_2020` if the layer is the zones.
+6. Click `Population` if the layer is the blocks. Click `Dens_2020` (or `Density_2020`) if the layer is the zones.
 7. Set Normalization to None.
 8. Open the Color scheme menu and click a ramp that runs from light to dark.
 9. Look at the map. If the dark colours sit on the small numbers, open the Color scheme menu again and click the reverse control at the bottom of that menu.
@@ -94,9 +96,9 @@ Do not rely on a finished layout from a solution project. Build a new page for y
 13. On the Insert tab, click Text again.
 14. Click below the map.
 15. Type this line: Source: Qatar Census 2020, National Planning Council.
-16. In Contents, under the layer you coloured, click the heading that reads Population or Density_2020.
+16. In Contents, under the layer you coloured, click the heading that reads Population, Dens_2020, or Density_2020.
 17. Click that heading again so you can type.
-18. If you mapped Population, type people, or type total population. If you mapped Density_2020, type people per square kilometre.
+18. If you mapped Population, type people, or type total population. If you mapped density, type people per square kilometre.
 19. Press Enter.
 20. Click Save.
 
@@ -113,7 +115,7 @@ If the page is still unfinished near 14:00, watch the export on the instructor s
 
 ## If you see a red exclamation mark
 
-A red exclamation mark means ArcGIS Pro lost the folder path. In ArcGIS Pro, browse to your unzipped `Day-01\Data\` folder and add the GeoPackage again. Do not open the solution package to “fix” paths.
+A red exclamation mark means ArcGIS Pro lost the folder path. In ArcGIS Pro, browse to your unzipped `Day-01\Data\` folder and add the shapefile (or `day01.gdb`) again. Do not open the solution package to “fix” paths.
 
 ## You are done when
 

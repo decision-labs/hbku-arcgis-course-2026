@@ -377,7 +377,7 @@ Full figure page for speaker notes: https://www.researchgate.net/figure/Surface-
 
 **You say:**
 
-Your pack uses GeoPackage for vectors in ArcGIS Pro and a GeoTIFF for the DEM. Shapefile truncates field names and can break joins. Prefer GeoPackage for census zones in class.
+Shapefile is primary (census-zones-2020.shp). day01.gdb is also in the pack with full field names. Shapefile truncates some names (Density_2020 → Dens_2020); ZONE_NO is kept. DEM stays GeoTIFF.
 
 **Visual:** ![right fit](day-01-v2/shapefile-arcmap.jpg)
 

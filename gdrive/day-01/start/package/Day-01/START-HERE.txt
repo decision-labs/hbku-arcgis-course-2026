@@ -4,15 +4,24 @@ Day 1 start package: no finished .aprx.
 2. Open ArcGIS Pro → New Map project (blank).
 3. Follow the numbered steps on the course site (Day 1 → Exercise).
 
-Data paths (inside Day-01) — prefer GeoPackage (.gpkg) in ArcGIS Pro:
+Data paths (inside Day-01) — primary format is shapefile:
 
-  Data\blocks\census-blocks-2020.gpkg   layer: blocks   population map lab
-  Data\zones\census-zones-2020.gpkg     layer: zones    zones + population map lab
-  Data\points\points.gpkg               layer: points   Exercise 5
-  Data\roads\roads.gpkg                 layer: roads    Exercise 5
-  Data\dem\output_hh.tif                (GeoTIFF raster; not replaced by GPKG)
+  Data\zones\census-zones-2020.shp
+  Data\blocks\census-blocks-2020.shp
+  Data\points\points.shp
+  Data\roads\Roads.shp
 
-Optional / alternate vector copies: matching .geojson files; roads also as Roads.shp.
+  Shapefile note: some field names truncate to 10 characters.
+    Zones: Density_2020 → Dens_2020, Total_Population → Tot_Pop; ZONE_NO is kept.
+    Blocks: Population and ZONENO2020 are unchanged.
 
-4. Afternoon population map: colour Population on blocks, or Density_2020 on zones. Export a layout PDF.
+  ALSO PRESENT: Data\day01.gdb (feature classes: zones, blocks, points, roads)
+    Full field names (Density_2020, Total_Population, …). Optional if you prefer FGDB.
+
+  Optional copies: matching .gpkg / .geojson under Data\zones, blocks, points; roads.gpkg.
+
+  Raster: Data\dem\output_hh.tif  (GeoTIFF)
+
+4. Afternoon population map: colour Population on blocks, or Dens_2020 on zones
+   (FGDB/GPKG zones: Density_2020). Export a layout PDF.
 5. Solved project Qatar_Spatial_Data_Integration.aprx is in the solution package only, not in this zip.

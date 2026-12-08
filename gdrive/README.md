@@ -17,5 +17,5 @@ Do not commit large binaries here. Keep READMEs and small manifests only; fill p
 
 - Share **start/datasets** and **start/package** with participants (view + download).  
 - Keep **solution/** restricted, or share after class.  
-- Prefer GeoPackage (`.gpkg`) for ArcGIS Pro vector Add Data; keep GeoJSON as optional/alternate. Avoid shapefile for census fields (names truncate).  
+- Day 1 vectors: **shapefile primary** for ArcGIS Pro Add Data; `day01.gdb` also ships (full field names). GeoPackage / GeoJSON optional. Note shapefile 10-char truncations (`Dens_2020`, etc.; `ZONE_NO` kept).  
 - Day 2 start Zone data must not include `POP_DENS` if participants derive density.

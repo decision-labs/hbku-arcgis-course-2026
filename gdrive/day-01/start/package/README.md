@@ -12,22 +12,26 @@ Site link key: `day01StartPackage`
 Day-01/
   START-HERE.txt
   Data/
-    zones/census-zones-2020.gpkg   (layer: zones; .geojson also present)
-    blocks/census-blocks-2020.gpkg (layer: blocks; .geojson also present)
-    points/points.gpkg             (layer: points; .geojson also present)
-    roads/roads.gpkg               (layer: roads; Roads.shp also present)
+    zones/census-zones-2020.shp   (+ sidecars; primary)
+    blocks/census-blocks-2020.shp
+    points/points.shp
+    roads/Roads.shp
+    day01.gdb                     (zones, blocks, points, roads — optional FGDB)
     dem/output_hh.tif
     dem/rasters_COP30.tar.gz
 ```
+
+Optional: matching `.gpkg` / `.geojson` under zones, blocks, points; `roads/roads.gpkg`.
 
 ## How to start
 
 1. Read `Day-01/START-HERE.txt`.
 2. Open ArcGIS Pro → create a **new blank** map project (no start `.aprx` ships here).
-3. Add Data → `Data\blocks\census-blocks-2020.gpkg` (layer `blocks`) and `Data\zones\census-zones-2020.gpkg` (layer `zones`).
+3. Add Data → `Data\zones\census-zones-2020.shp` and `Data\blocks\census-blocks-2020.shp`.
+   Optional: `Data\day01.gdb` → `zones` / `blocks` (full field names).
 4. Follow the Day 1 Exercise page / `labs/day-01-first-map.md`.
 
-Prefer **GeoPackage** in ArcGIS Pro. Matching GeoJSON files remain as optional/alternate copies. The DEM stays GeoTIFF (not in a GPKG).
+**Primary format: shapefile.** `day01.gdb` is also in the pack if you prefer File Geodatabase. GeoPackage / GeoJSON remain optional. The DEM stays GeoTIFF.
 
 ## Intentionally excluded
 
@@ -39,4 +43,6 @@ Those live under `gdrive/day-01/solution/`.
 
 ## CRS / fields
 
-Same inventory as [../datasets/README.md](../datasets/README.md). Zones and blocks: EPSG:2932. Colour fields: `Population` (blocks), `Density_2020` (zones). Join: `ZONENO2020` ↔ `ZONE_NO`.
+Same inventory as [../datasets/README.md](../datasets/README.md). Zones and blocks: EPSG:2932.
+Colour fields: `Population` (blocks); `Dens_2020` on shapefile zones (`Density_2020` in FGDB/GPKG).
+Join: `ZONENO2020` ↔ `ZONE_NO`.
