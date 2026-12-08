@@ -1,0 +1,12 @@
+{
+  "title": "Qatar Atlas zone boundaries 2020",
+  "classroom_file": "zone-2020.shp",
+  "classroom_count": 91,
+  "coordinate_system": "QND95 (EPSG:2932)",
+  "qatar_atlas_zone_zip": "https://gis.psa.gov.qa/QatarAtlas/Downloads/Zone.zip",
+  "notes": [
+    "Optional context layer for Day 3 healthcare buffer maps.",
+    "Same zone geometry used in Day 1–2 packs."
+  ],
+  "captured_at_utc": "2026-12-08T15:40:00+00:00"
+}
