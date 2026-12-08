@@ -1,8 +1,11 @@
+import { chatLabel, courseUrl, shortCourseUrl, teachingAssistantName } from './site';
+
 export type Slide = {
   id: string;
   title: string;
   body?: string[];
-  quote?: { text: string; attribution?: string };
+  pre?: string;
+  quote?: { text: string; attribution?: string; example?: string };
   image?: { src: string; alt: string; caption?: string };
   notes?: string[];
   /** Big title scale even when body/image would block auto-hero layout */
@@ -11,11 +14,11 @@ export type Slide = {
 
 /**
  * Day 1 participant deck.
- * Opening arc is locked; body follows pptx + Deckset v1/v2 after the gap pass
- * (notes/day-01-pptx-gap-pass.md). Exercise click-paths stay on the Exercise page.
+ * Coarse pacing: morning concepts → Lab A (Ex 1–6) → lunch → short map claims → Lab B.
+ * Exercise click-paths stay on the Exercise page.
  */
 export const day1Slides: Slide[] = [
-  // --- Opening arc ---
+  // --- Opening + day plan ---
   {
     id: 'title',
     title: 'Maps that answer a question',
@@ -29,40 +32,105 @@ export const day1Slides: Slide[] = [
       caption: 'Municipalities as a first look at geography in Qatar.',
     },
     notes: [
-      'Welcome. Hold the software for a moment. Lead with why place matters for policy.',
-      'This week: spatial evidence for a policy question, not a software tour.',
+      'Welcome. Hold Pro for the first concept block.',
+      'Today: morning concepts → Lab A → lunch → short concepts on projections, QND95, formats, layout, and count vs density → Lab B.',
     ],
   },
   {
-    id: 'with-without',
-    title: 'The same numbers, with and without geography',
+    id: 'start-here',
+    title: 'Start here',
     body: [
-      'Without geography: one national total, or a table of zones with no map.',
-      'With geography: those same zone numbers drawn on Qatar.',
-      'A table can be true and still hide where the pattern sits.',
+      `Course site: ${courseUrl}`,
+      `Short link: ${shortCourseUrl}`,
+      `Course chat: ${chatLabel}`,
+      `${teachingAssistantName} is available on the chat during the course.`,
     ],
+    image: {
+      src: 'slides/day-01/course-site-qr.png',
+      alt: 'QR code for the course site',
+      caption: 'Scan once and keep the course site open during class.',
+    },
+    notes: [
+      'Put this up early and let people scan it before the first lab.',
+      'Mention the short link and say Hassan is available on the course chat.',
+    ],
+  },
+  {
+    id: 'instructor',
+    title: 'Your instructor',
+    body: [
+      'Eng. Shoaib Burq',
+      'CTO, Decision Labs',
+      'Geospatial software engineer',
+      'Creator of Geobase',
+      'University of Melbourne, Geomatic Engineering',
+    ],
+    notes: [
+      'Short bio only. Shoaib is CTO at Decision Labs and creator of Geobase.',
+      'On the Maven page, he is described as a geospatial software engineer with 15+ years building production geospatial systems, including open-source PostGIS tooling and humanitarian mapping.',
+      'Keep the framing simple: this workshop is about using spatial evidence to answer policy questions clearly.',
+    ],
+  },
+  {
+    id: 'day-flow',
+    title: 'Today’s flow',
+    emphasis: 'title',
+    body: [
+      '1. Morning concepts: why place, laws, GIS, Pro, geometry',
+      '2. Lab A: open Pro, add layers, read the table (Exercises 1–6)',
+      '3. Lunch',
+      '4. Short concepts: QND95, layout, count vs density',
+      '5. Lab B: one population map and a page you can export',
+    ],
+    notes: [
+      'Say the shape of the day. We start with the morning concept block, then open Pro together for Lab A before lunch.',
+      'After lunch, a short concept block on projections, QND95, formats, layout, and count vs density leads into the deliverable map.',
+      'Steps live on the Exercise page.',
+    ],
+  },
+  {
+    id: 'numbers-table',
+    title: 'The numbers as a table',
+    body: ['Sample rows from the zone layer.'],
+    image: {
+      src: 'slides/day-01/zone-table-sample.svg',
+      alt: 'Sample rows from the Qatar zone attribute table',
+      caption:
+        'Sample rows from the Qatar Census 2020 zone layer: ZONE_NO, population, area, density.',
+    },
+    notes: [
+      'This is the same kind of information we will map later: zone code, total population, area, density.',
+      'These are real fields from the Qatar Census 2020 zone layer, shown as a small sample.',
+      'You can read each row clearly, but you still cannot see where the zones sit relative to each other.',
+    ],
+  },
+  {
+    id: 'numbers-map',
+    title: 'The numbers on a map',
+    body: ['Pattern appears immediately.'],
     image: {
       src: 'slides/day-01/population-density.jpeg',
       alt: 'Population density of Qatar by zone, 2020',
       caption: 'People per km² by zone, 2020. Source: Qatar Census 2020.',
     },
     notes: [
-      'Do not invent a national figure. Point at the map pattern.',
-      'Ask: what would you miss if you only saw a spreadsheet of zone totals?',
+      'Now put those values back onto geography. The units are still people per square kilometre, but the question changes.',
+      'Your eye starts to see concentration, contrast, and adjacency.',
+      'That is the jump from rows to spatial evidence.',
     ],
   },
   {
     id: 'cannot-answer',
     title: 'What you cannot answer without geography',
     body: [
-      'Where density clusters inside the country.',
+      'Where do jobs cluster inside the country.',
       'Which zones sit next to which.',
       'Who lives within a 15-minute drive of a clinic.',
       'Whether my chances of having my bike stolen are influenced by where I live.',
     ],
     notes: [
       'These need location, distance, or unevenness across space.',
-      'Read the list slowly. Each bullet is a reason GIS belongs in a policy toolkit.',
+      'Read the list slowly.',
     ],
   },
   {
@@ -79,9 +147,8 @@ export const day1Slides: Slide[] = [
         'Clients (red), employees (green), population (gray). Source: Spatial Nexus.',
     },
     notes: [
-      'Habits of mind, not software features. Walk the bullets, then the map.',
-      'Switzerland example: see overlap and clustering of clients, staff, and population centers. Not our Qatar case.',
-      'Project: https://spatialnexus.org/projects/client-workforce-distribution-mapping-using-gis-switzerland/',
+      'Habits of mind, not software features.',
+      'Switzerland example is not our Qatar case.',
     ],
   },
   {
@@ -90,8 +157,7 @@ export const day1Slides: Slide[] = [
     emphasis: 'title',
     body: ['First: nearness. Second: unevenness. Third: dependence.'],
     notes: [
-      'Bridge only. Do not teach the laws here.',
-      'Next three slides: First Law (Tobler), Second Law (heterogeneity), Third Law (dependence).',
+      'Bridge only. Next three slides take each law.',
     ],
   },
   {
@@ -104,7 +170,7 @@ export const day1Slides: Slide[] = [
     },
     notes: [
       'Neighbouring places tend to look more alike than places far apart.',
-      'Nearness itself is a research variable: services, exposure, and spillover.',
+      'Nearness itself is a research variable.',
     ],
   },
   {
@@ -112,7 +178,9 @@ export const day1Slides: Slide[] = [
     title: 'Second Law of Geography',
     emphasis: 'title',
     quote: {
-      text: 'Places differ. Spatial heterogeneity.',
+      text: 'Places differ, so a pattern that fits one part of Qatar may fail elsewhere.',
+      example:
+        'Example: housing pressure can be high in central Doha and much lower in outer zones.',
     },
     image: {
       src: 'slides/day-01/population-density.jpeg',
@@ -120,9 +188,9 @@ export const day1Slides: Slide[] = [
       caption: 'Unevenness across space. Source: Qatar Census 2020.',
     },
     notes: [
-      'Second Law. Spatial heterogeneity (Goodchild).',
-      'Point at dark and pale zones: one national story would erase that contrast.',
-      'A pattern that fits central Doha may fail elsewhere.',
+      'Say it plainly, then give the example.',
+      'Point at dark and pale zones.',
+      'Housing pressure can be high in central Doha and much lower in outer zones.',
     ],
   },
   {
@@ -130,14 +198,14 @@ export const day1Slides: Slide[] = [
     title: 'Third Law of Geography',
     emphasis: 'title',
     quote: {
-      text: 'Spatial dependence. Nearby observations are not independent.',
+      text: 'Nearby zones often share conditions, so observations close together are not independent.',
+      example:
+        'Example: a zone with high housing pressure often sits beside zones with high housing pressure too.',
     },
     notes: [
-      'Third Law in plain English. No Moran’s I in this workshop.',
-      'A table can treat each row as a separate draw. Space does not.',
-      'Neighbouring zones tend to share conditions.',
-      'Put a map next to the table and ask whether the pattern clusters.',
-      'Policy angle: treating zones as isolated can misstate risk or need.',
+      'Say it plainly, then give the example.',
+      "If one zone has high housing pressure, nearby zones may too.",
+      "We skip Moran's I in this workshop.",
     ],
   },
   {
@@ -152,25 +220,24 @@ export const day1Slides: Slide[] = [
         'Source: Blas Benito, spatialRF talk (https://blasbenito.github.io/spatialRF_talk/).',
     },
     notes: [
-      'Visual follow-up to the Third Law. Left: neighbours resemble each other (positive autocorrelation). Right: values look random in space.',
-      'We are not teaching Moran’s I. The label is on the figure; the takeaway is the map pattern.',
-      'On a Qatar zone map, ask whether high density sits beside high density.',
-      'If need clusters spatially, row-by-row tables and national averages miss the story.',
+      'Visual follow-up to the Third Law. Skip the statistic labels.',
+      'Ask whether high density sits beside high density on a Qatar zone map.',
     ],
   },
   {
     id: 'laws-reflection',
     title: 'Five minutes with the laws',
     body: [
-      'Write it down.',
-      'Five minutes. For each law, one example from your work or life.',
+      'Write it down. Five minutes. One example per law from your work or life.',
+      'To spark ideas (write your own):',
+      '1. Nearness: house prices usually look like the houses next door.',
+      '2. Places differ: conclusions based on density in Doha may fail in a northern town like Al Khor.',
+      '3. Dependence: high-crime neighbourhoods often sit next to other high-crime neighbourhoods.',
       'Optional: share one example with the room.',
     ],
     notes: [
-      'Cue First, Second, and Third Law from the prior slides.',
-      'Five minutes of silent writing. For each law, an application from real life, research, or policy work.',
-      'Then ask if anyone wants to share. Volunteers only. Do not put people on the spot.',
-      'Take one or two shares if offered, then move on.',
+      'Silent writing. These prompts are there to spark ideas, not to copy.',
+      'Volunteers only for share.',
     ],
   },
   {
@@ -181,8 +248,7 @@ export const day1Slides: Slide[] = [
       'Neighbourhood. Adjacency. Exposure.',
     ],
     notes: [
-      'Tuesday: pattern across zones. Wednesday: layout and source note. Thursday: distance / buffer.',
-      'Tell them these words will keep coming back all week.',
+      'These words come back all week.',
     ],
   },
   {
@@ -194,7 +260,6 @@ export const day1Slides: Slide[] = [
       'Comparable places: Which zones are alike enough that a comparison is fair?',
     ],
     notes: [
-      'Pptx “Geographic principle” / v2 “Three working ideas”. After the three law slides.',
       'Translate each idea into a question a ministry memo could ask.',
     ],
   },
@@ -213,8 +278,7 @@ export const day1Slides: Slide[] = [
       caption: 'Example change map (external student project). Our census pack is separate.',
     },
     notes: [
-      'From pptx / v2. Do not quote class breaks from memory.',
-      'Caption says this figure is an external example. Our census pack is separate.',
+      'Do not quote class breaks from memory. Caption says external example.',
     ],
   },
   {
@@ -229,7 +293,6 @@ export const day1Slides: Slide[] = [
     ],
     notes: [
       'Name the method before opening a tool.',
-      'Later days deepen buffers and overlays; today is the map of the idea.',
     ],
   },
   {
@@ -240,22 +303,20 @@ export const day1Slides: Slide[] = [
       'Worked example: Qatar census zones, where people lived in 2020, and whether that pattern is uneven across space.',
     ],
     notes: [
-      'Bridge into the week spine. Software clicks stay on the Exercise page.',
-      'Invite one spoken hypothesis from the room if time allows.',
+      'Software clicks stay on the Exercise page.',
     ],
   },
 
-  // --- What GIS is ---
+  // --- GIS + Pro + geometry (still morning concepts) ---
   {
     id: 'what-is-gis',
     title: 'What is GIS?',
     body: [
       'A Geographic Information System collects, stores, manages, analyses, visualises, and communicates data linked to location.',
-      'It is a place on the Earth, and the facts about that place.',
+      'It is a place on the Earth, and the facts about that place. Hardware, software, data, people, and methods all count.',
     ],
     notes: [
-      'Pptx definition slide. Keep plain English.',
-      'Emphasise: location plus facts about that place.',
+      'Location plus facts. People and methods matter as much as software.',
     ],
   },
   {
@@ -272,28 +333,7 @@ export const day1Slides: Slide[] = [
       caption: 'Outline = place. Table = facts.',
     },
     notes: [
-      'Zone 76 example on the figure; population cell may be blank on that demo graphic.',
-      'Trace outline → table → “what is near this zone?”',
-    ],
-  },
-  {
-    id: 'five-parts',
-    title: 'Five parts of a GIS',
-    body: [
-      'Hardware: the computer running ArcGIS Pro.',
-      'Software: ArcGIS Pro.',
-      'Data: boundaries and the statistics joined to them.',
-      'People: analysts, planners, policymakers.',
-      'Methods: density mapping, service-access analysis.',
-    ],
-    image: {
-      src: 'slides/day-01-v2/what-is-gis.png',
-      alt: 'Five components of GIS diagram',
-      caption: 'Hardware, software, data, people, methods.',
-    },
-    notes: [
-      'Pptx components table / v2 five-parts slide.',
-      'Stress people and methods. GIS is not only software.',
+      'Trace outline → table → what is near this zone?',
     ],
   },
   {
@@ -305,8 +345,7 @@ export const day1Slides: Slide[] = [
       'This week: add a layer, read its table, colour the map, make a layout.',
     ],
     notes: [
-      'Pro is specific; map habits are portable. Do not tour every platform.',
-      'Scope for the week: layer, table, colour, layout.',
+      'Pro is specific; map habits are portable.',
     ],
   },
   {
@@ -324,8 +363,7 @@ export const day1Slides: Slide[] = [
       caption: 'Tutorial map in the screenshot; panes are the same for Qatar.',
     },
     notes: [
-      'Point at each pane. Full launch steps are on the Exercise page.',
-      'Screenshot may show a tutorial map. Panes match Qatar work.',
+      'Point at each pane. Launch steps are on the Exercise page.',
     ],
   },
   {
@@ -338,19 +376,16 @@ export const day1Slides: Slide[] = [
       'Geoprocessing: analysis tools (same side of the window as Catalog).',
     ],
     notes: [
-      'Save the project; data files stay in folders beside it.',
-      'No click-by-click here. Send them to the Exercise page for launch steps.',
+      'Lab A starts after the geometry block.',
     ],
   },
-
-  // --- Spatial data ---
   {
     id: 'where-and-what',
     title: 'Where, and what',
     body: [
       'Spatial data: location and shape.',
       'Attribute data: description: population, housing, employment, name, area, density.',
-      'A census zone is the polygon; the table holds the zone number and municipality.',
+      'A census zone is the polygon; the table holds the zone number and related fields.',
     ],
     image: {
       src: 'slides/day-01-v2/census-zones-attribute-table.png',
@@ -358,8 +393,7 @@ export const day1Slides: Slide[] = [
       caption: 'Click a row, the polygon highlights, and the other way round.',
     },
     notes: [
-      'Pptx / v2: ZONE_NO and municipality fields.',
-      'Click a row ↔ the polygon highlights. That link is the core of thematic mapping.',
+      'They will do this in Lab A.',
     ],
   },
   {
@@ -375,8 +409,7 @@ export const day1Slides: Slide[] = [
       alt: 'Point, line, and polygon geometry examples',
     },
     notes: [
-      'Pptx geometry slide.',
-      'Match each type to a Qatar example they will see in the pack.',
+      'Lab A loads all three.',
     ],
   },
   {
@@ -393,8 +426,7 @@ export const day1Slides: Slide[] = [
       caption: 'Source: Qatar Atlas.',
     },
     notes: [
-      'Population lives on areas in this course, not on facility points.',
-      'Day 5 optional extension may reuse facilities with buffers.',
+      'Population lives on areas in this course.',
     ],
   },
   {
@@ -402,7 +434,7 @@ export const day1Slides: Slide[] = [
     title: 'Lines: roads',
     body: [
       'A line layer stores routes and networks.',
-      'Distance along a road is not the same as a straight-line buffer. We note that on Day 3.',
+      'Distance along a road differs from a straight-line buffer. We come back to that later in the week.',
     ],
     image: {
       src: 'slides/day-01-v2/roads-qatar.png',
@@ -410,8 +442,7 @@ export const day1Slides: Slide[] = [
       caption: 'OpenStreetMap roads. Source: OSM; Qatar Atlas boundaries.',
     },
     notes: [
-      'Preview only: road distance vs straight-line buffer comes later.',
-      'Do not run network analysis today.',
+      'No network analysis today. Roads appear in Lab A.',
     ],
   },
   {
@@ -423,7 +454,6 @@ export const day1Slides: Slide[] = [
       'Best when boundaries and exact locations matter.',
     ],
     notes: [
-      'Pptx vector model slide.',
       'Census zones are the main vector layers this week.',
     ],
   },
@@ -436,13 +466,12 @@ export const day1Slides: Slide[] = [
       'Best for continuous surfaces and imagery.',
     ],
     image: {
-      src: 'slides/day-01/raster-grid.png',
-      alt: 'Raster grid counting education facilities',
-      caption: '10 km cells counting education facilities. Source: Qatar Atlas.',
+      src: 'slides/day-01/raster-satellite-imagery-explainer.jpg',
+      alt: 'Raster data model explainer showing pixels, cell values, and a terrain surface',
+      caption: 'Raster data model explainer from the original Day 1 workshop deck.',
     },
     notes: [
-      'Exercises 6 and 10 use the COP30 DEM in the start pack: Data\\dem\\output_hh.tif.',
-      'Today: know what a raster is; do not dig into Image Analyst.',
+      'Exercise 6 opens Data\\dem\\output_hh.tif.',
     ],
   },
   {
@@ -459,8 +488,7 @@ export const day1Slides: Slide[] = [
       caption: 'A satellite image is a raster. Source: ESA.',
     },
     notes: [
-      'Satellite image = raster example. Zones for census work = vector.',
-      'One-line takeaway: match the data model to the question.',
+      'Zones = vector. Satellite = raster.',
     ],
   },
   {
@@ -477,8 +505,42 @@ export const day1Slides: Slide[] = [
       caption: 'Zone 76. Source: Qatar Atlas Zone2020.',
     },
     notes: [
-      'This is the thematic-map idea in one sentence.',
-      'Garbage in the field → misleading colour on the page.',
+      'Lab B uses this on population or density.',
+    ],
+  },
+  {
+    id: 'census-blocks-file',
+    title: 'Census blocks',
+    body: [
+      'File: `census-blocks-2020.geojson`',
+      'Finer layer for population count in the course pack.',
+    ],
+    image: {
+      src: 'slides/day-01/population-distribution-by-zone-2020.jpg',
+      alt: 'Population distribution map used here as a geography cue for the census blocks file',
+      caption:
+        'No dedicated blocks preview image is currently in this folder; keep the file name visible and stress that blocks are the finer census layer.',
+    },
+    notes: [
+      'Keep the file name visible.',
+      'This folder does not currently have a dedicated blocks map image, so use the map as a geography cue while stressing that blocks are the finer census layer.',
+    ],
+  },
+  {
+    id: 'census-zones-file',
+    title: 'Census zones',
+    body: [
+      'File: `census-zones-2020.geojson`',
+      'Larger reporting units for density, layouts, and joins.',
+    ],
+    image: {
+      src: 'slides/day-01/population-density-by-zone-2020.jpg',
+      alt: 'Population density by zone in Qatar',
+      caption: 'Zones are the main reporting layer for maps and joins in the course.',
+    },
+    notes: [
+      'This is the easier reporting layer to read on a map.',
+      'It is the layer we open first in Lab A and the layer we join to tomorrow.',
     ],
   },
   {
@@ -490,10 +552,76 @@ export const day1Slides: Slide[] = [
       'Zones are larger units. Density and area live there in many packs.',
     ],
     notes: [
-      'Start packs should not pre-solve fields participants must derive (see Day 2 POP_DENS feedback).',
-      'Say which layer they open in today’s lab so they are not lost in Catalog.',
+      'Lab A opens zones first. Lab B: say which layer to colour.',
     ],
   },
+  {
+    id: 'data-model',
+    title: 'Our data model',
+    body: [
+      '`census-zones-2020.geojson` is the main layer for Day 1.',
+      '`census-blocks-2020.geojson` gives the finer population units.',
+      'Join rule: blocks `ZONENO2020` → zones `ZONE_NO`.',
+      "Tomorrow's jobs CSV also joins on `ZONE_NO`.",
+    ],
+    notes: [
+      'Keep this slide lean: two file roles and one join rule.',
+      'Name the blocks-to-zones key out loud: `ZONENO2020` to `ZONE_NO`.',
+      "Preview tomorrow's jobs CSV on the same zone code. Do not join on names.",
+    ],
+  },
+  {
+    id: 'data-model-diagram',
+    title: 'Data model',
+    pre: `+----------------------------------+      ZONENO2020 -> ZONE_NO      +----------------------------------+
+| Census blocks                    | ------------------------------> | Census zones                     |
+| file: census-blocks-2020.geojson |                                 | file: census-zones-2020.geojson |
+| folder: Data\\blocks             |                                 | folder: Data\\zones             |
+| key: ZONENO2020                  |                                 | key: ZONE_NO                    |
+| field: Population                |                                 | main map layer                  |
++----------------------------------+                                 +----------------------------------+
+                                                                           ^
+                                                                           |
+                                                                           | join on ZONE_NO
+                                                                           |
+                                                              +----------------------------------+
+                                                              | Jobs CSV (Day 2)                |
+                                                              | file: jobs-by-zone-2020.csv     |
+                                                              | folder: Data\\tables            |
+                                                              | one row per zone                |
+                                                              | key: ZONE_NO                    |
+                                                              +----------------------------------+
+
+Support: points.geojson, Roads.shp, output_hh.tif.`,
+    notes: [
+      'Read this as a simple zone-centered model, not a workflow chart.',
+      "Keep zones in the center. Point left for blocks and right for tomorrow's jobs CSV.",
+      'Support layers stay in the one-line footnote because they are context, not the main join logic.',
+    ],
+  },
+
+  // --- Lab A ---
+  {
+    id: 'lab-a',
+    title: 'Lab A — your turn',
+    emphasis: 'title',
+    body: [
+      'Open the Day 1 Exercise page. Do Exercises 1–6.',
+      '1. New project and the Pro window',
+      '2. Navigate Qatar on a basemap',
+      '3. Add census zones',
+      '4. Open the attribute table',
+      '5. Add points and roads',
+      '6. Add the DEM raster',
+      'About one hour. Then lunch.',
+    ],
+    notes: [
+      'Send them to /day-1/exercise/. Walk the room.',
+      'Stop for lunch. Short concepts resume before Lab B.',
+    ],
+  },
+
+  // --- After lunch: map claims ---
   {
     id: 'projections-change-shape',
     title: 'Projections change shape',
@@ -509,44 +637,47 @@ export const day1Slides: Slide[] = [
         'Source: Elements of map projection with applications to map and chart construction (1921). Via FlowingData: https://flowingdata.com/2014/01/13/map-projections-illustrated-with-a-face/',
     },
     notes: [
-      'One beat only: projections distort. The face makes it obvious without equations.',
-      'Source: Elements of map projection with applications to map and chart construction (1921). Via FlowingData: https://flowingdata.com/2014/01/13/map-projections-illustrated-with-a-face/',
-      'Bridge to the next slide: for buffers and metres in Qatar, we use QND95.',
+      'Welcome back. Short concept block before Lab B.',
+      'Bridge to QND95.',
     ],
   },
   {
-    id: 'qnd95',
-    title: 'Qatar National Grid (QND95)',
+    id: 'geographic-coordinates',
+    title: 'Geographic coordinates',
     body: [
-      'Distance on QND95 is in metres.',
-      'A 5 km buffer is 5,000 metres on this grid.',
-      'Latitude-longitude files use a different system. Pro can draw both.',
+      'Latitude and longitude locate places with angular values in degrees.',
+      'They are good for global reference and sharing locations.',
+      'Degrees are not the same as local ground distance.',
     ],
     image: {
-      src: 'slides/day-01/qnd95-metres-grid.png',
-      alt: 'Geographic lat-long in degrees compared with QND95 eastings and northings in metres on Qatar census zones',
+      src: 'slides/day-01/geographic-coordinate-system.jpg',
+      alt: 'Illustration of a geographic coordinate system with latitude and longitude on a globe',
       caption:
-        'Census zones on QND95 (EPSG:2932). Metres on this grid. Source: Qatar Census 2020 zone boundaries (course pack).',
+        'Source: Kalmix, "Beyond WGS84: Geographic Coordinate Systems".',
     },
     notes: [
-      'Metres matter when they build buffers later in the week.',
-      'Point at the right panel: eastings and northings, not degrees.',
-      'Do not teach projection math. Just name QND95 and metres.',
+      'Use this image first to ground latitude and longitude as degrees, not metres.',
+      'Keep it simple: geographic coordinates are good for locating places, but not for expressing local distance directly.',
+      'Full source: https://www.kalmixtech.com/blogs/blog/beyond-wgs84-geographic-coordinate-systems',
     ],
   },
-
-  // --- Attributes, formats, scale, integration ---
   {
-    id: 'attributes',
-    title: 'Attribute data and tables',
+    id: 'qnd95-local-metres',
+    title: 'QND95 / local metres',
     body: [
-      'Each spatial feature links to a record in a table.',
-      'Columns are fields: ZONE_NO, municipality name, population, density.',
-      'Select a row ↔ select the shape on the map.',
+      'QND95 is the local projected grid used in this course.',
+      'Its units are metres, so distance and buffers behave the way we expect.',
+      'A 5 km buffer is 5,000 metres on QND95.',
     ],
+    image: {
+      src: 'slides/day-01/qatar-surface-map-qnd-context.jpg',
+      alt: 'Surface geological map of Qatar with projected grid lines',
+      caption: 'Source: ResearchGate figure after Jacques Leblanc (2008).',
+    },
     notes: [
-      'Pptx attribute slide / Exercise 4 idea without click-by-click.',
-      'Select row ↔ select shape. That is how they check a join later.',
+      'Now move from degrees to the Qatar working grid.',
+      'Point to the grid and say this is why local projected systems matter for a practical class: when we buffer, measure, or compare distance, the map units are metres.',
+      'Full figure page: https://www.researchgate.net/figure/Surface-geological-map-of-Qatar-Centre-for-GIS-Unofficial-southern-border-See-legend_fig1_280042253',
     ],
   },
   {
@@ -555,7 +686,7 @@ export const day1Slides: Slide[] = [
     body: [
       'Shapefile: older; field names truncated to 10 characters.',
       'File geodatabase: Esri folder of layers.',
-      'GeoJSON: text; keeps longer field names; good for exchange.',
+      'GeoJSON: text; keeps longer field names.',
       'CSV / Excel: tables to join when a key matches.',
       'GeoTIFF: raster imagery or surfaces.',
     ],
@@ -565,75 +696,20 @@ export const day1Slides: Slide[] = [
       caption: 'Shapefiles are common, and they chop long field names.',
     },
     notes: [
-      'Tie to Day 1/2 feedback: prefer GeoJSON or GDB for census zones.',
-      'Warn once about shapefile 10-character field names. It bites joins.',
+      'Pack uses GeoJSON for zones and GeoTIFF for the DEM.',
     ],
   },
   {
-    id: 'join-table',
-    title: 'A table that can join',
+    id: 'later-this-week',
+    title: 'Later this week',
     body: [
-      'A CSV of indicators joins to zones when the key matches (for example ZONE_NO).',
-      'Wrong key → empty joins or duplicated rows.',
-      'Check the key in both tables before you colour the map.',
-    ],
-    image: {
-      src: 'slides/day-01-v2/csv-attribute-table.jpg',
-      alt: 'Example attribute table for a join',
-      caption: 'Keys must match type and values.',
-    },
-    notes: [
-      'Preview of Day 2. Keys must match type and values (ZONE_NO).',
-      'Do not run the full join workflow on this slide.',
-    ],
-  },
-  {
-    id: 'spatial-join',
-    title: 'Spatial join',
-    body: [
-      'Join by location, not only by matching keys.',
-      'Which zone contains this point? Which facilities fall inside this area?',
-    ],
-    image: {
-      src: 'slides/day-01/spatial-join-basic-idea.png',
-      alt: 'Diagram of points assigned to polygons through a spatial join',
-      caption:
-        'Source: Python for Geospatial Data Analysis (https://pythongis.org/part2/chapter-06/nb/06-spatial-join.html).',
-    },
-    notes: [
-      'Contrast with the prior slide: keys vs where features sit on the map.',
-      'Day 4 goes deeper. Today name the idea only.',
-    ],
-  },
-  {
-    id: 'scale-extent',
-    title: 'Scale, resolution, and extent',
-    body: [
-      'Scale: how much detail the map shows.',
-      'Resolution: cell size for rasters; how fine the grid is.',
-      'Extent: the geographic window you are looking at.',
-      'These change what a layer can support and how far you should push a claim.',
+      'Join a table when the key matches (for example ZONE_NO).',
+      'Spatial join: match by location, not only by key.',
+      'Watch CRS, keys, and dates before you treat two layers as comparable.',
+      'Scale and resolution change how far you should push a claim.',
     ],
     notes: [
-      'Pptx / v2 scale slide.',
-      'Policy so what: do not overclaim from a coarse grid or a zoomed-in window.',
-    ],
-  },
-  {
-    id: 'integration',
-    title: 'Spatial data integration',
-    body: [
-      'Combine layers from different sources: boundaries, tables, facilities, imagery.',
-      'Watch CRS, keys, and dates before you treat them as one answer.',
-      'A policy map is the readable product: title, legend in words, year, source.',
-    ],
-    image: {
-      src: 'slides/day-01-v2/spatial-data-integration.png',
-      alt: 'Diagram of combining spatial datasets',
-    },
-    notes: [
-      'Pptx Exercise 10 theme: DEM swap is open feedback.',
-      'Keep light: CRS, keys, dates before one combined answer.',
+      'Preview only. Tomorrow we join. Name the traps today.',
     ],
   },
   {
@@ -646,8 +722,7 @@ export const day1Slides: Slide[] = [
       'Source: Qatar Census 2020, National Planning Council',
     ],
     notes: [
-      'Today’s deliverable checklist. Cite the census on every layout.',
-      'Legend in words, not only a colour bar.',
+      'Lab B deliverable checklist.',
     ],
   },
   {
@@ -664,21 +739,35 @@ export const day1Slides: Slide[] = [
       caption: 'Compare with the density map on the opening slides.',
     },
     notes: [
-      'Flip mentally to the density map from the opening. Same country, different story.',
-      'Day 3 goes deeper on rates vs counts and classification.',
+      'Same country, two readings. Day 3 goes deeper on rates vs counts.',
+    ],
+  },
+
+  // --- Lab B + close ---
+  {
+    id: 'lab-b',
+    title: 'Lab B — your turn',
+    emphasis: 'title',
+    body: [
+      'Exercise page: Afternoon lab: one population map.',
+      'Colour population on blocks, or density on zones',
+      'New layout: title, legend in words, year, source',
+      'Export PDF',
+      'Done when the page is clear and ready to share.',
+    ],
+    notes: [
+      'Send them to the afternoon lab section. Stretch: Exercises 9–10.',
     ],
   },
   {
-    id: 'exercise-pointer',
-    title: 'Hands-on today',
+    id: 'close',
+    title: 'Close',
     body: [
-      'Exercise page: open the Day 1 start pack, colour population or density, export a page.',
-      'Data page: Google Drive links for datasets and the full package.',
-      'Feature-service demo: add a layer from a URL when that link is live.',
+      'Today: why place matters, open Pro, one Qatar population page',
+      'Tomorrow: join a table to zones and map one clean indicator',
     ],
     notes: [
-      'Do not paste Exercise 1–10 click walls here. Send them to /day-1/exercise/.',
-      'End of concepts: open the Exercise page and start the lab.',
+      'One-breath recap. Pack up when the PDF is saved.',
     ],
   },
 ];

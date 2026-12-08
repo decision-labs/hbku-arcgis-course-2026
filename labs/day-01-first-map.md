@@ -1,18 +1,18 @@
 # Tuesday: one population map
 
-Numbered Day 1 exercise steps (Exercises 1–10) are on the course site under **Day 1 → Exercise**. This file is the afternoon population-map lab only.
+Numbered Day 1 exercise steps are on the course site under **Day 1 → Exercise**. This file is **Lab B** (population map) only. Lab A is Exercises 1–6 before lunch.
 
 ## Plan
 
 1. Goal: one map of where people live in Qatar in 2020, readable by someone who missed the class.
-2. Time: about 75 minutes after the break, 12:55–14:10.
+2. Time: after the short afternoon concepts block (Lab B on the slides).
 3. Use the **Day 1 start pack** (datasets or full package). Do not open a solution `.aprx`.
 4. Add census blocks and zones. Leave Join, Calculate Field, and the Analysis tab alone for this exercise.
 5. Turn blocks and zones on and off in Contents.
 6. Open the attribute table. Find `Population` on the blocks (6,704 features) and `Density_2020` on the zones (91 zones).
 7. Colour one field with graduated colours. Darker means more.
 8. Make your own page with a title, a legend, and the source line, then export it.
-9. Done looks like a page a stranger can read: Qatar, 2020, a legend in words, and the source line.
+9. Done looks like a clear page you can share: Qatar, 2020, a legend in words, and the source line.
 
 ## Open the data
 
@@ -117,7 +117,7 @@ A red exclamation mark means Pro lost the folder path. In Pro, browse to your un
 
 ## You are done when
 
-A stranger can read the page.
+The page is clear and ready to share.
 
 - The place is Qatar.
 - The year is 2020.

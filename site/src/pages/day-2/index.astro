@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DriveLink from '../../components/DriveLink.astro';
 import links from '../../data/drive-links.json';
+import { chatLabel, chatUrl, courseUrl, shortCourseUrl, teachingAssistantName } from '../../data/site';
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -34,6 +35,24 @@ const base = import.meta.env.BASE_URL;
       <a href={`${base}day-2/exercise/`}>Exercise</a>
       <a href={`${base}day-2/data/`}>Data</a>
     </nav>
+
+    <section class="start-card" aria-labelledby="day-2-start-here">
+      <div>
+        <h2 id="day-2-start-here">Start here</h2>
+        <p>Use the course site to move between slides, exercise, and data.</p>
+        <p class="meta"><a href={courseUrl}>{courseUrl}</a></p>
+        <p class="meta">Short link: <a href={shortCourseUrl}>{shortCourseUrl}</a></p>
+        <p class="meta">
+          Need help? {teachingAssistantName} is available on the course{' '}
+          <a href={chatUrl} target="_blank" rel="noopener noreferrer">{chatLabel}</a>.
+        </p>
+      </div>
+      <img
+        class="qr-code"
+        src={`${base}slides/day-01/course-site-qr.png`}
+        alt="QR code for the course site"
+      />
+    </section>
 
     <h2>Start downloads</h2>
     <p>

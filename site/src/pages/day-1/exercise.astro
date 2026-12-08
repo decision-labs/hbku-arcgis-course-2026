@@ -18,6 +18,12 @@ const base = import.meta.env.BASE_URL;
     </p>
 
     <div class="stub-note">
+      <strong>Today’s flow.</strong> Morning concepts, then <strong>Lab A</strong> (Exercises 1–6).
+      After lunch, short concepts, then <strong>Lab B</strong> (one population map).
+      Follow the slide that says Lab A or Lab B. Exercises 9–10 are stretch if you finish early.
+    </div>
+
+    <div class="stub-note">
       <strong>Data first.</strong> Use the Day 1 <strong>start</strong> package, not the solution package.
       There is no starter <code>.aprx</code> in the start pack. Create a blank map project and browse to your unzipped <code>Day-01</code> folder.
     </div>
@@ -25,18 +31,111 @@ const base = import.meta.env.BASE_URL;
     <nav aria-label="Exercise list">
       <p class="label">On this page</p>
       <ol class="exercise-toc">
+        <li><a href="#laws-cheatsheet">Laws of geography cheat sheet</a></li>
+        <li><a href="#data-model">Day 1 data model cheat sheet</a></li>
         <li><a href="#setup">Shared setup</a></li>
+        <li><a href="#lab-a">Lab A: Exercises 1–6</a></li>
         <li><a href="#ex1">Exercise 1: new project</a></li>
         <li><a href="#ex2">Exercise 2: navigate Qatar</a></li>
         <li><a href="#ex3">Exercise 3: census zones</a></li>
         <li><a href="#ex4">Exercise 4: attribute table</a></li>
-        <li><a href="#lab-pop">Afternoon lab: population map</a></li>
         <li><a href="#ex5">Exercise 5: points, lines, polygons</a></li>
         <li><a href="#ex6">Exercise 6: raster (DEM)</a></li>
-        <li><a href="#ex9">Exercise 9: file formats</a></li>
-        <li><a href="#ex10">Exercise 10: integrate layers</a></li>
+        <li><a href="#lab-pop">Lab B: population map</a></li>
+        <li><a href="#ex9">Stretch: Exercise 9 file formats</a></li>
+        <li><a href="#ex10">Stretch: Exercise 10 integrate layers</a></li>
       </ol>
     </nav>
+
+    <section id="laws-cheatsheet" class="laws-cheatsheet" aria-labelledby="laws-cheatsheet-title">
+      <h2 id="laws-cheatsheet-title">Laws of geography cheat sheet</h2>
+      <p>
+        During the five-minute write: one example per law from your work or life.
+        These sparks are starters. Write your own.
+      </p>
+      <ol>
+        <li>
+          <strong>Nearness.</strong> House prices usually look like the houses next door.
+        </li>
+        <li>
+          <strong>Places differ.</strong> Conclusions based on density in Doha may fail in a northern town like Al Khor.
+        </li>
+        <li>
+          <strong>Dependence.</strong> High-crime neighbourhoods often sit next to other high-crime neighbourhoods.
+        </li>
+      </ol>
+    </section>
+
+    <section id="data-model" class="laws-cheatsheet" aria-labelledby="data-model-title">
+      <h2 id="data-model-title">Day 1 data model cheat sheet</h2>
+      <p>
+        Read the ASCII sketch first, then use the cheat sheet below for filenames, lab-used columns, and the CRS warning.
+      </p>
+      <figure>
+        <pre><code>+----------------------------------+      ZONENO2020 -&gt; ZONE_NO      +----------------------------------+
+| Census blocks                    | ------------------------------&gt; | Census zones                     |
+| file: census-blocks-2020.geojson |                                 | file: census-zones-2020.geojson |
+| folder: Data\blocks              |                                 | folder: Data\zones              |
+| key: ZONENO2020                  |                                 | key: ZONE_NO                    |
+| field: Population                |                                 | main map layer                  |
++----------------------------------+                                 +----------------------------------+
+                                                                           ^
+                                                                           |
+                                                                           | join on ZONE_NO
+                                                                           |
+                                                              +----------------------------------+
+                                                              | Jobs CSV (Day 2)                |
+                                                              | file: jobs-by-zone-2020.csv     |
+                                                              | folder: Data\tables             |
+                                                              | one row per zone                |
+                                                              | key: ZONE_NO                    |
+                                                              +----------------------------------+
+
+Support: points.geojson, Roads.shp, output_hh.tif.</code></pre>
+        <figcaption>
+          Zones stay at the centre. Blocks link through the zone code, and the jobs CSV joins to zones on Day 2.
+        </figcaption>
+      </figure>
+      <p>
+        <strong>Zones</strong><br />
+        <code>Data\zones\census-zones-2020.geojson</code><br />
+        Role: zone polygons for reading the table in Lab A and the zone option in Lab B.<br />
+        Key fields: <code>ZONE_NO</code>, <code>Total_Population</code>, <code>Density_2020</code>, <code>Area_SqKM</code>.<br />
+        CRS: QND95 (<code>EPSG:2932</code>), 91 features.
+      </p>
+      <p>
+        <strong>Blocks</strong><br />
+        <code>Data\blocks\census-blocks-2020.geojson</code><br />
+        Role: finer census units for the population-count map.<br />
+        Key fields: <code>Population</code>, <code>ZONENO2020</code>.<br />
+        CRS: QND95 (<code>EPSG:2932</code>), 6,704 features.
+      </p>
+      <p>
+        <strong>Points</strong><br />
+        <code>Data\points\points.geojson</code><br />
+        Role: point example in Exercise 5.<br />
+        Key fields: none for today&apos;s lab.<br />
+        CRS: QND95 (<code>EPSG:2932</code>).
+      </p>
+      <p>
+        <strong>Roads</strong><br />
+        <code>Data\roads\Roads.shp</code><br />
+        Role: line example in Exercise 5.<br />
+        Key fields: none for today&apos;s lab.<br />
+        CRS: may arrive in WGS84, so check layer properties if it draws differently.
+      </p>
+      <p>
+        <strong>DEM</strong><br />
+        <code>Data\dem\output_hh.tif</code><br />
+        Role: raster example in Exercise 6 and the stretch layout.<br />
+        Key fields: raster, so think cells not columns.<br />
+        CRS: WGS84 (<code>EPSG:4326</code>).
+      </p>
+      <p>
+        <strong>Join rule for later:</strong> blocks <code>ZONENO2020</code> ↔ zones <code>ZONE_NO</code>.
+        Do not join on municipality names.
+      </p>
+    </section>
 
     <ExerciseChecklist storageKey={exerciseStorageKey(1)}>
       <ExerciseSection id="setup" title="Shared setup">
@@ -53,6 +152,14 @@ const base = import.meta.env.BASE_URL;
           </ExerciseStep>
         </ol>
       </ExerciseSection>
+
+      <section id="lab-a" class="exercise-lab-banner" aria-labelledby="lab-a-title">
+        <h2 id="lab-a-title">Lab A — Exercises 1–6</h2>
+        <p>
+          Start when the slides say <strong>Lab A — your turn</strong> (before lunch).
+          About one hour. Goal: open Pro, see Qatar, add zones, read the table, add points/roads, open the DEM.
+        </p>
+      </section>
 
       <ExerciseSection id="ex1" number={1} title="Launch ArcGIS Pro and learn the interface">
         <ol class="exercise-checklist">
@@ -104,13 +211,47 @@ const base = import.meta.env.BASE_URL;
         </ol>
         <p>
           Municipality name fields are not on this GeoJSON layer.
-          Use <code>ZONE_NO</code> and the population fields for the afternoon map.
+          Use <code>ZONE_NO</code> and the population fields for the Lab B map.
         </p>
       </ExerciseSection>
 
-      <ExerciseSection id="lab-pop" title="Afternoon lab: one population map">
+      <ExerciseSection id="ex5" number={5} title="Point, line, and polygon features in Qatar">
         <p>
-          <strong>Time:</strong> about 75 minutes after the break (12:55–14:10).
+          <strong>Data:</strong>
+          <code>Data\points\points.geojson</code>,
+          <code>Data\roads\Roads.shp</code>.
+          Keep zones from Exercise 3 on the map.
+          Roads are large (~179k segments); add them when the classroom network is ready.
+        </p>
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d1-ex5-1">Map → Add Data → add <code>Data\points\points.geojson</code>.</ExerciseStep>
+          <ExerciseStep id="d1-ex5-2">Add <code>Data\roads\Roads.shp</code>.</ExerciseStep>
+          <ExerciseStep id="d1-ex5-3">Keep census zones visible so you have polygon, line, and point layers together.</ExerciseStep>
+          <ExerciseStep id="d1-ex5-4">Change symbols so points, lines, and zones are easy to tell apart.</ExerciseStep>
+          <ExerciseStep id="d1-ex5-5">Open each attribute table and skim the columns.</ExerciseStep>
+          <ExerciseStep id="d1-ex5-6">Save.</ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex6" number={6} title="Explore raster data (COP30 DEM)">
+        <p>
+          <strong>Data:</strong> Copernicus DEM (COP30) at <code>Data\dem\output_hh.tif</code>.
+        </p>
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d1-ex6-1">Map → Add Data → add <code>Data\dem\output_hh.tif</code>.</ExerciseStep>
+          <ExerciseStep id="d1-ex6-2">Right-click the DEM → Zoom To Layer.</ExerciseStep>
+          <ExerciseStep id="d1-ex6-3">Symbology → stretch or classified ramp so elevation reads clearly (higher vs lower).</ExerciseStep>
+          <ExerciseStep id="d1-ex6-4">Zoom in and out. Notice the grid of cells and how resolution changes on screen.</ExerciseStep>
+          <ExerciseStep id="d1-ex6-5">
+            Compare mentally: zones are vector polygons; the DEM is a continuous surface in a raster grid (WGS84 in this file; Pro will project on the fly with your QND95 layers).
+          </ExerciseStep>
+          <ExerciseStep id="d1-ex6-6">Save.</ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="lab-pop" title="Lab B: one population map">
+        <p>
+          Start when the slides say <strong>Lab B — your turn</strong> (after the short afternoon concepts).
           <strong>Data:</strong> <code>Data\blocks\census-blocks-2020.geojson</code> and
           <code>Data\zones\census-zones-2020.geojson</code>.
           This is the policy deliverable: a readable map, not a software tour.
@@ -150,49 +291,15 @@ const base = import.meta.env.BASE_URL;
         <figure>
           <img src={`${base}slides/day-01/population-density-by-zone-2020.jpg`} alt="Population density by zone, Qatar, 2020" />
         </figure>
-        <p><strong>You are done when</strong> a stranger can read the page: Qatar, 2020, plain legend words, and the source line.</p>
+        <p><strong>You are done when</strong> the page is clear and ready to share: Qatar, 2020, plain legend words, and the source line.</p>
         <p>
           Join key for later in the week: blocks <code>ZONENO2020</code> ↔ zones <code>ZONE_NO</code>.
           CRS for blocks and zones: QND95 (EPSG:2932).
         </p>
       </ExerciseSection>
 
-      <ExerciseSection id="ex5" number={5} title="Point, line, and polygon features in Qatar">
-        <p>
-          <strong>Data:</strong>
-          <code>Data\points\points.geojson</code>,
-          <code>Data\roads\Roads.shp</code>.
-          Keep zones from Exercise 3 on the map.
-          Roads are large (~179k segments); add them when the classroom network is ready.
-        </p>
-        <ol class="exercise-checklist">
-          <ExerciseStep id="d1-ex5-1">Map → Add Data → add <code>Data\points\points.geojson</code>.</ExerciseStep>
-          <ExerciseStep id="d1-ex5-2">Add <code>Data\roads\Roads.shp</code>.</ExerciseStep>
-          <ExerciseStep id="d1-ex5-3">Keep census zones visible so you have polygon, line, and point layers together.</ExerciseStep>
-          <ExerciseStep id="d1-ex5-4">Change symbols so points, lines, and zones are easy to tell apart.</ExerciseStep>
-          <ExerciseStep id="d1-ex5-5">Open each attribute table and skim the columns.</ExerciseStep>
-          <ExerciseStep id="d1-ex5-6">Save.</ExerciseStep>
-        </ol>
-      </ExerciseSection>
-
-      <ExerciseSection id="ex6" number={6} title="Explore raster data (COP30 DEM)">
-        <p>
-          <strong>Data:</strong> Copernicus DEM (COP30) at <code>Data\dem\output_hh.tif</code>.
-        </p>
-        <ol class="exercise-checklist">
-          <ExerciseStep id="d1-ex6-1">Map → Add Data → add <code>Data\dem\output_hh.tif</code>.</ExerciseStep>
-          <ExerciseStep id="d1-ex6-2">Right-click the DEM → Zoom To Layer.</ExerciseStep>
-          <ExerciseStep id="d1-ex6-3">Symbology → stretch or classified ramp so elevation reads clearly (higher vs lower).</ExerciseStep>
-          <ExerciseStep id="d1-ex6-4">Zoom in and out. Notice the grid of cells and how resolution changes on screen.</ExerciseStep>
-          <ExerciseStep id="d1-ex6-5">
-            Compare mentally: zones are vector polygons; the DEM is a continuous surface in a raster grid (WGS84 in this file; Pro will project on the fly with your QND95 layers).
-          </ExerciseStep>
-          <ExerciseStep id="d1-ex6-6">Save.</ExerciseStep>
-        </ol>
-      </ExerciseSection>
-
       <ExerciseSection id="ex9" number={9} title="Identify GIS file formats in the package">
-        <p>Walk the folder in File Explorer (no ArcGIS clicks required).</p>
+        <p>Stretch after Lab B if you finish early. Walk the folder in File Explorer (no ArcGIS clicks required).</p>
         <ol class="exercise-checklist">
           <ExerciseStep id="d1-ex9-1">Open your <code>Day-01\Data</code> folder.</ExerciseStep>
           <ExerciseStep id="d1-ex9-2">
@@ -207,7 +314,7 @@ const base = import.meta.env.BASE_URL;
 
       <ExerciseSection id="ex10" number={10} title="Integrate spatial data and prepare a thematic map">
         <p>
-          Combine zones, POI points, roads, and the DEM in one map view. Build your own layout.
+          Stretch after Lab B. Combine zones, POI points, roads, and the DEM in one map view. Build your own layout.
           The finished <code>Qatar_Spatial_Data_Integration.aprx</code> and POI-count layer are only in the
           <a href={`${base}day-1/data/`}>solution package</a> for instructors.
         </p>
@@ -230,7 +337,7 @@ const base = import.meta.env.BASE_URL;
         </ol>
         <p>
           Optional stretch goal (instructor demo or after class): join or summarize POI counts by zone using the solution layers.
-          Do not copy the solution <code>.aprx</code> during the morning population lab.
+          Do not copy the solution <code>.aprx</code> during Lab B.
         </p>
       </ExerciseSection>
 

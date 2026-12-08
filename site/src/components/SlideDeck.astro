@@ -13,6 +13,7 @@ const {
   backLabel = 'Day 1',
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const isExampleLine = (line: string) => line.trimStart().startsWith('Example:');
 ---
 
 <div class="slides-shell" data-slide-deck>
@@ -29,7 +30,7 @@ const base = import.meta.env.BASE_URL;
       /** One law-style line under a big title (Third Law, Second Law hook, Laws bridge). */
       const heroSubtitle =
         titleEmphasis && bodyLines === 1 && !hasQuote && !slide.image;
-      const heroLayout = !slide.image && bodyLines < 2;
+      const heroLayout = !slide.image && !slide.pre && bodyLines < 2;
       const bigTitleOnly = titleEmphasis && !heroLayout;
       return (
       <section
@@ -52,20 +53,26 @@ const base = import.meta.env.BASE_URL;
             >
               {slide.quote.text}
             </blockquote>
+            {slide.quote.example && <p class="slide-example">{slide.quote.example}</p>}
             {slide.quote.attribution && <p class="attribution">— {slide.quote.attribution}</p>}
           </>
         )}
         {slide.body && (
           <div class="slide-body">
             {slide.body.length === 1 ? (
-              <p>{slide.body[0]}</p>
+              <p class:list={[{ 'slide-example': isExampleLine(slide.body[0]) }]}>{slide.body[0]}</p>
             ) : (
               <ul class="clean">
                 {slide.body.map((line) => (
-                  <li>{line}</li>
+                  <li class:list={[{ 'slide-example': isExampleLine(line) }]}>{line}</li>
                 ))}
               </ul>
             )}
+          </div>
+        )}
+        {slide.pre && (
+          <div class="slide-body slide-body--pre">
+            <pre><code>{slide.pre}</code></pre>
           </div>
         )}
         {slide.image && (

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Sample Qatar zone table</title>
+  <desc id="desc">A clean table with sample rows from the Qatar Census 2020 zone layer, including zone number, total population, area in square kilometres, and density per square kilometre.</desc>
+  <rect width="1600" height="900" fill="#f7f8fb" />
+  <rect x="110" y="120" width="1380" height="580" rx="28" fill="#ffffff" stroke="#d7dce5" stroke-width="4" />
+  <rect x="110" y="120" width="1380" height="110" rx="28" fill="#1f4b99" />
+  <rect x="110" y="202" width="1380" height="28" fill="#1f4b99" />
+
+  <g font-family="Inter, Arial, Helvetica, sans-serif" fill="#ffffff">
+    <text x="170" y="190" font-size="42" font-weight="700">ZONE_NO</text>
+    <text x="420" y="190" font-size="42" font-weight="700">Total population</text>
+    <text x="890" y="190" font-size="42" font-weight="700">Area km²</text>
+    <text x="1120" y="190" font-size="42" font-weight="700">Density / km²</text>
+  </g>
+
+  <g stroke="#d7dce5" stroke-width="3">
+    <line x1="360" y1="230" x2="360" y2="700" />
+    <line x1="820" y1="230" x2="820" y2="700" />
+    <line x1="1080" y1="230" x2="1080" y2="700" />
+    <line x1="110" y1="324" x2="1490" y2="324" />
+    <line x1="110" y1="418" x2="1490" y2="418" />
+    <line x1="110" y1="512" x2="1490" y2="512" />
+    <line x1="110" y1="606" x2="1490" y2="606" />
+  </g>
+
+  <g font-family="Inter, Arial, Helvetica, sans-serif" fill="#1d2733" font-size="44">
+    <text x="190" y="292" font-weight="700">63</text>
+    <text x="435" y="292">7,482</text>
+    <text x="900" y="292">1.95</text>
+    <text x="1140" y="292">3,831</text>
+
+    <text x="190" y="386" font-weight="700">65</text>
+    <text x="435" y="386">7,894</text>
+    <text x="900" y="386">2.10</text>
+    <text x="1140" y="386">3,751</text>
+
+    <text x="190" y="480" font-weight="700">45</text>
+    <text x="435" y="480">76,721</text>
+    <text x="900" y="480">4.70</text>
+    <text x="1140" y="480">16,312</text>
+
+    <text x="190" y="574" font-weight="700">34</text>
+    <text x="435" y="574">44,459</text>
+    <text x="900" y="574">2.63</text>
+    <text x="1140" y="574">16,884</text>
+
+    <text x="190" y="668" font-weight="700">15</text>
+    <text x="435" y="668">22,048</text>
+    <text x="900" y="668">0.48</text>
+    <text x="1140" y="668">46,190</text>
+  </g>
+
+  <g font-family="Inter, Arial, Helvetica, sans-serif" fill="#576574">
+    <text x="110" y="780" font-size="30" font-weight="600">Sample rows from the Qatar Census 2020 zone layer.</text>
+    <text x="110" y="824" font-size="28">Fields shown: ZONE_NO, Total_Population, Area_SqKM, Density_2020.</text>
+  </g>
+</svg>

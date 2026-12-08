@@ -1,6 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { chatUrl, chatLabel, university } from '../data/site';
+import {
+  chatUrl,
+  chatLabel,
+  courseUrl,
+  shortCourseUrl,
+  teachingAssistantName,
+  university,
+} from '../data/site';
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -28,6 +35,20 @@ const base = import.meta.env.BASE_URL;
       <a class="btn secondary" href={`${base}files/three-day-outline.pdf`}>Outline PDF</a>
     </div>
 
+    <section class="start-card" aria-labelledby="start-here">
+      <div>
+        <h2 id="start-here">Start here</h2>
+        <p>Open the course site at the start of class.</p>
+        <p class="meta"><a href={courseUrl}>{courseUrl}</a></p>
+        <p class="meta">Short link: <a href={shortCourseUrl}>{shortCourseUrl}</a></p>
+      </div>
+      <img
+        class="qr-code"
+        src={`${base}slides/day-01/course-site-qr.png`}
+        alt="QR code for the course site"
+      />
+    </section>
+
     <h2>Instructor</h2>
     <p><strong>Eng. Shoaib Burq</strong></p>
     <p>BSc Computer Science / Geomatic Engineering (Honours), University of Melbourne.</p>
@@ -35,6 +56,10 @@ const base = import.meta.env.BASE_URL;
       Shoaib Burq, <a href="https://decision-labs.com/">Decision Labs</a>, is the instructor for these three days.
     </p>
     <p class="meta">Contact: <a href="mailto:shoaib@decision-labs.com">shoaib@decision-labs.com</a></p>
+    <p>
+      <strong>Teaching Assistant:</strong> {teachingAssistantName}. He is available on the course{' '}
+      <a href={chatUrl} target="_blank" rel="noopener noreferrer">{chatLabel}</a>.
+    </p>
 
     <h2>Prerequisites</h2>
     <ul class="clean">
@@ -49,7 +74,7 @@ const base = import.meta.env.BASE_URL;
       <div class="card">
         <p class="label">Tuesday, 11:00–14:30</p>
         <a href={`${base}day-1/`}>Day 1 — What a GIS stores</a>
-        <p>Hypothesis: where people lived in Qatar in 2020 is uneven across zones.</p>
+        <p>Concepts → Lab A → lunch → short concepts → Lab B. Hypothesis: where people lived in Qatar in 2020 is uneven across zones.</p>
       </div>
       <div class="card">
         <p class="label">Wednesday, 10:00–14:00</p>

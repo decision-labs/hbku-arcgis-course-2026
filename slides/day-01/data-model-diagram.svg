@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Day 1 data model diagram</title>
+  <desc id="desc">Simplified Day 1 data model with zones in the center, blocks linked from the left by ZONENO2020 to ZONE_NO, jobs CSV linked from the right by ZONE_NO, and support layers noted in a small footer.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L14,7 L0,14 z" fill="#111111"/>
+    </marker>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .panel { stroke: #111111; stroke-width: 5; }
+      .zones { fill: #E8F0F2; }
+      .blocks { fill: #EEF3E8; }
+      .jobs { fill: #F5EBDD; }
+      .line { fill: none; stroke: #111111; stroke-width: 5; stroke-linecap: round; marker-end: url(#arrow); }
+      .eyebrow { font: 700 26px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #2A2A2A; letter-spacing: 0.06em; text-transform: uppercase; }
+      .title { font: 700 68px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #111111; }
+      .subtitle { font: 600 36px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #222222; }
+      .detail { font: 500 32px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #333333; }
+      .key { font: 700 34px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #111111; }
+      .footnote { font: 500 28px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #555555; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="900"/>
+
+  <rect class="panel blocks" x="110" y="340" width="320" height="240" rx="28"/>
+  <text class="eyebrow" x="270" y="392" text-anchor="middle">Fine layer</text>
+  <text class="title" x="270" y="468" text-anchor="middle">Blocks</text>
+  <text class="subtitle" x="270" y="514" text-anchor="middle">(6,704)</text>
+  <text class="detail" x="270" y="554" text-anchor="middle">Key: ZONENO2020</text>
+
+  <rect class="panel zones" x="500" y="250" width="600" height="400" rx="34"/>
+  <text class="eyebrow" x="800" y="320" text-anchor="middle">Main layer</text>
+  <text class="title" x="800" y="418" text-anchor="middle">Zones (91)</text>
+  <text class="subtitle" x="800" y="476" text-anchor="middle">Day 1 map layer</text>
+  <text class="detail" x="800" y="532" text-anchor="middle">Key: ZONE_NO</text>
+  <text class="detail" x="800" y="586" text-anchor="middle">Day 2 joins here</text>
+
+  <rect class="panel jobs" x="1170" y="340" width="320" height="240" rx="28"/>
+  <text class="eyebrow" x="1330" y="392" text-anchor="middle">Day 2 table</text>
+  <text class="title" x="1330" y="468" text-anchor="middle">Jobs CSV</text>
+  <text class="subtitle" x="1330" y="514" text-anchor="middle">Day 2</text>
+  <text class="detail" x="1330" y="554" text-anchor="middle">Join: ZONE_NO</text>
+
+  <path class="line" d="M430 460 C470 460, 470 460, 496 460"/>
+  <text class="key" x="466" y="412" text-anchor="middle">ZONENO2020 → ZONE_NO</text>
+
+  <path class="line" d="M1170 460 C1130 460, 1130 460, 1104 460"/>
+  <text class="key" x="1136" y="412" text-anchor="middle">ZONE_NO</text>
+
+  <text class="footnote" x="800" y="760" text-anchor="middle">Support: points · roads · DEM</text>
+  <text class="footnote" x="800" y="804" text-anchor="middle">Join on zone code, not names.</text>
+</svg>

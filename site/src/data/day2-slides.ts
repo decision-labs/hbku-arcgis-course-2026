@@ -1,4 +1,5 @@
 import type { Slide } from './day1-slides';
+import { chatLabel, courseUrl, shortCourseUrl, teachingAssistantName } from './site';
 
 /**
  * Day 2 participant deck.
@@ -22,6 +23,24 @@ export const day2Slides: Slide[] = [
     notes: [
       'Today is not a software tour.',
       'The task is simple: join one table to zones and export one clean map.',
+    ],
+  },
+  {
+    id: 'start-here',
+    title: 'Start here',
+    body: [
+      `Course site: ${courseUrl}`,
+      `Short link: ${shortCourseUrl}`,
+      `Course chat: ${chatLabel}`,
+      `${teachingAssistantName} is available on the chat during the course.`,
+    ],
+    image: {
+      src: 'slides/day-01/course-site-qr.png',
+      alt: 'QR code for the course site',
+      caption: 'Scan once and keep the course site open during class.',
+    },
+    notes: [
+      'Use this as the quick welcome reset before the join lab starts.',
     ],
   },
   {
@@ -173,6 +192,22 @@ export const day2Slides: Slide[] = [
     notes: [
       'One clean page is enough.',
       'No extra widgets unless they help a reader.',
+    ],
+  },
+  {
+    id: 'join-rule',
+    title: "Today's join rule",
+    body: [
+      'Layer: `Data\\\\zones\\\\zone-2020.geojson` → 91 zones, QND95 (`EPSG:2932`)',
+      'Table: `Data\\\\tables\\\\jobs-by-zone-2020.csv` → 91 rows',
+      '`ZONE_NO` ↔ `ZONE_NO`',
+      'Check after the join: `Total_Econ`, `Private`, `Prvt_Pct`',
+      'Other sector percentages exist, but you do not need them today',
+      'Do not join on municipality name fields',
+    ],
+    notes: [
+      'Keep the rule short and mechanical.',
+      'Students only need one layer, one table, one key, and three fields to check.',
     ],
   },
   {

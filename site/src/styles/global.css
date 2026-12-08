@@ -272,6 +272,47 @@ ul.clean {
   margin: 1rem 0 2rem;
 }
 
+.start-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem 1.25rem;
+  align-items: center;
+  margin: 1.25rem 0 2rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 2px;
+}
+
+.start-card h2 {
+  margin-top: 0;
+}
+
+.start-card p {
+  margin: 0 0 0.45rem;
+}
+
+.start-card p:last-child {
+  margin-bottom: 0;
+}
+
+.qr-code {
+  width: min(9rem, 28vw);
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 0.35rem;
+}
+
+@media (max-width: 720px) {
+  .start-card {
+    grid-template-columns: 1fr;
+  }
+
+  .qr-code {
+    width: min(11rem, 55vw);
+  }
+}
+
 /* Slides (projection scale) */
 .slides-shell {
   --slide-title: clamp(2.1rem, 4.8vw, 3.5rem);
@@ -388,6 +429,23 @@ ul.clean {
   margin: 0;
 }
 
+.slide-stage .slide-body--pre pre {
+  margin: 0;
+  padding: clamp(1rem, 2vw, 1.4rem);
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #f7f8fa;
+  font-family: "SFMono-Regular", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: clamp(0.98rem, 1.55vw, 1.35rem);
+  line-height: 1.38;
+  white-space: pre;
+}
+
+.slide-stage .slide-body--pre code {
+  font: inherit;
+}
+
 .slide-stage .slide-body ul.clean {
   margin: 0;
   padding-left: 1.35em;
@@ -433,6 +491,18 @@ ul.clean {
   font-size: clamp(1rem, 1.6vw, 1.15rem);
   color: var(--muted);
   margin: 0;
+}
+
+.slide-stage .slide-example {
+  margin: 0;
+  font-size: 0.88em;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.slide-stage blockquote + .slide-example {
+  max-width: min(92%, 40rem);
 }
 
 .slide-stage figure {
@@ -496,6 +566,62 @@ ul.clean {
   border: 1px dashed var(--line);
   padding: 1rem 1.1rem;
   background: #fff;
+  color: var(--muted);
+}
+
+.laws-cheatsheet {
+  margin: 1.5rem 0 2rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 2px;
+}
+
+.laws-cheatsheet h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.laws-cheatsheet ol {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.laws-cheatsheet li {
+  margin: 0.45rem 0;
+}
+
+.laws-cheatsheet pre {
+  margin: 1rem 0 0;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #f7f8fa;
+  font-family: "SFMono-Regular", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  white-space: pre;
+}
+
+.laws-cheatsheet pre code {
+  font: inherit;
+}
+
+.exercise-lab-banner {
+  margin: 2rem 0 1rem;
+  padding: 1rem 1.15rem;
+  border-left: 4px solid var(--ink, #111);
+  background: #f7f7f5;
+}
+
+.exercise-lab-banner h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+}
+
+.exercise-lab-banner p {
+  margin: 0;
   color: var(--muted);
 }
 

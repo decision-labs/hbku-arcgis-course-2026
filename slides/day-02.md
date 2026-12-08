@@ -14,6 +14,19 @@ HBKU College of Public Policy · Decision Labs
 
 ---
 
+![right fit](day-01/course-site-qr.png)
+
+## Start here
+
+1. Course site: https://decision-labs.github.io/hbku-arcgis-course-2026/
+    15|2. Short link: https://tinyurl.com/25txvfvc
+3. Course chat: https://tlk.io/hbku-arcgis-2026
+4. Hassan is available on the course chat during the course.
+
+^ Use this as the quick welcome reset before the join lab starts.
+
+---
+
 ## Today's flow
 
 1. Short concepts: attribute joins, spatial joins, counts, shares
@@ -144,6 +157,19 @@ The legend is in percent.
 
 ^ One clean page is enough.
 ^ No extra widgets unless they help a reader.
+
+---
+
+## Today's join rule
+
+- Layer: `Data\zones\zone-2020.geojson` → 91 zones, QND95 (`EPSG:2932`)
+- Table: `Data\tables\jobs-by-zone-2020.csv` → 91 rows
+- Join: `ZONE_NO` ↔ `ZONE_NO`
+- Check after the join: `Total_Econ`, `Private`, `Prvt_Pct`
+- Other sector percentages exist, but you do not need them today
+- Do not join on municipality name fields
+
+^ Keep the rule short and mechanical. Students only need one layer, one table, one key, and three fields to check. The municipality name is there for reading, not for joining.
 
 ---
 

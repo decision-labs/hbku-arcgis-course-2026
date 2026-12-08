@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { chatLabel, chatUrl, courseUrl, shortCourseUrl, teachingAssistantName } from '../../data/site';
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -11,6 +12,16 @@ const base = import.meta.env.BASE_URL;
     <p class="lede">
       Hypothesis: where people lived in Qatar in 2020 is uneven across zones.
     </p>
+
+    <h2>Today’s flow</h2>
+    <ol class="clean">
+      <li>Morning concepts: why place, laws, GIS, Pro, geometry</li>
+      <li><strong>Lab A:</strong> Exercises 1–6 (open Pro, add layers, read the table)</li>
+      <li>Lunch</li>
+      <li>Short concepts: QND95, layout, count vs density</li>
+      <li><strong>Lab B:</strong> one population map and a page you can export</li>
+    </ol>
+
     <ul class="clean">
       <li>A GIS stores a place, and the facts about that place.</li>
       <li>How ArcGIS Pro is organised.</li>
@@ -22,6 +33,24 @@ const base = import.meta.env.BASE_URL;
       <a href={`${base}day-1/exercise/`}>Exercise</a>
       <a href={`${base}day-1/data/`}>Data</a>
     </nav>
+
+    <section class="start-card" aria-labelledby="day-1-start-here">
+      <div>
+        <h2 id="day-1-start-here">Start here</h2>
+        <p>Keep this page open during class.</p>
+        <p class="meta"><a href={courseUrl}>{courseUrl}</a></p>
+        <p class="meta">Short link: <a href={shortCourseUrl}>{shortCourseUrl}</a></p>
+        <p class="meta">
+          Need help? {teachingAssistantName} is available on the course{' '}
+          <a href={chatUrl} target="_blank" rel="noopener noreferrer">{chatLabel}</a>.
+        </p>
+      </div>
+      <img
+        class="qr-code"
+        src={`${base}slides/day-01/course-site-qr.png`}
+        alt="QR code for the course site"
+      />
+    </section>
 
     <p>
       Faculty leave with the fundamentals of GIS and ArcGIS Pro.
