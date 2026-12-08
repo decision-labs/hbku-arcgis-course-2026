@@ -18,6 +18,13 @@ Site link key: `day02StartDatasets`
 **Jobs table:** `ZONE_NO`, `Total_Econ`, `Private`, `Prvt_Pct`, `Govt_Pct`, `GovEst_Pct`,
 `Mixed_Pct`, `Diplo_Pct`, `NonPrt_Pct`, `Hsehld_Pct`
 
+## Provenance
+
+- Title: **Population by Major Economic Sectors by Zone 2020**
+- Official table: https://services.gisqatar.org.qa/server/rest/services/Vector/Census_District/MapServer/24
+  (`QSA.Pop_Sector_2020_DL`; district key `DIST_NO`)
+- See `tables/capture-meta.json` for the classroom CSV vs live-service note.
+
 ## Why this split
 
 - The participant zone layer is a clean GeoJSON export in **QND95** with no solved `POP_DENS` field.

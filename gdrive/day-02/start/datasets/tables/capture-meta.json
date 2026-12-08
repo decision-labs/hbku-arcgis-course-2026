@@ -1,0 +1,17 @@
+{
+  "title": "Population by Major Economic Sectors by Zone 2020",
+  "classroom_file": "jobs-by-zone-2020.csv",
+  "classroom_rows": 91,
+  "classroom_join_key": "ZONE_NO",
+  "map_server_layer": "https://services.gisqatar.org.qa/server/rest/services/Vector/Census_District/MapServer/24",
+  "map_server_name": "QSA.Pop_Sector_2020_DL",
+  "map_server_type": "Table",
+  "map_server_key": "DIST_NO",
+  "map_server_reported_count": 553,
+  "notes": [
+    "Official GIS Qatar Census_District table for population by major economic sector (2020).",
+    "Live service is district-keyed (DIST_NO) with sector counts; it does not ship Prvt_Pct.",
+    "Classroom CSV is a 91-row zone-level table (ZONE_NO) prepared for the Day 2 attribute join, with Total_Econ and sector percentage fields used in class."
+  ],
+  "captured_at_utc": "2026-12-08T15:05:00+00:00"
+}
