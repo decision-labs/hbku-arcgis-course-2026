@@ -7,7 +7,7 @@ Numbered Day 1 exercise steps are on the course site under **Day 1 → Exercise*
 1. Goal: one map of where people live in Qatar in 2020, readable by someone who missed the class.
 2. Time: after the short afternoon concepts block (Lab B on the slides).
 3. Use the **Day 1 start pack** (datasets or full package). Do not open a solution `.aprx`.
-4. Add census blocks and zones. Leave Join, Calculate Field, and the Analysis tab alone for this exercise.
+4. Add census blocks and zones.
 5. Turn blocks and zones on and off in Contents.
 6. Open the attribute table. Find `Population` on the blocks (6,704 features) and `Dens_2020` on the zones shapefile (91 zones; FGDB/GPKG uses `Density_2020`).
 7. Colour one field with graduated colours. Darker means more.
