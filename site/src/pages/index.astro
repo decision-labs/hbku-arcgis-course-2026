@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
-  chatUrl,
-  chatLabel,
   courseUrl,
   shortCourseUrl,
   teachingAssistantName,
@@ -32,8 +30,7 @@ const base = import.meta.env.BASE_URL;
     <p>Each day includes a lunch break. Lunch is provided.</p>
 
     <div class="btn-row">
-      <a class="btn" href={chatUrl} target="_blank" rel="noopener noreferrer">{chatLabel}</a>
-      <a class="btn secondary" href={`${base}files/three-day-outline.pdf`}>Outline PDF</a>
+      <a class="btn" href={`${base}files/three-day-outline.pdf`}>Outline PDF</a>
     </div>
 
     <section class="start-card" aria-labelledby="start-here">
@@ -57,10 +54,7 @@ const base = import.meta.env.BASE_URL;
       Shoaib Burq, <a href="https://decision-labs.com/">Decision Labs</a>, is the instructor for this course.
     </p>
     <p class="meta">Contact: <a href="mailto:shoaib@decision-labs.com">shoaib@decision-labs.com</a></p>
-    <p>
-      <strong>Teaching Assistant:</strong> {teachingAssistantName}. He is available on the course{' '}
-      <a href={chatUrl} target="_blank" rel="noopener noreferrer">{chatLabel}</a>.
-    </p>
+    <p><strong>Teaching Assistant:</strong> {teachingAssistantName}.</p>
 
     <h2>Prerequisites</h2>
     <ul class="clean">

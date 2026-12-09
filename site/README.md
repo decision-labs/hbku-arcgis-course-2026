@@ -29,8 +29,6 @@ npm run preview  # preview the build
 | Data links | `site/src/data/drive-links.json` → Google Drive shares |
 | Drive folder tree | `gdrive/` |
 
-Chat placeholder: https://tlk.io/hbku-arcgis-2026
-
 ## Google Drive links
 
 1. Upload `gdrive/` to Drive.  

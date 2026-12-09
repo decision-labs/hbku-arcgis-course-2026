@@ -119,11 +119,6 @@ img {
   color: var(--teal-soft);
 }
 
-.nav-secondary .chat {
-  color: var(--muted);
-  font-weight: 400;
-}
-
 main {
   flex: 1;
   width: 100%;

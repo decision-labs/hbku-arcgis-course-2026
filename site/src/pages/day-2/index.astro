@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import DriveLink from '../../components/DriveLink.astro';
 import HypothesisCallout from '../../components/HypothesisCallout.astro';
 import links from '../../data/drive-links.json';
-import { chatLabel, chatUrl, courseUrl, shortCourseUrl, teachingAssistantName } from '../../data/site';
+import { courseUrl, shortCourseUrl, teachingAssistantName } from '../../data/site';
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -45,10 +45,7 @@ const base = import.meta.env.BASE_URL;
         <p>Use the course site to move between slides, exercise, and data.</p>
         <p class="meta"><a href={courseUrl}>{courseUrl}</a></p>
         <p class="meta">Short link: <a href={shortCourseUrl}>{shortCourseUrl}</a></p>
-        <p class="meta">
-          Need help? {teachingAssistantName} is available on the course{' '}
-          <a href={chatUrl} target="_blank" rel="noopener noreferrer">{chatLabel}</a>.
-        </p>
+        <p class="meta">Need help? Ask {teachingAssistantName} during class.</p>
       </div>
       <img
         class="qr-code"

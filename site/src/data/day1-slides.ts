@@ -1,4 +1,4 @@
-import { chatLabel, courseUrl, shortCourseUrl, teachingAssistantName } from './site';
+import { courseUrl, shortCourseUrl, teachingAssistantName } from './site';
 
 export type Slide = {
   id: string;
@@ -42,8 +42,7 @@ export const day1Slides: Slide[] = [
     body: [
       `Course site: ${courseUrl}`,
       `Short link: ${shortCourseUrl}`,
-      `Course chat: ${chatLabel}`,
-      `${teachingAssistantName} is available on the chat during the course.`,
+      `${teachingAssistantName} is available during the course.`,
     ],
     image: {
       src: 'slides/day-01/course-site-qr.png',
@@ -52,7 +51,7 @@ export const day1Slides: Slide[] = [
     },
     notes: [
       'Put this up early and let people scan it before the first lab.',
-      'Mention the short link and say Hassan is available on the course chat.',
+      'Mention the short link and say Hassan is available during class.',
     ],
   },
   {
