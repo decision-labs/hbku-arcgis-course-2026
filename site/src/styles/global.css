@@ -714,6 +714,54 @@ ul.clean {
   color: var(--muted);
 }
 
+/* Collapsible "What's the point" explainers on exercise pages */
+.whats-the-point {
+  margin: 0.85rem 0 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #fff;
+}
+
+.whats-the-point-summary {
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.whats-the-point-summary::-webkit-details-marker {
+  display: none;
+}
+
+.whats-the-point-summary::before {
+  content: "▸ ";
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.whats-the-point[open] .whats-the-point-summary::before {
+  content: "▾ ";
+}
+
+.whats-the-point-body {
+  padding: 0 1rem 0.95rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.whats-the-point-body > :first-child {
+  margin-top: 0.75rem;
+}
+
+.whats-the-point-body > :last-child {
+  margin-bottom: 0;
+}
+
+.whats-the-point-body p {
+  margin: 0.5rem 0 0;
+}
+
 /* Exercise checklist (progressive enhancement) */
 .exercise-checklist-bar {
   display: flex;

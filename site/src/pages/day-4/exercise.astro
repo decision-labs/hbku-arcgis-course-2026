@@ -5,6 +5,7 @@ import ExerciseSection from '../../components/ExerciseSection.astro';
 import ExerciseStep from '../../components/ExerciseStep.astro';
 import HypothesisCallout from '../../components/HypothesisCallout.astro';
 import MermaidDiagram from '../../components/MermaidDiagram.astro';
+import WhatsThePoint from '../../components/WhatsThePoint.astro';
 import { exerciseStorageKey } from '../../data/exercise-storage';
 
 const base = import.meta.env.BASE_URL;
@@ -126,6 +127,12 @@ const day4LabFlow = `flowchart TB
 
     <ExerciseChecklist storageKey={exerciseStorageKey(4)}>
       <ExerciseSection id="setup" title="Shared setup">
+        <WhatsThePoint>
+          <p>
+            Get a clean project and the right map units before any analysis. Distances in this lab
+            are metres on the Qatar National Grid. Wrong CRS means wrong distance claims later.
+          </p>
+        </WhatsThePoint>
         <ol class="exercise-checklist">
           <ExerciseStep id="d4-setup-1">
             Open the <a href={`${base}day-4/data/`} target="_blank" rel="noopener noreferrer">Data page</a> and download the Day 4 start package.
@@ -155,6 +162,13 @@ const day4LabFlow = `flowchart TB
       </section>
 
       <ExerciseSection id="ex1" number={1} title="Add schools, zones, population, land use, petrol">
+        <WhatsThePoint>
+          <p>
+            Put every layer you will need on the map: schools, zones, population, residential land
+            use, and petrol. You are not measuring yet. You are assembling the pieces for clustering
+            and school-access questions about Doha.
+          </p>
+        </WhatsThePoint>
         <ol class="exercise-checklist">
           <ExerciseStep id="d4-ex1-1">
             Map →
@@ -210,6 +224,16 @@ const day4LabFlow = `flowchart TB
       </section>
 
       <ExerciseSection id="ex2" number={2} title="Average Nearest Neighbor">
+        <WhatsThePoint>
+          <p>
+            <strong>Average Nearest Neighbor (ANN)</strong> asks: are schools closer to each other
+            than you would expect if they were scattered at random across the study area?
+          </p>
+          <p>
+            If they cluster, some places get bunched options and others get gaps. Compare public
+            and private: each may cluster in different parts of Doha.
+          </p>
+        </WhatsThePoint>
         <p>Tool: <strong>Average Nearest Neighbor</strong> (Spatial Statistics).</p>
         <table class="tool-params">
           <thead>
@@ -246,6 +270,16 @@ const day4LabFlow = `flowchart TB
       </ExerciseSection>
 
       <ExerciseSection id="ex3" number={3} title="Kernel Density (1,000 m)">
+        <WhatsThePoint>
+          <p>
+            <strong>Kernel Density</strong> shows where schools pile up on the map. Hotter areas
+            have more schools nearby within the search radius; cooler areas have fewer.
+          </p>
+          <p>
+            Use it as a visual of concentration. It does not say who lives there or how far a home
+            is from a school. That comes later.
+          </p>
+        </WhatsThePoint>
         <p>Tool: <strong>Kernel Density</strong> (Spatial Analyst).</p>
         <table class="tool-params">
           <thead>
@@ -272,6 +306,17 @@ const day4LabFlow = `flowchart TB
       </ExerciseSection>
 
       <ExerciseSection id="ex4" number={4} title="Ripley’s K">
+        <WhatsThePoint>
+          <p>
+            <strong>Ripley’s K</strong> tests clustering across many distances at once, not only
+            nearest-neighbour distance. Schools might look clustered at short ranges and less so
+            farther out, or the reverse.
+          </p>
+          <p>
+            Policy use: say at what scales the pattern looks bunched. That is more informative than
+            a single yes/no cluster label.
+          </p>
+        </WhatsThePoint>
         <p>Tool: <strong>Multi-Distance Spatial Cluster Analysis (Ripley’s K Function)</strong>.</p>
         <table class="tool-params">
           <thead>
@@ -321,6 +366,17 @@ const day4LabFlow = `flowchart TB
       </section>
 
       <ExerciseSection id="ex5" number={5} title="School counts and LQ by zone">
+        <WhatsThePoint>
+          <p>
+            First count schools in each zone. Then ask whether the zone has more or fewer schools
+            <em>per person</em> than the Doha-wide average.
+          </p>
+          <p>
+            <strong>Location Quotient (LQ)</strong> answers that. LQ above 1 means relatively more
+            schools per people than the city average used here; below 1 means relatively fewer.
+            Raw counts alone mislead when zones have very different populations.
+          </p>
+        </WhatsThePoint>
         <p>
           Write outputs to the <strong>project geodatabase</strong> so field names are not truncated
           (shapefile limits shorten names like <code>Priv_per_1000</code>). Spatial Join adds a
@@ -479,6 +535,19 @@ const day4LabFlow = `flowchart TB
       </section>
 
       <ExerciseSection id="ex6" number={6} title="Residential points, Near, zone mean">
+        <WhatsThePoint>
+          <p>
+            <strong>Feature To Point</strong> turns each residential polygon into one point that
+            stands in for a home location. <strong>Near</strong> then measures the straight-line
+            distance from that point to the nearest school.
+          </p>
+          <p>
+            Averaging <code>NEAR_DIST</code> by zone answers: how far is a typical home in this
+            zone from the nearest school? That zone mean is today’s main access product. The
+            optional 400 m select is a quick share check (within vs beyond a short walk-scale
+            distance).
+          </p>
+        </WhatsThePoint>
         <p>
           Start from pack layer <code>Doha_Residential_Landuse</code> (35,221). Do not reuse the
           shipped <code>Doha_Residential_Points</code> Near fields for this build — create a fresh
@@ -566,6 +635,17 @@ const day4LabFlow = `flowchart TB
       </section>
 
       <ExerciseSection id="ex7" number={7} title="School→residential and petrol Near">
+        <WhatsThePoint>
+          <p>
+            Two more <strong>Near</strong> checks, run from the school side. First: how close is
+            each school to residential land (for example within 400 m)? Second: how close is each
+            school to a petrol station (for example within 75 m)?
+          </p>
+          <p>
+            These are quick proximity counts for the case story. The layout still centres on zone
+            mean home-to-school distance from Lab D.
+          </p>
+        </WhatsThePoint>
         <ol class="exercise-checklist">
           <ExerciseStep id="d4-ex7-1">
             Export Features from <code>doha-schools</code> →
@@ -622,6 +702,13 @@ const day4LabFlow = `flowchart TB
       </section>
 
       <ExerciseSection id="ex8" number={8} title="Symbolize and check Zone 50 / 57 / 58">
+        <WhatsThePoint>
+          <p>
+            Make the zone mean distance readable on the map. Darker zones sit farther, on average,
+            from the nearest school. Spot-check Zone 50, 57, and 58 so you trust the numbers before
+            you export a page someone else might read.
+          </p>
+        </WhatsThePoint>
         <p>Darker means a longer mean distance.</p>
         <figure class="exercise-figure">
           <img
@@ -649,6 +736,13 @@ const day4LabFlow = `flowchart TB
       </ExerciseSection>
 
       <ExerciseSection id="ex9" number={9} title="Export one layout">
+        <WhatsThePoint>
+          <p>
+            Package the access map for a reader who was not in the lab: clear title, legend in
+            metres, sources, and a line that says the distance is a straight line. The PDF is what
+            a policy reader sees.
+          </p>
+        </WhatsThePoint>
         <ol class="exercise-checklist">
           <ExerciseStep id="d4-ex9-1">
             Insert →
@@ -695,6 +789,13 @@ const day4LabFlow = `flowchart TB
       </ExerciseSection>
 
       <ExerciseSection id="ex10" number={10} title="Write three policy bullets">
+        <WhatsThePoint>
+          <p>
+            Say what the map implies in three short bullets a policy reader can use: the share of
+            homes within vs beyond 400 m, the straight-line limit of the measure, and why Zone 50
+            vs Zone 57 sample size matters when you compare means.
+          </p>
+        </WhatsThePoint>
         <p>
           Use the published case figures: 16,913 points (48.02%) within 400 m; 18,308 points
           (51.98%) beyond 400 m. One sentence must say the distance is a straight line. One
