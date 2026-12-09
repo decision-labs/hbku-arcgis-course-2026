@@ -10,6 +10,6 @@ const { id } = Astro.props;
 <li class="exercise-step">
   <label class="exercise-step-label" for={id}>
     <input type="checkbox" class="exercise-step-check" data-exercise-step id={id} name={id} />
-    <span class="exercise-step-text"><slot /></span>
+    <div class="exercise-step-text"><slot /></div>
   </label>
 </li>
