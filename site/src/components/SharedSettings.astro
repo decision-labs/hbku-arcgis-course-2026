@@ -1,0 +1,47 @@
+---
+/**
+ * Callout for Param|Value settings reused across every tool run in the checklist below.
+ */
+interface Props {
+  title: string;
+  /** Short badge text; default signals reuse for all following steps. */
+  badge?: string;
+}
+
+const { title, badge = 'Used for all below' } = Astro.props;
+---
+
+<aside class="shared-settings" aria-label={`${title}. ${badge}.`}>
+  <div class="shared-settings-head">
+    <span class="shared-settings-icon" aria-hidden="true">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        width="22"
+        height="22"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <!-- One settings block branching to three checklist steps below -->
+        <rect x="7" y="1.5" width="10" height="5" rx="1" />
+        <path d="M12 6.5v3.5" />
+        <path d="M5 10h14" />
+        <path d="M5 10v3.5M12 10v3.5M19 10v3.5" />
+        <rect x="2.5" y="13.5" width="5" height="5" rx="0.75" />
+        <rect x="9.5" y="13.5" width="5" height="5" rx="0.75" />
+        <rect x="16.5" y="13.5" width="5" height="5" rx="0.75" />
+        <path d="M5 20.5v1.5M12 20.5v1.5M19 20.5v1.5" />
+      </svg>
+    </span>
+    <div class="shared-settings-head-text">
+      <p class="shared-settings-badge">{badge}</p>
+      <p class="shared-settings-title">{title}</p>
+    </div>
+  </div>
+  <div class="shared-settings-body">
+    <slot />
+  </div>
+</aside>

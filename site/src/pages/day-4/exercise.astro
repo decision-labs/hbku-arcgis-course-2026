@@ -5,6 +5,7 @@ import ExerciseSection from '../../components/ExerciseSection.astro';
 import ExerciseStep from '../../components/ExerciseStep.astro';
 import HypothesisCallout from '../../components/HypothesisCallout.astro';
 import MermaidDiagram from '../../components/MermaidDiagram.astro';
+import SharedSettings from '../../components/SharedSettings.astro';
 import WhatsThePoint from '../../components/WhatsThePoint.astro';
 import { exerciseStorageKey } from '../../data/exercise-storage';
 
@@ -394,21 +395,23 @@ const day4LabFlow = `flowchart TB
             Spatial Join.
           </figcaption>
         </figure>
-        <p>
-          Spatial Join — shared settings for all three zone count runs. Only Join Features and
-          Output change per step.
-        </p>
-        <table class="tool-params">
-          <thead>
-            <tr><th>Param</th><th>Value</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Target Features</td><td><code>doha-zones-population-2019</code></td></tr>
-            <tr><td>Join Operation</td><td><code>Join one to one</code></td></tr>
-            <tr><td>Match Option</td><td><code>Intersect</code></td></tr>
-            <tr><td>Search Radius</td><td><code>0</code></td></tr>
-          </tbody>
-        </table>
+        <SharedSettings title="Spatial Join — shared settings">
+          <p>
+            Keep these the same for all three zone-count runs below. Only Join Features and Output
+            change per step.
+          </p>
+          <table class="tool-params">
+            <thead>
+              <tr><th>Param</th><th>Value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Target Features</td><td><code>doha-zones-population-2019</code></td></tr>
+              <tr><td>Join Operation</td><td><code>Join one to one</code></td></tr>
+              <tr><td>Match Option</td><td><code>Intersect</code></td></tr>
+              <tr><td>Search Radius</td><td><code>0</code></td></tr>
+            </tbody>
+          </table>
+        </SharedSettings>
         <ol class="exercise-checklist">
           <ExerciseStep id="d4-ex5-1">
             Spatial Join private schools → <code>Doha_Zones_Private_Schools</code>. Use the shared
@@ -451,33 +454,35 @@ const day4LabFlow = `flowchart TB
           </ExerciseStep>
         </ol>
 
-        <p>
-          Field Calculator — shared settings for every new field below (Python 3). Add each field as
-          Double, then paste the matching expression under that step.
-        </p>
-        <table class="tool-params">
-          <thead>
-            <tr><th>Param</th><th>Value</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Expression Type</td><td><code>Python 3</code></td></tr>
-            <tr><td>Field Type</td><td><code>Double</code></td></tr>
-            <tr><td>Count field name</td><td><code>Join_Count</code></td></tr>
-            <tr><td>Population field name</td><td><code>Population</code></td></tr>
-          </tbody>
-        </table>
-        <p>LQ denominators (Doha-wide totals used in the Field Calculator expressions):</p>
-        <table class="tool-params">
-          <thead>
-            <tr><th>Param</th><th>Value</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Private school count</td><td><code>76</code></td></tr>
-            <tr><td>Public school count</td><td><code>65</code></td></tr>
-            <tr><td>All school count</td><td><code>141</code></td></tr>
-            <tr><td>Zone population sum (2019)</td><td><code>977009</code></td></tr>
-          </tbody>
-        </table>
+        <SharedSettings title="Field Calculator — shared settings">
+          <p>
+            Reuse these for every new field below (Python 3). Add each field as Double, then paste
+            the matching expression under that step.
+          </p>
+          <table class="tool-params">
+            <thead>
+              <tr><th>Param</th><th>Value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Expression Type</td><td><code>Python 3</code></td></tr>
+              <tr><td>Field Type</td><td><code>Double</code></td></tr>
+              <tr><td>Count field name</td><td><code>Join_Count</code></td></tr>
+              <tr><td>Population field name</td><td><code>Population</code></td></tr>
+            </tbody>
+          </table>
+          <p>LQ denominators (Doha-wide totals used in the Field Calculator expressions):</p>
+          <table class="tool-params">
+            <thead>
+              <tr><th>Param</th><th>Value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Private school count</td><td><code>76</code></td></tr>
+              <tr><td>Public school count</td><td><code>65</code></td></tr>
+              <tr><td>All school count</td><td><code>141</code></td></tr>
+              <tr><td>Zone population sum (2019)</td><td><code>977009</code></td></tr>
+            </tbody>
+          </table>
+        </SharedSettings>
         <ol class="exercise-checklist" start={4}>
           <ExerciseStep id="d4-ex5-4">
             On <code>Doha_Zones_Private_Schools</code>, add <code>Priv_per_1000</code> and
