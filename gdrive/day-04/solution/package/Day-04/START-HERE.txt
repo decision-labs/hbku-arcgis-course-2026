@@ -7,11 +7,12 @@ Published figures from the case slides:
 - Zone 50: NEAR_DIST 1,522.53 m, Join_Count 3,320
 - Zone 57: NEAR_DIST 10,941.88 m, Join_Count 1
 - Zone 58: NEAR_DIST null (no residential points)
+- Access-map filter used in class: Join_Count > 0 And NEAR_DIST IS NOT NULL (11 of 57 zones have Join_Count = 0 on the check layer). Proxy only — no visa/family fields on these 57 zones.
 
 Land use sources (also in Data\landuse\day04-landuse.gdb):
 - Doha_Landuse — source, 221,007 polygons
 - Doha_Residential_Landuse — derived, 35,221
 - Doha_Residential_Points — derived, 35,221 (includes NEAR fields)
 
-Source line for layouts:
+Source credit:
 Qatar GISnet, GIS Center, Ministry of Municipality. Residential land use: Ministry of Municipality. Distance is a straight line.

@@ -6,7 +6,7 @@ Day 4 start package: Doha schools — clustering, LQ, and build zone school acce
 4. Add schools, zones, municipality, study area, population 2019, residential land use, and petrol from Data\.
 5. Run ANN, Kernel Density (needs Spatial Analyst), and Ripley’s K; then zone LQ; then Feature To Point → Near → Spatial Join mean NEAR_DIST.
 6. Symbolize your zone-access layer. Optionally compare to Data\zones\doha-zones-school-access.shp.
-7. Export one layout PDF and write three short policy bullets.
+7. Definition Query: Join_Count > 0 And NEAR_DIST IS NOT NULL (exclude zones with no residential points). Write three short policy bullets.
 
 Checks:
 - CRS is QND95 / EPSG:2932. Distances are planar metres.

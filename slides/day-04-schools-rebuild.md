@@ -49,7 +49,7 @@ Use **QND95 (EPSG:2932)** for distance work. Planar metres match course copy.
 6. **LQ:** Spatial Join schools → population zones; Calculate Field with denominators 76/977009, 65/977009, 141/977009.
 7. **Access:** Feature To Point (Inside) on `Doha_Residential_Landuse` → Near to 141 schools (Planar) → Spatial Join to zones with **Mean** `NEAR_DIST`.
 8. Extra Near: schools→residential (400 m); schools→petrol (75 m; published result **0 of 141**).
-9. Layout + three policy bullets. Optionally compare to `doha-zones-school-access.shp`.
+9. Symbolize mean `NEAR_DIST`; Definition Query `Join_Count > 0 And NEAR_DIST IS NOT NULL` (exclude zones with no `RULEID` 1–2 residential points — pack proxy only; no visa/family fields on these 57 zones). Three policy bullets. Optionally compare to `doha-zones-school-access.shp` (11 of 57 zones have `Join_Count = 0`).
 
 ### RULEID trap
 

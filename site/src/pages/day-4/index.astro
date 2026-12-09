@@ -15,7 +15,8 @@ const base = import.meta.env.BASE_URL;
     <HypothesisCallout text="Residential areas in some Doha zones sit farther from the nearest mapped school than others." />
     <p class="lede">
       Today&apos;s learning outcome is to run the schools analysis chain, build a zone mean-distance
-      layer, then make one page that says what the zone means show and what they leave out.
+      layer, drop zones with no residential points from the access map, then write three short
+      bullets on what the zone means show and what they leave out.
     </p>
 
     <h2>Today&apos;s flow</h2>
@@ -23,7 +24,7 @@ const base = import.meta.env.BASE_URL;
       <li>Short concepts: mapped schools, clustering, and nearest distance</li>
       <li><strong>Labs A–C:</strong> add pack layers; ANN / Kernel Density / Ripley’s K; zone LQ</li>
       <li><strong>Labs D–E:</strong> Feature To Point → Near → zone mean access; petrol check</li>
-      <li><strong>Lab F:</strong> symbolize <code>NEAR_DIST</code>, export one layout, write three policy bullets</li>
+      <li><strong>Lab F:</strong> symbolize <code>NEAR_DIST</code>, exclude zones with no residential points, write three policy bullets</li>
     </ol>
 
     <ul class="clean">

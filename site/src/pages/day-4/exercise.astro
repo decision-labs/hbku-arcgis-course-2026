@@ -14,11 +14,6 @@ const uiBase = `${base}slides/day-01/ui`;
 const addDataIcon = `${uiBase}/add-data.png`;
 const symbologyRightClickCue = `${uiBase}/symbology-right-click.png`;
 const symbologyGraduatedColorsCue = `${uiBase}/symbology-graduated-colors.png`;
-const insertNewLayoutCue = `${uiBase}/insert-new-layout-a4-landscape.png`;
-const insertMapFrameCue = `${uiBase}/insert-map-frame-button.png`;
-const insertMapSurroundsCue = `${uiBase}/insert-map-surrounds.png`;
-const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
-
 const day4LabFlow = `flowchart TB
   S["schools: public 65 · private 76 · combined 141"]
   Z["zones + municipality + study area"]
@@ -36,11 +31,11 @@ const day4LabFlow = `flowchart TB
   Z --> SJ
   S --> Extra["Lab E: school to residential Near · petrol Near"]
   Pet --> Extra
-  SJ --> Page["Lab F: layout + three policy bullets"]
+  SJ --> Page["Lab F: map · exclude non-residential · bullets"]
   SJ -.-> Check["Optional check: doha-zones-school-access"]`;
 ---
 
-<BaseLayout title="Day 4 exercises" description="Day 4 schools workflow: clustering, location quotients, build zone school-access, then one layout.">
+<BaseLayout title="Day 4 exercises" description="Day 4 schools workflow: clustering, location quotients, build zone school-access, exclude non-residential zones, then three policy bullets.">
   <div class="wrap exercise-prose">
     <p class="meta"><a href={`${base}day-4/`}>Day 4</a></p>
     <h1>Day 4 exercises</h1>
@@ -48,7 +43,7 @@ const day4LabFlow = `flowchart TB
     <p class="lede">
       Build the schools analysis chain in ArcGIS Pro: clustering tools, school counts relative to
       zone population, then mean nearest-school distance by zone from residential points.
-      End with one layout and three short policy bullets.
+      Exclude zones with no residential points from the access map, then write three short policy bullets.
     </p>
     <p class="lede">
       Download the <a href={`${base}day-4/data/`} target="_blank" rel="noopener noreferrer">Day 4 start package</a>,
@@ -82,9 +77,9 @@ const day4LabFlow = `flowchart TB
         <li><a href="#ex6">Exercise 6: residential points, Near, zone mean</a></li>
         <li><a href="#lab-e">Lab E: extra Near checks</a></li>
         <li><a href="#ex7">Exercise 7: school→residential and petrol</a></li>
-        <li><a href="#lab-f">Lab F: map and export</a></li>
+        <li><a href="#lab-f">Lab F: map, exclude, bullets</a></li>
         <li><a href="#ex8">Exercise 8: symbolize and check Zone 50 / 57 / 58</a></li>
-        <li><a href="#ex9">Exercise 9: export one layout</a></li>
+        <li><a href="#ex9">Exercise 9: exclude non-residential zones</a></li>
         <li><a href="#ex10">Exercise 10: write three policy bullets</a></li>
       </ol>
     </nav>
@@ -682,7 +677,7 @@ const day4LabFlow = `flowchart TB
         <h2 id="lab-e-title">Lab E — extra Near checks</h2>
         <p>
           Goal: reverse distance from schools to residential land use, and school distance to petrol
-          stations. These support the case narrative; the layout still centres on zone mean distance.
+          stations. These support the case narrative; the access map still centres on zone mean distance.
         </p>
       </section>
 
@@ -742,10 +737,10 @@ const day4LabFlow = `flowchart TB
       </ExerciseSection>
 
       <section id="lab-f" class="exercise-lab-banner" aria-labelledby="lab-f-title">
-        <h2 id="lab-f-title">Lab F — map and export</h2>
+        <h2 id="lab-f-title">Lab F — map, exclude, bullets</h2>
         <p>
-          Goal: one graduated-colour map of your zone mean <code>NEAR_DIST</code>, one layout PDF,
-          and three short policy bullets.
+          Goal: one graduated-colour map of zone mean <code>NEAR_DIST</code>, a definition query
+          that drops zones with no residential points, and three short policy bullets.
         </p>
       </section>
 
@@ -754,7 +749,7 @@ const day4LabFlow = `flowchart TB
           <p>
             Make the zone mean distance readable on the map. Darker zones sit farther, on average,
             from the nearest school. Spot-check Zone 50, 57, and 58 so you trust the numbers before
-            you export a page someone else might read.
+            you decide which zones belong in a school-access reading.
           </p>
         </WhatsThePoint>
         <p>Darker means a longer mean distance.</p>
@@ -783,63 +778,79 @@ const day4LabFlow = `flowchart TB
         </ol>
       </ExerciseSection>
 
-      <ExerciseSection id="ex9" number={9} title="Export one layout">
+      <ExerciseSection id="ex9" number={9} title="Exclude non-residential zones">
         <WhatsThePoint>
           <p>
-            Package the access map for a reader who was not in the lab: clear title, legend in
-            metres, sources, and a line that says the distance is a straight line. The PDF is what
-            a policy reader sees.
+            In Qatar, some zones hold large expatriate worker populations without families — often in
+            industrial or labour-camp style settings. A school-access map that treats those zones like
+            family neighbourhoods misleads. This pack has no visa or household-composition fields for
+            the 57 Doha zones, so you cannot label “expat without families” directly. What you
+            <em>can</em> detect is a usable proxy: zones with
+            <strong>no residential land-use points</strong> (<code>RULEID IN (1, 2)</code> → Feature To
+            Point → Spatial Join). On your access layer those zones show
+            <code>Join_Count = 0</code> and null <code>NEAR_DIST</code> (Zone 58 is the class example).
+            Exclude them from the access map before you write policy bullets.
           </p>
         </WhatsThePoint>
+        <p>
+          Published check layer: <strong>11 of 57</strong> zones have
+          <code>Join_Count = 0</code>. Day 2 household fields (<code>HHD_QATARI</code>,
+          <code>Qatari_Hhd_Pct</code>) sit on a different 91-zone system and are not in this pack — do
+          not invent a join for this step.
+        </p>
+        <p>First find the zones the proxy would drop:</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Layer</td><td><code>Doha_Zones_School_Access</code></td></tr>
+            <tr><td>Select By Attributes</td><td><code>Join_Count = 0</code></td></tr>
+          </tbody>
+        </table>
         <ol class="exercise-checklist">
           <ExerciseStep id="d4-ex9-1">
-            Insert →
-            <span class="ui-control">
-              <img class="ui-icon" src={insertNewLayoutCue} alt="" aria-hidden="true" />
-              <strong>New Layout</strong>
-            </span>
-            → A4 Landscape.
+            Open the attribute table for <code>Doha_Zones_School_Access</code>. Run Select By
+            Attributes with <code>Join_Count = 0</code>. Confirm Zone 58 is selected and note how many
+            zones match (check layer: 11). Clear the selection when you have counted them.
           </ExerciseStep>
           <ExerciseStep id="d4-ex9-2">
-            Insert →
-            <span class="ui-control">
-              <img class="ui-icon" src={insertMapFrameCue} alt="" aria-hidden="true" />
-              <strong>Map Frame</strong>
-            </span>
-            → drag a large frame with a margin.
+            Optional cross-check: open <code>doha-zones-population-2019</code> and look up the same
+            <code>ZONE_NO</code> values. Some excluded zones still show a non-null
+            <code>Population</code> (for example Zone 58). That is people counted without
+            <code>RULEID IN (1, 2)</code> residential polygons in the Near chain — a reminder that
+            land-use residential is not the same as “no one lives there.”
           </ExerciseStep>
+        </ol>
+        <p>Then keep only zones with a residential-based mean distance on the map:</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Layer</td><td><code>Doha_Zones_School_Access</code></td></tr>
+            <tr><td>Definition Query</td><td><code>Join_Count &gt; 0 And NEAR_DIST IS NOT NULL</code></td></tr>
+          </tbody>
+        </table>
+        <ol class="exercise-checklist" start={3}>
           <ExerciseStep id="d4-ex9-3">
-            Insert →
-            <span class="ui-control">
-              <img class="ui-icon" src={insertMapSurroundsCue} alt="" aria-hidden="true" />
-              <strong>Legend</strong>
-            </span>
-            and rename the heading to mean distance to the nearest school, metres.
+            Right-click <code>Doha_Zones_School_Access</code> → Properties → Definition Query → New
+            definition query. Paste
+            <code>Join_Count &gt; 0 And NEAR_DIST IS NOT NULL</code>. Apply.
           </ExerciseStep>
           <ExerciseStep id="d4-ex9-4">
-            Insert →
-            <span class="ui-control">
-              <img class="ui-icon" src={insertGraphicsTextCue} alt="" aria-hidden="true" />
-              <strong>Text</strong>
-            </span>
-            for the title: Mean nearest-school distance by zone, Doha.
+            Confirm Zone 58 is gone from the map and table. Zone 50 and Zone 57 remain. Zone 57 still
+            has only 1 residential point — the proxy removes empty residential zones; it does not fix
+            thin samples or tell you who lives in a zone.
           </ExerciseStep>
-          <ExerciseStep id="d4-ex9-5">
-            Add a source line: Source: Qatar GISnet, GIS Center, Ministry of Municipality.
-            Residential land use: Ministry of Municipality. Population: zone population 2019
-            (pack layer).
-          </ExerciseStep>
-          <ExerciseStep id="d4-ex9-6">
-            Add one more line: The distance is a straight line.
-          </ExerciseStep>
-          <ExerciseStep id="d4-ex9-7">Share → Export Layout → PDF. Open the PDF once and read it.</ExerciseStep>
+          <ExerciseStep id="d4-ex9-5">Save the project.</ExerciseStep>
         </ol>
       </ExerciseSection>
 
       <ExerciseSection id="ex10" number={10} title="Write three policy bullets">
         <WhatsThePoint>
           <p>
-            Say what the map implies in three short bullets a policy reader can use: the share of
+            Say what the filtered map implies in three short bullets a policy reader can use: the share of
             homes within vs beyond 400 m, the straight-line limit of the measure, and why Zone 50
             vs Zone 57 sample size matters when you compare means.
           </p>
@@ -862,9 +873,8 @@ const day4LabFlow = `flowchart TB
       <li>You have ANN notes (and Ripley’s K tables); Kernel Density rasters if Spatial Analyst is on.</li>
       <li>You have zone LQ fields for private, public, and all schools, and a Graduated Colors map of <code>All_LQ</code>.</li>
       <li>You built <code>Doha_Zones_School_Access</code> with mean <code>NEAR_DIST</code>.</li>
-      <li>The legend is mean distance to the nearest school, in metres.</li>
-      <li>The page names Doha, the source line, and that the distance is a straight line.</li>
-      <li>You have read Zone 50 (3,320 points), Zone 57 (1 point), and Zone 58 (null).</li>
+      <li>You applied <code>Join_Count &gt; 0 And NEAR_DIST IS NOT NULL</code> so zones with no residential points (for example Zone 58) are off the access map.</li>
+      <li>You have read Zone 50 (3,320 points), Zone 57 (1 point), and Zone 58 (excluded / null).</li>
       <li>You have three short policy bullets.</li>
     </ul>
 

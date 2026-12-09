@@ -45,7 +45,7 @@ export const day4Slides: Slide[] = [
       '1. Short concepts: schools, clustering, and nearest distance',
       '2. Lab A–C: add pack layers; ANN / Kernel Density / Ripley’s K; zone LQ',
       '3. Lab D–E: build residential Near and zone mean access; petrol check',
-      '4. Lab F: one school-access layout and three short bullets',
+      '4. Lab F: symbolize access, exclude non-residential zones, three short bullets',
     ],
     notes: [
       'Keep the click-paths on the Exercise page.',
@@ -281,17 +281,18 @@ export const day4Slides: Slide[] = [
   },
   {
     id: 'map-page',
-    title: 'What must be on the page',
+    title: 'Who belongs on the school-access map',
     body: [
-      'Title',
-      'Legend in metres',
-      'Source: Qatar GISnet, GIS Center, Ministry of Municipality. Residential land use: Ministry of Municipality.',
-      'The distance is a straight line',
+      'Some Doha zones house workers without families (often industrial / labour-camp style).',
+      'Treating those zones like family neighbourhoods misleads school-access averages.',
+      'This pack cannot see visa or family status.',
+      'Proxy you can apply: drop zones with `Join_Count = 0` / null `NEAR_DIST` (no `RULEID` 1–2 residential points).',
     ],
     notes: [
-      'The title names mean nearest-school distance and Doha.',
-      'If the legend still says NEAR_DIST, label it in plain English.',
-      'Do not add a census source. This case does not cite one.',
+      'Zone 58 is the class example of null NEAR_DIST.',
+      'Check layer: 11 of 57 zones have Join_Count = 0.',
+      'Day 2 household fields sit on 91 census zones, not these 57 Doha zones — do not invent a join in class.',
+      'Zone 57 stays after the filter (Join_Count = 1). Thin samples are a separate honesty problem.',
     ],
   },
   {
@@ -300,7 +301,7 @@ export const day4Slides: Slide[] = [
     emphasis: 'title',
     body: [
       'Symbolize mean `NEAR_DIST` on the zone-access layer you built.',
-      'Export one A4 layout PDF.',
+      'Definition Query: `Join_Count > 0 And NEAR_DIST IS NOT NULL`.',
       'Write three bullets: pattern, limit, and why point counts matter for zone comparisons.',
     ],
     notes: [
