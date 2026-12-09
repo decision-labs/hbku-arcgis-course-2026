@@ -383,6 +383,17 @@ const day4LabFlow = `flowchart TB
           <code>Join_Count</code> field (school count per zone); use that name in the expressions
           below.
         </p>
+        <p>Where to find <strong>Spatial Join</strong>:</p>
+        <figure class="exercise-figure">
+          <img
+            src={`${base}slides/day-04/find-spatial-join.png`}
+            alt="ArcGIS Pro Analysis tab Tools gallery showing Spatial Join next to Pairwise Buffer and Summarize Within"
+          />
+          <figcaption>
+            Analysis tab → Tools gallery → Spatial Join. Or Analysis → Tools (toolbox) → search
+            Spatial Join.
+          </figcaption>
+        </figure>
         <p>
           Spatial Join — shared settings for all three zone count runs. Only Join Features and
           Output change per step.
@@ -603,7 +614,10 @@ const day4LabFlow = `flowchart TB
           </ExerciseStep>
         </ol>
 
-        <p>Tool: <strong>Spatial Join</strong> (zone mean access).</p>
+        <p>
+          Tool: <strong>Spatial Join</strong> (zone mean access). Same place as in
+          <a href="#ex5">Exercise 5</a>.
+        </p>
         <table class="tool-params">
           <thead>
             <tr><th>Param</th><th>Value</th></tr>
