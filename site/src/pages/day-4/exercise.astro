@@ -210,10 +210,16 @@ const day4LabFlow = `flowchart TB
       </section>
 
       <ExerciseSection id="ex2" number={2} title="Average Nearest Neighbor">
-        <p>
-          Tool: <strong>Average Nearest Neighbor</strong> (Spatial Statistics). Distance method:
-          Euclidean. Leave Generate Report unchecked if the option appears.
-        </p>
+        <p>Tool: <strong>Average Nearest Neighbor</strong> (Spatial Statistics).</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Distance Method</td><td><code>Euclidean</code></td></tr>
+            <tr><td>Generate Report</td><td><code>unchecked</code> <span class="tool-param-blank">(if the option appears)</span></td></tr>
+          </tbody>
+        </table>
         <ol class="exercise-checklist">
           <ExerciseStep id="d4-ex2-1">
             Run Average Nearest Neighbor on <code>doha-private-schools</code>. Open Geoprocessing
@@ -228,11 +234,17 @@ const day4LabFlow = `flowchart TB
       </ExerciseSection>
 
       <ExerciseSection id="ex3" number={3} title="Kernel Density (1,000 m)">
-        <p>
-          Tool: <strong>Kernel Density</strong> (Spatial Analyst). Population field: None. Search
-          radius: 1,000 metres. Output cell size can stay at the tool default (the case used about
-          45.5 m).
-        </p>
+        <p>Tool: <strong>Kernel Density</strong> (Spatial Analyst).</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Population Field</td><td><code>None</code></td></tr>
+            <tr><td>Search Radius</td><td><code>1000</code> <span class="tool-param-blank">(metres)</span></td></tr>
+            <tr><td>Output Cell Size</td><td><span class="tool-param-blank">tool default</span> <span class="tool-param-blank">(case used ~45.5 m)</span></td></tr>
+          </tbody>
+        </table>
         <ol class="exercise-checklist">
           <ExerciseStep id="d4-ex3-1">
             Run Kernel Density for private schools → output raster name e.g.
@@ -248,13 +260,21 @@ const day4LabFlow = `flowchart TB
       </ExerciseSection>
 
       <ExerciseSection id="ex4" number={4} title="Ripley’s K">
-        <p>
-          Tool: <strong>Multi-Distance Spatial Cluster Analysis (Ripley’s K Function)</strong>.
-          Weight Field: None. Confidence envelope: 99 permutations (0,9,99,999 style setting as
-          offered). Boundary correction: Ripley’s edge correction formula. Study Area Method: User
-          provided study area feature class → <code>doha-study-area</code>. Leave Beginning Distance
-          and Distance Increment blank.
-        </p>
+        <p>Tool: <strong>Multi-Distance Spatial Cluster Analysis (Ripley’s K Function)</strong>.</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Weight Field</td><td><code>None</code></td></tr>
+            <tr><td>Confidence Envelope</td><td><code>99</code> <span class="tool-param-blank">permutations (0 / 9 / 99 / 999 style setting as offered)</span></td></tr>
+            <tr><td>Boundary Correction</td><td><code>Ripley’s edge correction formula</code></td></tr>
+            <tr><td>Study Area Method</td><td><code>User provided study area feature class</code></td></tr>
+            <tr><td>Study Area Feature Class</td><td><code>doha-study-area</code></td></tr>
+            <tr><td>Beginning Distance</td><td><span class="tool-param-blank">(leave blank)</span></td></tr>
+            <tr><td>Distance Increment</td><td><span class="tool-param-blank">(leave blank)</span></td></tr>
+          </tbody>
+        </table>
         <ol class="exercise-checklist">
           <ExerciseStep id="d4-ex4-1">
             Run for private schools. Output table e.g. <code>Doha_Private_Schools_RipleyK</code>.
@@ -282,11 +302,22 @@ const day4LabFlow = `flowchart TB
           Write outputs to the <strong>project geodatabase</strong> so field names are not truncated
           (shapefile limits shorten names like <code>Priv_per_1000</code>).
         </p>
+        <p>Shared Spatial Join settings for the zone count layers:</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Target Features</td><td><code>doha-zones-population-2019</code></td></tr>
+            <tr><td>Join Operation</td><td><code>Join one to one</code></td></tr>
+            <tr><td>Match Option</td><td><code>Intersect</code></td></tr>
+            <tr><td>Search Radius</td><td><code>0</code></td></tr>
+          </tbody>
+        </table>
         <ol class="exercise-checklist">
           <ExerciseStep id="d4-ex5-1">
-            Spatial Join: Target = <code>doha-zones-population-2019</code>; Join Features =
-            <code>doha-private-schools</code>; Join Operation = Join one to one; Match Option =
-            Intersect; Search Radius = 0. Output: <code>Doha_Zones_Private_Schools</code>.
+            Spatial Join with Join Features = <code>doha-private-schools</code>. Output:
+            <code>Doha_Zones_Private_Schools</code>.
           </ExerciseStep>
           <ExerciseStep id="d4-ex5-2">
             Repeat with public schools → <code>Doha_Zones_Public_Schools</code>.
@@ -328,30 +359,70 @@ const day4LabFlow = `flowchart TB
           shipped <code>Doha_Residential_Points</code> Near fields for this build — create a fresh
           point layer in your project geodatabase.
         </p>
+        <p>Tool: <strong>Feature To Point</strong>. Expect 35,221 points.</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Input Features</td><td><code>Doha_Residential_Landuse</code></td></tr>
+            <tr><td>Output Feature Class</td><td><code>Doha_Residential_Points</code> <span class="tool-param-blank">(project geodatabase)</span></td></tr>
+            <tr><td>Inside</td><td><code>checked</code></td></tr>
+          </tbody>
+        </table>
         <ol class="exercise-checklist">
           <ExerciseStep id="d4-ex6-1">
-            Feature To Point: Input = <code>Doha_Residential_Landuse</code>; Output =
-            <code>Doha_Residential_Points</code> in the project geodatabase; check
-            <strong>Inside</strong>. Expect 35,221 points.
+            Run Feature To Point with the settings above.
           </ExerciseStep>
+        </ol>
+
+        <p>Tool: <strong>Near</strong> (Analysis).</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Input Features</td><td><code>Doha_Residential_Points</code> <span class="tool-param-blank">(your fresh points)</span></td></tr>
+            <tr><td>Near Features</td><td><code>doha-schools</code> <span class="tool-param-blank">(141)</span></td></tr>
+            <tr><td>Search Radius</td><td><span class="tool-param-blank">(leave blank)</span></td></tr>
+            <tr><td>Location</td><td><code>unchecked</code></td></tr>
+            <tr><td>Angle</td><td><code>unchecked</code></td></tr>
+            <tr><td>Method</td><td><code>Planar</code></td></tr>
+          </tbody>
+        </table>
+        <ol class="exercise-checklist" start={2}>
           <ExerciseStep id="d4-ex6-2">
-            Near (Analysis): Input = your residential points; Near Features =
-            <code>doha-schools</code> (141); Search Radius blank; Location and Angle unchecked;
-            Method = Planar. Run.
+            Run Near with the settings above.
           </ExerciseStep>
           <ExerciseStep id="d4-ex6-3">
             Optional check: Select By Attributes on the points,
             <code>NEAR_DIST &lt;= 400</code>. The published case figures are 16,913 points (48.02%)
             within 400 m and 18,308 (51.98%) beyond.
           </ExerciseStep>
+        </ol>
+
+        <p>Tool: <strong>Spatial Join</strong> (zone mean access).</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Target Features</td><td><code>doha-zones</code></td></tr>
+            <tr><td>Join Features</td><td><code>Doha_Residential_Points</code> <span class="tool-param-blank">(with NEAR_DIST)</span></td></tr>
+            <tr><td>Output Feature Class</td><td><code>Doha_Zones_School_Access</code></td></tr>
+            <tr><td>Join Operation</td><td><code>Join one to one</code></td></tr>
+            <tr><td>Keep All Target Features</td><td><code>checked</code></td></tr>
+            <tr><td>Match Option</td><td><code>Intersect</code></td></tr>
+            <tr><td>NEAR_DIST merge rule</td><td><code>Mean</code></td></tr>
+          </tbody>
+        </table>
+        <ol class="exercise-checklist" start={4}>
           <ExerciseStep id="d4-ex6-4">
-            Spatial Join: Target = <code>doha-zones</code>; Join Features = residential points with
-            <code>NEAR_DIST</code>; Output = <code>Doha_Zones_School_Access</code>; Join one to one;
-            Keep all target features; Match = Intersect.
+            Run Spatial Join with the settings above (set the field-map merge rule for
+            <code>NEAR_DIST</code> to Mean before you run).
           </ExerciseStep>
           <ExerciseStep id="d4-ex6-5">
-            In the Spatial Join field map, set merge rule for <code>NEAR_DIST</code> to
-            <strong>Mean</strong>. Run. You should get 57 zones with mean distance and a join count.
+            Confirm 57 zones with mean distance and a join count.
           </ExerciseStep>
           <ExerciseStep id="d4-ex6-6">
             Optional: add <code>Data\zones\doha-zones-school-access.shp</code> and compare
@@ -375,16 +446,44 @@ const day4LabFlow = `flowchart TB
             Export Features from <code>doha-schools</code> →
             <code>Doha_Schools_Residential_Near</code> in the project geodatabase.
           </ExerciseStep>
+        </ol>
+
+        <p>Tool: <strong>Near</strong> (schools → residential).</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Input Features</td><td><code>Doha_Schools_Residential_Near</code></td></tr>
+            <tr><td>Near Features</td><td><code>Doha_Residential_Landuse</code></td></tr>
+            <tr><td>Method</td><td><code>Planar</code></td></tr>
+          </tbody>
+        </table>
+        <ol class="exercise-checklist" start={2}>
           <ExerciseStep id="d4-ex7-2">
-            Near: Input = that copy; Near Features = <code>Doha_Residential_Landuse</code>; Planar.
-            Select <code>NEAR_DIST &lt;= 400</code> and note how many of 141 schools fall within 400 m
-            of residential land use.
+            Run Near with the settings above. Select <code>NEAR_DIST &lt;= 400</code> and note how
+            many of 141 schools fall within 400 m of residential land use.
           </ExerciseStep>
+        </ol>
+
+        <p>
+          Export another copy of <code>doha-schools</code> →
+          <code>Doha_Schools_Petrol_Near</code>, then run Near:
+        </p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Input Features</td><td><code>Doha_Schools_Petrol_Near</code></td></tr>
+            <tr><td>Near Features</td><td><code>doha-petrol-stations</code></td></tr>
+            <tr><td>Method</td><td><code>Planar</code></td></tr>
+          </tbody>
+        </table>
+        <ol class="exercise-checklist" start={3}>
           <ExerciseStep id="d4-ex7-3">
-            Export another copy of <code>doha-schools</code> →
-            <code>Doha_Schools_Petrol_Near</code>. Near to <code>doha-petrol-stations</code>. Select
-            <code>NEAR_DIST &lt;= 75</code>. The published case result is 0 of 141 schools within 75 m
-            of a mapped petrol station.
+            Run Near with the settings above. Select <code>NEAR_DIST &lt;= 75</code>. The published
+            case result is 0 of 141 schools within 75 m of a mapped petrol station.
           </ExerciseStep>
         </ol>
       </ExerciseSection>
