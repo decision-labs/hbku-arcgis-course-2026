@@ -2,7 +2,7 @@ Day 3 start package: who is outside 5 km of a mapped healthcare facility.
 
 1. Unzip wherever you keep course files. Keep the root folder named Day-03.
 2. Read the Day 3 Exercise page for the numbered steps.
-3. Open ArcGIS Pro and create a new blank map project (do not rely on D: paths).
+3. Open ArcGIS Pro and create a new blank map project.
 4. Add Data\facilities\healthcare-facilities.shp (42 points: PHCC + HMC).
 5. Add Data\blocks\census-blocks-2020.shp (Census 2020 population).
 6. Optional context: Data\zones\zone-2020.shp.

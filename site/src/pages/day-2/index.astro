@@ -23,13 +23,14 @@ const base = import.meta.env.BASE_URL;
       <li>Short concepts: join keys, counts, shares, and what the hypothesis asks</li>
       <li><strong>Lab A:</strong> add zones and the economic-sector layer, join on <code>ZONE_NO</code></li>
       <li>Short concepts: what counts show, what shares show, and what not to claim</li>
-      <li><strong>Lab B:</strong> map one indicator, export one layout, write three policy bullets</li>
+      <li><strong>Lab B:</strong> map one indicator, export one layout, write three short findings</li>
     </ol>
 
     <ul class="clean">
       <li>The start pack should open with a blank project, not a finished <code>.aprx</code>.</li>
       <li>The public-facing output is one map, not a stack of geoprocessing steps.</li>
-      <li>Use QND95 where distance matters. Do not ship <code>D:</code> paths in participant materials.</li>
+      <li>Use QND95 where distance matters.</li>
+      <li>Optional on the exercise page: Qatari household share by zone and POI counts by zone.</li>
     </ul>
 
     <nav class="hub-links" aria-label="Day 2">
@@ -58,9 +59,9 @@ const base = import.meta.env.BASE_URL;
 
     <h2>Start downloads</h2>
     <p>
-      The participant pack should contain a clean zone layer and the economic-sector layer
-      (counts of economically active people by sector). The zone start data must not ship with a
-      pre-solved <code>POP_DENS</code> field if density is later part of the exercise.
+      The start pack has a clean zone layer and the economic-sector layer (counts of economically
+      active people by sector). Derive density in the exercise if you need it—the zones layer does
+      not include a finished <code>POP_DENS</code> field.
     </p>
     <div class="btn-row">
       <DriveLink href={links.day02StartDatasets} label="Day 2 datasets" />

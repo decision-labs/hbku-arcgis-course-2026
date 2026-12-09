@@ -44,7 +44,7 @@ Private-sector employment dominates in some zones.
 
 `Total_Econ` is size (economically active people).
 
-`Prvt_Pct` is composition (private share).
+`Prvt_Pct` is composition (the private sector's share).
 
 ^ Final map is Prvt_Pct because the claim is dominance.
 
@@ -113,7 +113,7 @@ Not today's lab. The name returns later this week.
 
 `Private`: private-sector count (still a count).
 
-`Prvt_Pct`: private share of that total, in percent.
+`Prvt_Pct`: the private sector's share of that total, in percent.
 
 ^ Hypothesis is about dominance, so the final map is a share.
 ^ Counts help with scale.

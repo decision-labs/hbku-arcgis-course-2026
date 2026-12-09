@@ -11,7 +11,9 @@
   "notes": [
     "Official GIS Qatar Census_District table for population by major economic sector (2020).",
     "Live service is district-keyed (DIST_NO) with sector counts; it does not ship Prvt_Pct.",
-    "Classroom CSV is a 91-row zone-level table (ZONE_NO) prepared for the Day 2 attribute join, with Total_Econ and sector percentage fields used in class."
+    "Classroom CSV is 91 rows on ZONE_NO with sector counts only; students Calculate Field for *_Pct.",
+    "Classroom CSV is 91 rows on ZONE_NO with sector counts only; students Calculate Field for *_Pct.",
+    "Classroom CSV is 91 rows on ZONE_NO with sector counts only; students Calculate Field for *_Pct."
   ],
   "captured_at_utc": "2026-12-08T15:05:00+00:00"
 }

@@ -10,8 +10,9 @@ Site link key: `day02SolutionPackage`
 Day-02/
   Data/
     zones/zone-2020.shp (+ .gpkg / .geojson)
+    economic/Population_by_Major_Economic_Sectors_by_Zone_2020/…shp  (same paths as start pack)
     tables/jobs-by-zone-2020.csv
-    02_Economic_Data/...
+    02_Economic_Data/...   (legacy paths for archive .aprx)
     03-Zone/Zone/...
   Exercise-02/
     README.txt

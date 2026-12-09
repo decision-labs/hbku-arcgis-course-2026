@@ -86,7 +86,7 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 ## Slide 9. Count or share
 
-**On the slide:** `Total_Econ` is economically active people in the zone. `Private` is still a count. `Prvt_Pct` is private share in percent.
+**On the slide:** `Total_Econ` is economically active people in the zone. `Private` is still a count. `Prvt_Pct` is the private sector's share in percent.
 
 **You say:** Hypothesis is about dominance, so the final map is a share. Counts help with scale.
 

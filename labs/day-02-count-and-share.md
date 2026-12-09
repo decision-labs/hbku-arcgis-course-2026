@@ -117,13 +117,13 @@ A finished layout may already be in the project. Leave that page as it is. Build
 9. Drag a rectangle on the page for the legend.
 10. On the Insert tab, click Text. If a small menu opens, click Straight Text.
 11. Click above the map.
-12. Type this title: Private share of economic activity, Qatar, 2020.
+12. Type this title: Private sector's share of economic activity, Qatar, 2020.
 13. On the Insert tab, click Text again.
 14. Click below the map.
 15. Type this line: Source: Qatar Census 2020, National Planning Council.
 16. In Contents, under the economic-sector layer, click the heading that reads `Prvt_Pct`.
 17. Click that heading again so you can type.
-18. Type: private share, percent.
+18. Type: private sector's share, percent.
 19. Press Enter.
 20. Click Save.
 
@@ -152,7 +152,7 @@ A red exclamation mark means the folder path is broken. The data is still in the
 
 - The place is Qatar and the year is 2020.
 - The map on the page is `Prvt_Pct`.
-- The legend says private share, percent.
+- The legend says private sector's share, percent.
 - The source line reads: Source: Qatar Census 2020, National Planning Council.
 - You have the percent from one zone, read from the table.
 - You have three sentences.

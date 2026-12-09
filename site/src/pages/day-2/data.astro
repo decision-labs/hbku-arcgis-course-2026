@@ -38,9 +38,12 @@ const base = import.meta.env.BASE_URL;
         Add as a standalone table in Pro if you want that route. The exercise joins from the economic shapefile.
       </li>
       <li>
-        <strong>Census blocks (for scatter Tot_Pop):</strong> Day 1
-        <code>Data\blocks\census-blocks-2020.shp</code> —
-        <a href={`${base}day-1/data/`}>Day 1 Data</a>
+        <strong>Census blocks:</strong> <code>Data\blocks\census-blocks-2020.shp</code>
+        (zone population totals for the scatter; Qatari household share in Lab D)
+      </li>
+      <li>
+        <strong>OSM points:</strong> <code>Data\points\points.shp</code>
+        (Spatial Join to zones in Lab E; same extract as Day 1)
       </li>
       <li><strong>Join keys:</strong> economic ↔ zones on <code>ZONE_NO</code>; blocks ↔ zones on <code>ZONENO2020</code> ↔ <code>ZONE_NO</code></li>
       <li>

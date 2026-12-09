@@ -50,10 +50,12 @@ export const day2Slides: Slide[] = [
       '2. Lab A: inspect the files and join the economic-sector table to zones',
       '3. Short concepts: Total_Econ vs Prvt_Pct',
       '4. Lab B: one indicator map and three short findings',
+      '5. Optional on the exercise page: Qatari household share by zone; POI counts by zone',
     ],
     notes: [
       'Click-paths live on the Exercise page.',
       'Deliverable: one map and three plain sentences.',
+      'Labs D and E use blocks and points already in the Day 2 download.',
     ],
   },
   {
@@ -62,7 +64,7 @@ export const day2Slides: Slide[] = [
     body: [
       'Private-sector employment dominates in some zones.',
       '`Total_Econ` is size (economically active people).',
-      '`Prvt_Pct` is composition (private share).',
+      '`Prvt_Pct` is composition (the private sector\'s share).',
     ],
     notes: [
       'Final map is Prvt_Pct because the claim is dominance.',
@@ -122,7 +124,7 @@ export const day2Slides: Slide[] = [
     id: 'checks-before-join',
     title: 'Before you join',
     body: [
-      'Use `ZONE_NO`, not municipality name fields.',
+      'Use `ZONE_NO`. Don\'t use municipality name fields.',
       'Same type on both sides: number with number.',
       'One row per zone in the economic table.',
       'Same year and same unit: 2020 zones.',
@@ -137,7 +139,7 @@ export const day2Slides: Slide[] = [
     body: [
       '`Total_Econ`: economically active people in the zone.',
       '`Private`: private-sector count (still a count).',
-      '`Prvt_Pct`: private share of that total, in percent.',
+      '`Prvt_Pct`: the private sector\'s share of that total, in percent.',
     ],
     notes: [
       'Hypothesis is about dominance, so the final map is a share.',
@@ -171,7 +173,7 @@ export const day2Slides: Slide[] = [
     image: {
       src: 'slides/day-02/sector-shares-by-zone-2020.png',
       alt: 'Sector shares by zone, Qatar, 2020',
-      caption: '`Prvt_Pct` is the private share of economically active people.',
+      caption: '`Prvt_Pct` is the private sector\'s share of economically active people.',
     },
     notes: [
       'If needed, use zone 57 or zone 21 as a table readout example.',
@@ -199,7 +201,7 @@ export const day2Slides: Slide[] = [
       '`ZONE_NO` ↔ `ZONE_NO`',
       'Check after the join: `Total_Econ`, `Private`, `Prvt_Pct`',
       'Other sector percentages exist; you do not need them today',
-      'Do not join on municipality name fields',
+      'Don\'t use municipality name fields for the join',
     ],
     notes: [
       'One layer, one table, one key, three fields to check.',

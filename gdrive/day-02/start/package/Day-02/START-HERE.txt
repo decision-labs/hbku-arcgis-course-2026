@@ -1,4 +1,4 @@
-Day 2 start package: economic sectors by zone (counts only) + zones (no Tot_Pop).
+Day 2 start package: zones, economic sectors (counts only), census blocks, and OSM points.
 
 1. Unzip this package wherever you keep course files. Keep the root folder named Day-02.
 2. Read the Day 2 Exercise page for the numbered steps.
@@ -10,13 +10,16 @@ Day 2 start package: economic sectors by zone (counts only) + zones (no Tot_Pop)
 7. Join Field (ZONE_NO) onto zone-2020.
 8. Map Total_Econ then Prvt_Pct, export one layout PDF.
 9. Create two stacked bar charts.
-10. For the scatter: add Day-01 census-blocks, Summary Statistics (SUM Population by ZONENO2020), Join Field onto zones as Tot_Pop, then scatter Tot_Pop vs Total_Econ with a linear trend.
-11. Write three short policy bullets.
+10. For the scatter: add Data\blocks\census-blocks-2020.shp, Summary Statistics (SUM Population by ZONENO2020), Join Field onto zones as Tot_Pop, then scatter Tot_Pop vs Total_Econ with a linear trend.
+11. Write three short findings for the core lab (Exercises 1–9).
+
+Optional extra labs on the exercise page:
+- Lab D: Qatari household share by zone (blocks: HHD_QATARI / HHD_TOT). Household share, not citizen population percent.
+- Lab E: POI activity by zone (Spatial Join on Data\points\points.shp).
 
 Checks:
 - Economic layer has counts only at start (no Prvt_Pct until you calculate it).
-- Both layers should show 91 features.
-- Zones do not ship with Tot_Pop; build it from Day-01 census blocks (Exercise 8).
+- Both zone and economic layers should show 91 features.
+- Blocks: about 6,704 features. Points: about 5,950.
 
 Do not start from a finished .aprx.
-Do not rely on D: paths.

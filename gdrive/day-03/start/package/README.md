@@ -29,7 +29,7 @@ Day-03/
 
 ## Intentionally excluded
 
-- Finished `.aprx` and `D:` path assumptions
+- Finished `.aprx`
 - Pre-built outside/clip layers (those ship in the **solution** pack)
 
 ## Notes

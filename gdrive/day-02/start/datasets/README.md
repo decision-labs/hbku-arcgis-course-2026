@@ -11,11 +11,17 @@ Site link key: `day02StartDatasets`
 | `zones/zone-2020.shp` (+ sidecars) | Shapefile | 91 polygons | EPSG:2932 (QND95 / Qatar National Grid, metres) | Clean zone geometry for the join |
 | `economic/Population_by_Major_Economic_Sectors_by_Zone_2020/Population_by_Major_Economic_Sectors_by_Zone_2020.shp` (+ sidecars) | Shapefile | 91 polygons | source CRS (join attributes onto QND95 zones) | Economic-sector counts by zone (primary in class) |
 | `tables/jobs-by-zone-2020.csv` | CSV | 91 rows | n/a (standalone table) | Same sector counts; add as a table in Pro if you want that route |
+| `blocks/census-blocks-2020.shp` (+ sidecars) | Shapefile | 6,704 polygons | EPSG:2932 | Census 2020 blocks (copied from Day 1 start) |
+| `points/points.shp` (+ sidecars) | Shapefile | ~5,950 points | EPSG:2932 | OSM POI extract (copied from Day 1 start) |
 
 ## Key fields
 
 **Zone layer:** `ZONE_NO`, `MUNICIPAL_CODE`, `MUNICIPALITY_NAME_EN`, `Area_SqKM`
-(no prebuilt `Tot_Pop` — build zone totals from Day 1 census blocks for the scatter)
+(no prebuilt `Tot_Pop` or `Qatari_Hhd_Pct` — aggregate from blocks)
+
+**Blocks:** `ZONENO2020`, `Population`, `HHD_QATARI`, `HHD_TOT` (household counts; Lab D and scatter)
+
+**Points:** `fclass`, `name` (OSM; Lab E spatial join)
 
 **Economic layer:** `ZONE_NO`, `Total_Econ`, `Private`, `Government`, `GovEst`, `Mixed`,
 `Diplomatic`, `NonProfit`, `Household`

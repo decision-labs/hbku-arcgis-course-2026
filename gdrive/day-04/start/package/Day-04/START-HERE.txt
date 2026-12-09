@@ -14,6 +14,5 @@ Checks:
 - NEAR_DIST is already on the zone layer. Do not rebuild the residential points.
 
 Do not start from a finished .aprx.
-Do not rely on D: paths.
 
 Label note: Reshma's archive called this pack Day-03 (schools). On the course site it is Day 4.
