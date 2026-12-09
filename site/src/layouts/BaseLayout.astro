@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { chatUrl, chatLabel, siteTitle } from '../data/site';
+import { siteTitle } from '../data/site';
 
 interface Props {
   title?: string;
@@ -38,7 +38,6 @@ const base = import.meta.env.BASE_URL;
             <a href={`${base}glossary/`}>Glossary</a>
             <a href={`${base}takeaways/`}>Takeaways</a>
             <a href={`${base}readings/`}>Readings</a>
-            <a class="chat" href={chatUrl} target="_blank" rel="noopener noreferrer">{chatLabel}</a>
           </span>
         </nav>
       </div>
