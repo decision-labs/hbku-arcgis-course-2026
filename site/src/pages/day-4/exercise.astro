@@ -717,6 +717,17 @@ const day4LabFlow = `flowchart TB
             many of 141 schools fall within 400 m of residential land use.
           </ExerciseStep>
         </ol>
+        <p>You should see something like this (Near completed; open the attribute table):</p>
+        <figure class="exercise-figure">
+          <img
+            src={`${base}slides/day-04/schools-residential-near-dist.png`}
+            alt="ArcGIS Pro Near completed on Doha_Schools_Residential_Near to Doha_Residential_Landuse, attribute table showing NEAR_DIST Double values"
+          />
+          <figcaption>
+            Near adds <code>NEAR_DIST</code> (metres, planar). Open the table to confirm the field
+            is there and the values look like distances in metres.
+          </figcaption>
+        </figure>
 
         <p>
           Export another copy of <code>doha-schools</code> →
