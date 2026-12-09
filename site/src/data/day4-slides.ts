@@ -42,13 +42,14 @@ export const day4Slides: Slide[] = [
     title: 'Today’s flow',
     emphasis: 'title',
     body: [
-      '1. Short concepts: schools, clustering, and nearest distance',
-      '2. Lab A–C: add pack layers; ANN / Kernel Density / Ripley’s K; zone LQ',
-      '3. Lab D–E: build residential Near and zone mean access; petrol check',
-      '4. Lab F: symbolize access, Res_Share > 0.30 filter, three short bullets',
+      '1. Concepts: ANN, Kernel Density, Ripley’s K, LQ, Near, Res_Share',
+      '2. Lab A–C: add layers; clustering tools; zone LQ',
+      '3. Lab D–E: residential Near and zone mean access',
+      '4. Lab F: symbolize access, Res_Share > 0.30, three bullets',
     ],
     notes: [
       'Keep the click-paths on the Exercise page.',
+      'Teach the measure before each lab block. Do not demo every click in the slides.',
       'Students build zone access. The precomputed access shapefile is a check, not the only path.',
       'Kernel Density needs Spatial Analyst. Flag machines that lack it.',
     ],
@@ -138,6 +139,21 @@ export const day4Slides: Slide[] = [
     ],
   },
   {
+    id: 'measures-today',
+    title: 'Three jobs today',
+    body: [
+      'School pattern: do schools bunch or scatter?',
+      'Relative supply: which zones have more schools per person than the city average?',
+      'Access: how far are residential locations from the nearest school?',
+    ],
+    notes: [
+      'ANN, Kernel Density, and Ripley’s K speak to pattern.',
+      'LQ speaks to relative supply against population.',
+      'Near and zone mean NEAR_DIST speak to access from homes.',
+      'Res_Share decides which zones belong on the access map.',
+    ],
+  },
+  {
     id: 'lab-a',
     title: 'Lab A — your turn',
     emphasis: 'title',
@@ -151,8 +167,88 @@ export const day4Slides: Slide[] = [
     ],
   },
   {
+    id: 'ann-what',
+    title: 'Average Nearest Neighbor',
+    body: [
+      'Asks: are schools closer to each other than random placement would produce?',
+      'For Doha schools: bunched options in some places, gaps elsewhere.',
+      'Compare public and private separately — they need not match.',
+    ],
+    notes: [
+      'One number summarises the whole point set. It does not show where the clusters sit.',
+      'Observed mean distance vs expected mean distance is the heart of the test.',
+      'Click-path stays on the Exercise page.',
+    ],
+  },
+  {
+    id: 'ann-read',
+    title: 'ANN: what to look for',
+    body: [
+      'Nearest Neighbor Ratio under 1 → closer together than random → clustered.',
+      'Ratio near 1 → hard to tell from random. Ratio over 1 → more spaced out.',
+      'Public schools in the class run: ratio about 0.71; pattern labelled Clustered.',
+    ],
+    image: {
+      src: 'slides/day-04/doha-public-schools-ann.png',
+      alt: 'Average Nearest Neighbor summary for Doha public schools showing a clustered pattern',
+      caption: 'Public schools ANN: Observed ~508 m, Expected ~718 m, ratio ~0.71.',
+    },
+    notes: [
+      'Point at the Clustered box and the left tail of the curve.',
+      'z-score far left and p-value near zero mean the clustering is unlikely under random placement.',
+      'Students record Observed, Expected, and Ratio for public and private.',
+    ],
+  },
+  {
+    id: 'kernel-density',
+    title: 'Kernel Density',
+    body: [
+      'A surface of school concentration inside a search radius (here 1,000 m).',
+      'Hotter cells: more schools nearby. Cooler cells: fewer.',
+      'Shows where schools pile up. It does not measure how far homes are.',
+    ],
+    notes: [
+      'Needs Spatial Analyst. If a machine lacks it, skip and continue.',
+      'Run public, private, and combined so students can see different hotspots.',
+      'Stress: density of schools ≠ access from residential land.',
+    ],
+  },
+  {
+    id: 'ripley-k',
+    title: 'Ripley’s K',
+    body: [
+      'Tests clustering across many distances, not only nearest neighbour.',
+      'Look for: Observed K above the confidence envelope → clustered at that distance.',
+      'Policy use: say at which scales schools look bunched.',
+    ],
+    image: {
+      src: 'slides/day-04/doha-public-schools-ripley-k.png',
+      alt: 'Ripley’s K chart for Doha public schools with Observed K above the envelope',
+      caption: 'Observed K above Expected K and the envelope means clustering at those distances.',
+    },
+    notes: [
+      'Use the dissolved doha-study-area as the study-area feature class.',
+      'ANN is one summary. Ripley’s K is a curve over distance.',
+      'Students skim the chart; they do not need to recite the formula.',
+    ],
+  },
+  {
+    id: 'location-quotient',
+    title: 'Location Quotient',
+    body: [
+      'Compares schools per person in a zone to the Doha-wide average used here.',
+      'LQ > 1: relatively more schools per people than that average.',
+      'LQ < 1: relatively fewer. Raw counts mislead when populations differ.',
+    ],
+    notes: [
+      'Denominators use pack totals only: 76, 65, and 141 schools over 977,009 population.',
+      'LQ is relative supply, not travel distance.',
+      'A high-LQ zone can still sit far from residential pockets — Near answers that later.',
+    ],
+  },
+  {
     id: 'lab-b-c',
-    title: 'Lab B and C — clustering and LQ',
+    title: 'Lab B and C — your turn',
     emphasis: 'title',
     body: [
       'ANN on public and private schools.',
@@ -166,8 +262,39 @@ export const day4Slides: Slide[] = [
     ],
   },
   {
+    id: 'near-what',
+    title: 'Near and NEAR_DIST',
+    body: [
+      'Near writes the straight-line distance from each residential point to the nearest school.',
+      'Units are metres on QND95. Road distance and walking time are separate.',
+      '400 m is an analytical threshold in this case, not a national standard.',
+    ],
+    notes: [
+      'Feature To Point first: one point per residential polygon, not a household.',
+      'NEAR_DIST on the points is the access measure you average by zone next.',
+    ],
+  },
+  {
+    id: 'zone-mean-what',
+    title: 'Mean NEAR_DIST by zone',
+    body: [
+      'Average the point distances inside each zone.',
+      'Darker zones sit farther, on average, from the nearest mapped school.',
+      'A mean from 1 point is a weak comparison with a mean from thousands.',
+    ],
+    image: {
+      src: 'slides/day-04/mean-nearest-school-distance-doha.jpg',
+      alt: 'Mean nearest-school distance by zone in Doha Municipality',
+      caption: 'Zone-level mean nearest-school distance in metres.',
+    },
+    notes: [
+      'This is the access map students rebuild in Lab D.',
+      'Flag Zone 57 (1 point) vs Zone 50 (3,320 points) before the Res_Share filter.',
+    ],
+  },
+  {
     id: 'lab-d-e',
-    title: 'Lab D and E — build access',
+    title: 'Lab D and E — your turn',
     emphasis: 'title',
     body: [
       'Feature To Point on residential land use.',
@@ -280,18 +407,18 @@ export const day4Slides: Slide[] = [
     ],
   },
   {
-    id: 'map-page',
-    title: 'Who belongs on the school-access map',
+    id: 'res-share',
+    title: 'Res_Share > 0.30',
     body: [
-      'Some Doha zones are mostly non-residential land use with a tiny residential pocket.',
-      'Join_Count > 0 still keeps those zones and skews school-access averages.',
-      'Keep rule: Res_Share > 0.30 (RULEID 1–2 area / sum of selected land-use class areas in the zone).',
-      'Denominator is selected class areas only — not the whole zone polygon.',
+      'Not a classic spatial statistic. A keep rule for the access map.',
+      'Keep a zone only when residential land-use area is more than 30% of the selected land-use class areas in that zone.',
+      'A tiny housing pocket must not keep an otherwise non-residential zone on the map.',
     ],
     notes: [
-      'Zone 57 fails the share filter despite Join_Count = 1 and large census population.',
-      'Pack check table: 33 of 57 zones keep at Res_Share > 0.30.',
-      'Empty area outside land-use polygons is excluded from the denominator.',
+      'Res_Share = RULEID 1–2 area / sum of selected land-use class areas in the zone.',
+      'Denominator is those class areas only — not the whole zone polygon. Empty space outside land-use polygons is out.',
+      'Join_Count > 0 is too weak: one residential point still keeps the zone.',
+      'Pack check: 33 of 57 zones keep at Res_Share > 0.30. Zone 57 drops; Zone 50 stays.',
       'Do not invent industrial or commercial RULEID labels — only 1 and 2 are residential here.',
     ],
   },
