@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Day3HubNav from '../../components/Day3HubNav.astro';
 import DriveLink from '../../components/DriveLink.astro';
 import OrsIsochroneStretch from '../../components/OrsIsochroneStretch.astro';
 import SchemaGuide from '../../components/SchemaGuide.astro';
@@ -17,6 +18,7 @@ const base = import.meta.env.BASE_URL;
   <div class="wrap">
     <p class="meta"><a href={`${base}day-3/`}>Day 3</a></p>
     <h1>Day 3: Data</h1>
+    <Day3HubNav active="data" />
     <p class="lede">
       Download the Day 3 start package for the workshop. It keeps the folder paths on the
       <a href={`${base}day-3/exercise/`}>exercise page</a> unchanged.

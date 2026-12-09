@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Day3HubNav from '../../components/Day3HubNav.astro';
+
+const base = import.meta.env.BASE_URL;
+const stretchHref = `${base}day-3/exercise/#stretch-isochrones`;
+
+const script = `import json
+import os
+import urllib.request
+import arcpy
+
+GIST_RAW = "https://gist.githubusercontent.com/sabman/6b40b46d175caac2ac2a273cc2575ed4/raw"
+ORS_URL = "https://api.heigit.org/openrouteservice/v2/isochrones/driving-car"
+
+# West Bay PHCC — lon/lat from Day 3 pack healthcare-facilities.shp (WGS84)
+LON, LAT = 51.50384166, 25.33770000
+
+aprx = arcpy.mp.ArcGISProject("CURRENT")
+scratch = aprx.homeFolder or arcpy.env.scratchFolder
+geojson_path = os.path.join(scratch, "westbay_drive_isochrones.json")
+shp_wgs = os.path.join(scratch, "westbay_drive_isochrones_wgs84.shp")
+shp_qnd = os.path.join(scratch, "westbay_drive_isochrones_qnd95.shp")
+
+# 1) Fetch key at runtime from the instructor gist. Do not save it in the project.
+with urllib.request.urlopen(GIST_RAW, timeout=30) as resp:
+    body = resp.read().decode("utf-8").strip()
+api_key = None
+for line in body.splitlines():
+    line = line.strip()
+    if line.startswith("OPENROUTESERVICE_API_KEY="):
+        api_key = line.split("=", 1)[1].strip().strip('"').strip("'")
+        break
+if not api_key:
+    raise RuntimeError("No OPENROUTESERVICE_API_KEY= line in gist raw body.")
+
+# 2) One facility → multi-ring driving isochrones (5 / 10 / 15 / 30 / 60 min)
+payload = json.dumps({
+    "locations": [[LON, LAT]],
+    "range": [300, 600, 900, 1800, 3600],
+    "range_type": "time",
+    "attributes": ["area"],
+}).encode("utf-8")
+req = urllib.request.Request(
+    ORS_URL,
+    data=payload,
+    headers={
+        "Authorization": api_key,
+        "Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json, application/geo+json",
+    },
+    method="POST",
+)
+with urllib.request.urlopen(req, timeout=180) as resp:
+    geojson = json.loads(resp.read().decode("utf-8"))
+
+with open(geojson_path, "w", encoding="utf-8") as f:
+    json.dump(geojson, f)
+
+# 3) GeoJSON → shapefile (WGS84), then optional project to QND95
+if arcpy.Exists(shp_wgs):
+    arcpy.management.Delete(shp_wgs)
+arcpy.conversion.JSONToFeatures(geojson_path, shp_wgs)
+
+if arcpy.Exists(shp_qnd):
+    arcpy.management.Delete(shp_qnd)
+arcpy.management.Project(shp_wgs, shp_qnd, arcpy.SpatialReference(2932))
+
+# 4) Add to the active map
+m = aprx.activeMap
+if m is None:
+    raise RuntimeError("No active map. Open a map view, then re-run.")
+m.addDataFromPath(shp_qnd)
+
+print("Added:", shp_qnd)
+del api_key`;
+---
+
+<BaseLayout
+  title="Day 3 Python teaser"
+  description="Optional ArcGIS Pro Python window demo: fetch an ORS key at runtime, call HeiGIT isochrones, save a shapefile."
+>
+  <div class="wrap exercise-prose">
+    <p class="meta"><a href={`${base}day-3/`}>Day 3</a></p>
+    <h1>Day 3: Python teaser</h1>
+    <Day3HubNav active="python-teaser" />
+
+    <p class="lede">
+      Watch-only / optional code joy. The classroom path is still
+      <strong>Add Data</strong> of the pack isochrones. This page shows how one drive-time ring set
+      can be rebuilt from ArcGIS Pro&apos;s Python window.
+    </p>
+
+    <div class="stub-note">
+      <strong>Primary path (no code).</strong>
+      On the exercise page, use
+      <a href={stretchHref}>Stretch: multi-ring drive isochrones</a>
+      — Add Data
+      <code>Data\isochrones\healthcare-drive-isochrones.shp</code>
+      (5 / 10 / 15 / 30 / 60 min rings for all 42 facilities).
+    </div>
+
+    <h2>What this demo does</h2>
+    <ol class="clean">
+      <li>Opens <strong>View → Python</strong> in ArcGIS Pro.</li>
+      <li>Fetches the OpenRouteService key at runtime from an instructor gist (not stored in the project).</li>
+      <li>POSTs one facility to HeiGIT ORS <code>driving-car</code> with ranges
+        <code>[300, 600, 900, 1800, 3600]</code> seconds.</li>
+      <li>Writes GeoJSON → shapefile under the project folder, projects to QND95, then
+        <code>addDataFromPath</code>.</li>
+    </ol>
+
+    <h2>Security</h2>
+    <ul class="clean">
+      <li>The API key is <strong>not</strong> in this repo or in the start pack.</li>
+      <li>The script loads it from the gist raw URL when you run it. Do not paste the key into a notebook, <code>.aprx</code>, or chat log.</li>
+      <li>Do not commit the key. After class, the instructor may rotate it.</li>
+      <li>Needs outbound HTTPS to GitHub gist raw and <code>api.heigit.org</code>. If the lab network blocks that, fall back to pack Add Data.</li>
+    </ul>
+
+    <h2>Steps</h2>
+    <ol class="clean">
+      <li>Open your Day 3 map project (facilities / buffer optional but useful for comparison).</li>
+      <li><strong>View → Python</strong>.</li>
+      <li>Paste the script below and run it.</li>
+      <li>Compare the West Bay rings to the 5 km buffer and to the pack multi-ring layer.</li>
+    </ol>
+
+    <section class="laws-cheatsheet" aria-labelledby="paste-script-title">
+      <h2 id="paste-script-title">Paste-ready script (Pro Python window)</h2>
+      <p>
+        Stdlib <code>urllib</code> + <code>json</code> + <code>arcpy</code> only. Origin =
+        West Bay PHCC from the Day 3 pack. Change <code>LON</code> / <code>LAT</code> to try another
+        mapped facility.
+      </p>
+      <pre><code>{script}</code></pre>
+    </section>
+
+    <h2>After it runs</h2>
+    <ul class="clean">
+      <li>Layer lands in the project home folder as
+        <code>westbay_drive_isochrones_qnd95.shp</code> (EPSG:2932).</li>
+      <li>One origin only — full 42-facility rebuild stays
+        <code>scripts/fetch-hmc-isochrones-ors.py</code> (faculty / after class).</li>
+      <li>No Network Analyst licence required.</li>
+    </ul>
+
+    <p class="meta">
+      Non-code stretch:
+      <a href={stretchHref}>Day 3 exercise → #stretch-isochrones</a>
+      ·
+      <a href={`${base}day-3/data/#stretch-isochrones`}>Day 3 data → #stretch-isochrones</a>
+    </p>
+
+    <p class="meta"><a href={`${base}day-3/`}>Back to Day 3</a></p>
+  </div>
+</BaseLayout>

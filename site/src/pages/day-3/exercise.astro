@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Day3HubNav from '../../components/Day3HubNav.astro';
 import ExerciseChecklist from '../../components/ExerciseChecklist.astro';
 import ExerciseSection from '../../components/ExerciseSection.astro';
 import ExerciseStep from '../../components/ExerciseStep.astro';
@@ -43,6 +44,7 @@ const addMapToLayoutVideo = `${day3UiBase}/day-3-add-map-to-layout.mp4`;
   <div class="wrap exercise-prose">
     <p class="meta"><a href={`${base}day-3/`}>Day 3</a></p>
     <h1>Day 3 exercises</h1>
+    <Day3HubNav active="exercise" />
     <HypothesisCallout text="Some people live outside 5 km of a mapped PHCC or HMC facility." />
     <p class="lede">
       Put the mapped healthcare facilities and census blocks on one map, draw a 5 km straight-line
@@ -404,6 +406,11 @@ const addMapToLayoutVideo = `${day3UiBase}/day-3-add-map-to-layout.mp4`;
       </p>
       <p>
         Steal line: <em>A circle overstates access where roads are sparse; drive-time polygons still ignore congestion and capacity.</em>
+      </p>
+      <p>
+        Optional encore (watch-only): rebuild one facility&apos;s rings from
+        <strong>View → Python</strong> on the
+        <a href={`${base}day-3/python-teaser/`}>Python teaser</a> page. Pack Add Data stays the student path.
       </p>
 
       <OrsIsochroneStretch
