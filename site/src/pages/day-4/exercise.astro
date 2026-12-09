@@ -323,7 +323,9 @@ const day4LabFlow = `flowchart TB
       <ExerciseSection id="ex5" number={5} title="School counts and LQ by zone">
         <p>
           Write outputs to the <strong>project geodatabase</strong> so field names are not truncated
-          (shapefile limits shorten names like <code>Priv_per_1000</code>).
+          (shapefile limits shorten names like <code>Priv_per_1000</code>). Spatial Join adds a
+          <code>Join_Count</code> field (school count per zone); use that name in the expressions
+          below.
         </p>
         <p>Shared Spatial Join settings for the zone count layers:</p>
         <table class="tool-params">
@@ -337,33 +339,133 @@ const day4LabFlow = `flowchart TB
             <tr><td>Search Radius</td><td><code>0</code></td></tr>
           </tbody>
         </table>
+        <p>Run three Spatial Joins (same shared settings; only Join Features / Output change):</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Join Features (private)</td><td><code>doha-private-schools</code></td></tr>
+            <tr><td>Output Feature Class (private)</td><td><code>Doha_Zones_Private_Schools</code></td></tr>
+            <tr><td>Join Features (public)</td><td><code>doha-public-schools</code></td></tr>
+            <tr><td>Output Feature Class (public)</td><td><code>Doha_Zones_Public_Schools</code></td></tr>
+            <tr><td>Join Features (all)</td><td><code>doha-schools</code></td></tr>
+            <tr><td>Output Feature Class (all)</td><td><code>Doha_Zones_All_Schools</code></td></tr>
+          </tbody>
+        </table>
         <ol class="exercise-checklist">
           <ExerciseStep id="d4-ex5-1">
-            Spatial Join with Join Features = <code>doha-private-schools</code>. Output:
-            <code>Doha_Zones_Private_Schools</code>.
+            Spatial Join private schools → <code>Doha_Zones_Private_Schools</code>.
           </ExerciseStep>
           <ExerciseStep id="d4-ex5-2">
-            Repeat with public schools → <code>Doha_Zones_Public_Schools</code>.
+            Spatial Join public schools → <code>Doha_Zones_Public_Schools</code>.
           </ExerciseStep>
           <ExerciseStep id="d4-ex5-3">
-            On <code>Doha_Zones_Private_Schools</code>, add Double field <code>Priv_per_1000</code>.
-            Calculate Field (Python 3):
-            <code>(!Join_Count! / !Population!) * 1000 if !Population! not in (None, 0) else None</code>
+            Spatial Join combined schools → <code>Doha_Zones_All_Schools</code>.
           </ExerciseStep>
+        </ol>
+
+        <p>LQ denominators (Doha-wide totals used in the Field Calculator expressions):</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Private school count</td><td><code>76</code></td></tr>
+            <tr><td>Public school count</td><td><code>65</code></td></tr>
+            <tr><td>All school count</td><td><code>141</code></td></tr>
+            <tr><td>Zone population sum (2019)</td><td><code>977009</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          Field Calculator settings shared by every new field below (Python 3). Add each field as
+          Double, then paste the matching expression.
+        </p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Expression Type</td><td><code>Python 3</code></td></tr>
+            <tr><td>Field Type</td><td><code>Double</code></td></tr>
+            <tr><td>Count field name</td><td><code>Join_Count</code></td></tr>
+            <tr><td>Population field name</td><td><code>Population</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>Private schools — on <code>Doha_Zones_Private_Schools</code>:</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Field name</td><td><code>Priv_per_1000</code></td></tr>
+            <tr>
+              <td>Expression</td>
+              <td><code>(!Join_Count! / !Population!) * 1000 if !Population! not in (None, 0) else None</code></td>
+            </tr>
+            <tr><td>Field name</td><td><code>Priv_LQ</code></td></tr>
+            <tr>
+              <td>Expression</td>
+              <td><code>(!Join_Count! / !Population!) / (76 / 977009) if !Population! not in (None, 0) else None</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <ol class="exercise-checklist" start={4}>
           <ExerciseStep id="d4-ex5-4">
-            Add Double <code>Priv_LQ</code>. Calculate:
-            <code>(!Join_Count! / !Population!) / (76 / 977009) if !Population! not in (None, 0) else None</code>
+            Add <code>Priv_per_1000</code> and <code>Priv_LQ</code>; Calculate Field with the
+            expressions above.
           </ExerciseStep>
+        </ol>
+
+        <p>Public schools — on <code>Doha_Zones_Public_Schools</code>:</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Field name</td><td><code>Pub_per_1000</code></td></tr>
+            <tr>
+              <td>Expression</td>
+              <td><code>(!Join_Count! / !Population!) * 1000 if !Population! not in (None, 0) else None</code></td>
+            </tr>
+            <tr><td>Field name</td><td><code>Pub_LQ</code></td></tr>
+            <tr>
+              <td>Expression</td>
+              <td><code>(!Join_Count! / !Population!) / (65 / 977009) if !Population! not in (None, 0) else None</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <ol class="exercise-checklist" start={5}>
           <ExerciseStep id="d4-ex5-5">
-            On the public join layer, add <code>Pub_per_1000</code> with the same per-1,000 expression,
-            then <code>Pub_LQ</code> with
-            <code>(!Join_Count! / !Population!) / (65 / 977009) if !Population! not in (None, 0) else None</code>
+            Add <code>Pub_per_1000</code> and <code>Pub_LQ</code>; Calculate Field with the
+            expressions above.
           </ExerciseStep>
+        </ol>
+
+        <p>All schools — on <code>Doha_Zones_All_Schools</code>:</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Field name</td><td><code>All_per_1000</code></td></tr>
+            <tr>
+              <td>Expression</td>
+              <td><code>(!Join_Count! / !Population!) * 1000 if !Population! not in (None, 0) else None</code></td>
+            </tr>
+            <tr><td>Field name</td><td><code>All_LQ</code></td></tr>
+            <tr>
+              <td>Expression</td>
+              <td><code>(!Join_Count! / !Population!) / (141 / 977009) if !Population! not in (None, 0) else None</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <ol class="exercise-checklist" start={6}>
           <ExerciseStep id="d4-ex5-6">
-            Spatial Join population zones to combined <code>doha-schools</code> →
-            <code>Doha_Zones_All_Schools</code>. Add <code>All_per_1000</code> and
-            <code>All_LQ</code> using 141 in the denominator:
-            <code>(!Join_Count! / !Population!) / (141 / 977009) if !Population! not in (None, 0) else None</code>
+            Add <code>All_per_1000</code> and <code>All_LQ</code>; Calculate Field with the
+            expressions above.
           </ExerciseStep>
         </ol>
       </ExerciseSection>
