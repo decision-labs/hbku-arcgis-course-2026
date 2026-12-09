@@ -23,13 +23,16 @@ const day4LabFlow = `flowchart TB
   P["population 2019 by zone"]
   L["land use GDB: residential polygons"]
   Pet["petrol stations 42"]
-  S --> ANN["Lab B: ANN · Kernel Density · Ripley's K"]
+  S --> ANN["Lab B: ANN · Kernel Density · Ripley K"]
+  Z --> ANN
   S --> LQ["Lab C: Spatial Join + LQ fields"]
   P --> LQ
+  Z --> LQ
   L --> FTP["Lab D: Feature To Point"]
-  FTP --> Near["Near to 141 schools"]
-  Near --> SJ["Spatial Join Mean NEAR_DIST by zone"]
-  S --> Extra["Lab E: school→residential Near · petrol Near"]
+  FTP --> NearStep["Near to 141 schools"]
+  NearStep --> SJ["Spatial Join Mean NEAR_DIST by zone"]
+  Z --> SJ
+  S --> Extra["Lab E: school to residential Near · petrol Near"]
   Pet --> Extra
   SJ --> Page["Lab F: layout + three policy bullets"]
   SJ -.-> Check["Optional check: doha-zones-school-access"]`;
@@ -86,7 +89,10 @@ const day4LabFlow = `flowchart TB
 
     <section id="lab-data-flow" class="laws-cheatsheet" aria-labelledby="lab-data-flow-title">
       <h2 id="lab-data-flow-title">Lab and data flow</h2>
-      <MermaidDiagram code={day4LabFlow} />
+      <MermaidDiagram
+        diagram={day4LabFlow}
+        caption="ANN / Kernel Density / Ripley K, then LQ, Near, zone mean; Labs A–F."
+      />
       <p>
         <code>Data\zones\doha-zones-school-access.shp</code> is a finished check layer. Build your
         own zone-access output in Lab D, then compare if you want.
