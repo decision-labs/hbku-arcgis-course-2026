@@ -1,6 +1,6 @@
 # Day 2 plan: sector mix and household makeup
 
-Instructor / design note only. This is **not** a student lab. Do not wire it into Day 2 Labs A through E or the exercise page. Soft steps live elsewhere if you ever teach it.
+Instructor / design note for a **future exercise** (after Day 2). Day 2 Labs A through E stay unchanged. The course site has a short **Future exercise** callout after optional Lab D (sector mix vs Qatari household share). No Lab F workbook or Moran’s I steps on the site.
 
 ---
 
@@ -73,8 +73,23 @@ Frame Moran’s I and LISA as advanced spatial science for a later stretch or a 
 
 ## Explicit non-goals for this document
 
-- No Lab F on the course site.
-- No new exercise sections, schema fields, or data-pack changes in this pass.
+- No Lab F workbook or step-by-step Moran’s I lab on the course site (the future-exercise callout is prose only).
+- No new schema fields or data-pack changes unless you later green-light a full lab.
 - No requirement to teach Moran’s I in the three-day workshop.
 
 If you later teach this, keep Labs A and D as the builders, and keep this association as its own short debrief or optional follow-up.
+
+---
+
+## Future exercise (student-facing mirror)
+
+Use this when you introduce the callout on the exercise page or in a Day 2 close.
+
+**Questions (plain English):**
+
+1. Zone by zone, does how economically active people split across sectors (private, government, other) relate to the **share of households headed by a Qatari national** (`Qatari_Hhd_Pct`)? Label it household share in percent on maps and in writing.
+2. On the map, do certain sector patterns **cluster** near zones with more Qatari-headed households, or sit apart from them?
+
+**How to frame it:** association and spatial pattern only. No causation. No claim that “Qatari jobs” drive the map; the pack has no nationality × sector table.
+
+**Teaching next:** scatter plus side-by-side maps in class if time; Moran’s I / LISA only if you extend the intensive or assign research reading.

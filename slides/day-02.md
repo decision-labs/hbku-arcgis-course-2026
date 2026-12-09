@@ -265,6 +265,20 @@ Spatial join by location; no shared key on the points.
           Map · two findings
 ```
 
-^ Contrast with Lab D: here you match by where points fall, not by `ZONE_NO` on the points.
-^ Read POI counts next to Total_Econ or Prvt_Pct; association only, not proof of missing services.
+^ Lab E uses a spatial join: points fall inside zone polygons. The points layer has no `ZONE_NO` field.
+^ Read POI counts next to Total_Econ or Prvt_Pct. Treat the comparison as association. Low POI counts do not show missing services.
 ^ Optional density field is on the exercise page if students finish early.
+^ Homework and the sector-household future exercise are on the next slide and on the Exercise page.
+
+---
+
+## Homework and future exercise
+
+Homework / stretch (page): split POIs by `fclass`, spatial join per type, compare counts to `Total_Econ` or `Prvt_Pct`. Association only. Optional beyond the Day 2 PDF.
+
+Future exercise (after Day 2): with sector shares and `Qatari_Hhd_Pct` on the same zones, ask whether sector mix lines up with the share of households headed by a Qatari national. Report household share in percent. Citizen population percent is a different measure.
+
+On the map, look for association and spatial clustering. No causation.
+
+^ Both callouts are on the Exercise page only; no extra lab steps in class.
+^ Homework is Lab E by POI type. Future exercise follows optional Lab D; a scatter or side-by-side maps is enough for a first pass.

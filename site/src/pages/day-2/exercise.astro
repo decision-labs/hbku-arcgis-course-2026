@@ -116,8 +116,10 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
         <li><a href="#lab-d">Lab D: Qatari household share by zone (optional)</a></li>
         <li><a href="#lab-d-flow">Lab D data flow</a></li>
         <li><a href="#ex10">Exercise 10: aggregate households and map share</a></li>
+        <li><a href="#future-sector-household">Future exercise: sector mix and household share</a></li>
         <li><a href="#lab-e">Lab E: POI activity by zone (optional)</a></li>
         <li><a href="#lab-e-flow">Lab E data flow</a></li>
+        <li><a href="#lab-e-stretch">Homework: POIs by type</a></li>
         <li><a href="#ex11">Exercise 11: spatial join and map POI counts</a></li>
       </ol>
     </nav>
@@ -627,7 +629,7 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
         <h3 id="lab-d-flow-title">Lab D data flow</h3>
         <p>
           Household counts on blocks, summed by zone, then a percent field on the zone layer.
-          This is <strong>household share</strong>, not citizen population percent.
+          This field is <strong>household share</strong> in percent. Use that label on the map and in your findings.
         </p>
         <MermaidDiagram
           diagram={day2LabDHouseholdFlow}
@@ -680,6 +682,9 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
           <ExerciseStep id="d2-ex10-7">
             Compare once to your <code>Total_Econ</code> or <code>Prvt_Pct</code> map.
             Name one zone that is high on household share and one that is high on economic activity.
+            For a fuller association study (scatter, side-by-side maps), see
+            <a href="#future-sector-household">Future exercise: sector mix and household share</a>
+            below. Not required today.
           </ExerciseStep>
           <ExerciseStep id="d2-ex10-8">
             Write two short findings: one on where Qatari-headed household share is high or low, and one
@@ -689,18 +694,49 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
         </ol>
       </ExerciseSection>
 
+      <section
+        id="future-sector-household"
+        class="laws-cheatsheet stretch-banner"
+        aria-labelledby="future-sector-household-title"
+      >
+        <p class="label">Future exercise (after Day 2)</p>
+        <h2 id="future-sector-household-title">Sector mix and Qatari household share by zone</h2>
+        <p>
+          After Labs A and D you have sector shares (for example <code>Prvt_Pct</code> from Lab A) and
+          <code>Qatari_Hhd_Pct</code> on the same 91 zones. A follow-up analysis could ask:
+        </p>
+        <ul>
+          <li>
+            Across zones, does the <strong>mix of economically active people by sector</strong> (private,
+            government, and other shares) line up with the <strong>share of households headed by a Qatari
+            national</strong>? Report household share in percent. Citizen population percent is a different measure.
+          </li>
+          <li>
+            On the map, do zones with a higher private or government share tend to sit next to zones with
+            higher or lower Qatari household share? You are looking for <strong>association and spatial
+            clustering</strong>. Causation would need other evidence.
+          </li>
+        </ul>
+        <p>
+          A simple start is a scatter of <code>Qatari_Hhd_Pct</code> against a sector share, plus the two
+          maps side by side. Global or local spatial statistics (for example Moran&apos;s I) are an advanced
+          stretch for another course or a research project. The census pack does not break jobs down by
+          nationality and sector together, so read results at zone level only.
+        </p>
+      </section>
+
       <section id="lab-e" class="exercise-lab-banner" aria-labelledby="lab-e-title">
         <h2 id="lab-e-title">Lab E — POI activity by zone (optional)</h2>
         <p>
           Count OpenStreetMap points inside each zone, then compare join counts (or optional density)
           to economic size and mix already on your zones from Lab A, such as <code>Total_Econ</code> or
-          <code>Prvt_Pct</code>. This is a mapped-amenity layer, not a full service catalog.
+          <code>Prvt_Pct</code>. OSM coverage is incomplete. Treat counts as a partial map of amenities.
         </p>
         <HypothesisCallout text="Zones with higher economically active counts (Total_Econ) or a higher private sector share (Prvt_Pct) tend to show more mapped OpenStreetMap points per zone than zones with lower values on those fields. Test whether that association holds across zones." />
         <p class="label">NOTE</p>
         <p>
-          OSM is crowd-sourced and incomplete. Missing points do not prove a place has no services.
-          Use the map for rough spatial pattern, not exact counts for policy.
+          OSM is crowd-sourced and incomplete. A low count means the amenity was not mapped in OSM.
+          Use the map for rough spatial patterns. Zone totals support pattern reading. Exact service counts need other data sources.
         </p>
       </section>
 
@@ -762,6 +798,44 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
           </ExerciseStep>
         </ol>
       </ExerciseSection>
+
+      <section
+        id="lab-e-stretch"
+        class="laws-cheatsheet stretch-banner"
+        aria-labelledby="lab-e-stretch-title"
+      >
+        <p class="label">Homework / stretch (optional beyond the Day 2 PDF)</p>
+        <h2 id="lab-e-stretch-title">Split POIs by type, then test the economic link again</h2>
+        <p>
+          Lab E counts every mapped point in each zone. For homework, group points by amenity type
+          (<code>fclass</code> or <code>code</code> on <code>points.shp</code>) and ask whether the link
+          to Lab A fields looks different by category.
+        </p>
+        <HypothesisCallout text="Zones with higher Total_Econ or Prvt_Pct may align more with some POI types (for example retail or food) than with others. After you split points by fclass, test whether each type's per-zone counts still track those economic fields." />
+        <ol class="exercise-checklist">
+          <li>
+            Open the points attribute table. Sort or summarize <code>fclass</code> (or
+            <code>code</code>) and pick one or two common types.
+          </li>
+          <li>
+            Filter the points layer to a single type (Select by Attributes or a definition query),
+            then run the same <strong>Spatial Join</strong> or <strong>Summarize Within</strong> into
+            zones. Map that type's count per zone.
+          </li>
+          <li>
+            Compare that map to <code>Total_Econ</code> and <code>Prvt_Pct</code> on the same zones,
+            same as Lab E. Repeat for a second type if you have time.
+          </li>
+          <li>
+            Write two short notes: one on whether the association is stronger, weaker, or different by
+            type; one on OSM coverage (mapping is uneven by place and by category).
+          </li>
+        </ol>
+        <p>
+          Claim association only. High mapped counts do not show economic cause. Missing OSM points only mean
+          the amenity was not mapped in OSM.
+        </p>
+      </section>
 
       <h2>If you see a red exclamation mark</h2>
       <p>

@@ -30,7 +30,7 @@ const zoneFields: SchemaField[] = [
   {
     name: 'Qatari_Hhd_Pct',
     meaning:
-      'Share of households headed by a Qatari national, percent by zone. You build this in Lab D from block HHD_QATARI and HHD_TOT. Household share, not citizen population percent.',
+      'Share of households headed by a Qatari national, percent by zone. You build this in Lab D from block HHD_QATARI and HHD_TOT. Label it household share in percent on maps and in writing.',
     lab: true,
   },
   {
@@ -122,5 +122,5 @@ export const day2SchemaNotes: string[] = [
   'These counts are economically active people. Count answers size. Share answers composition. The final layout map is Prvt_Pct.',
   'Census blocks and OSM points ship in the Day 2 start pack (same files as Day 1). Path: Data\\blocks\\ and Data\\points\\.',
   'Lab D: SUM HHD_QATARI and HHD_TOT by ZONENO2020, join to zones, Calculate Field Qatari_Hhd_Pct. Label maps as household share.',
-  'Lab E: Spatial Join points into zones; map Join_Count (optional POI_Dens_km2). Compare to Total_Econ or Prvt_Pct from Lab A. OSM is incomplete; use for pattern, not a full inventory.',
+  'Lab E: Spatial Join points into zones; map Join_Count (optional POI_Dens_km2). Compare to Total_Econ or Prvt_Pct from Lab A. OSM coverage is incomplete. Treat counts as a partial map of amenities and use them for spatial pattern.',
 ];

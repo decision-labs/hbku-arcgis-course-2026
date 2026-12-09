@@ -178,6 +178,16 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 **On the slide:** Zones and POI points → spatial join to count points per zone → map and compare to `Total_Econ` or `Prvt_Pct` → two findings.
 
-**You say:** Here the match is by location, not a `ZONE_NO` field on the points. Students test whether mapped POI counts line up with economic size or private share on the same zones. Association only. Optional density is on the exercise page.
+**You say:** Lab E matches points to zones by location. The points layer has no `ZONE_NO` field. Students test whether mapped POI counts line up with economic size or private share on the same zones. Association only. Optional density is on the exercise page. Point them to the next slide for homework and the future exercise.
 
 **Visual:** Small ASCII flow (four boxes).
+
+---
+
+## Slide 19. Homework and future exercise
+
+**On the slide:** Homework / stretch (page): split POIs by `fclass`, spatial join per type, compare counts to `Total_Econ` or `Prvt_Pct`. Association only. Optional beyond the Day 2 PDF. Future exercise (after Day 2): with sector shares and `Qatari_Hhd_Pct` on the same zones, ask whether sector mix lines up with the share of households headed by a Qatari national. Report household share in percent. Citizen population percent is a different measure. On the map, look for association and spatial clustering. Causation would need other evidence.
+
+**You say:** Neither block is required for today’s PDF. Homework is Lab E repeated for one or two `fclass` values. The future exercise is for after Labs A and D: same 91 zones, composition against composition, read carefully. Full wording and steps stay on the Exercise page.
+
+**Visual:** Title plus three short blocks (homework, future exercise, map read).

@@ -298,9 +298,24 @@ export const day2Slides: Slide[] = [
                  |
           Map · two findings`,
     notes: [
-      'Contrast with Lab D: here you match by where points fall, not by `ZONE_NO` on the points.',
-      'Read POI counts next to Total_Econ or Prvt_Pct; association only, not proof of missing services.',
+      'Lab E uses a spatial join: points fall inside zone polygons. The points layer has no `ZONE_NO` field.',
+      'Read POI counts next to Total_Econ or Prvt_Pct. Treat the comparison as association. Low POI counts do not show missing services.',
       'Optional density field is on the exercise page if students finish early.',
+      'Homework and the sector-household future exercise are on the next slide and on the Exercise page.',
+    ],
+  },
+  {
+    id: 'homework-future',
+    title: 'Homework and future exercise',
+    body: [
+      'Homework / stretch (page): split POIs by `fclass`, spatial join per type, compare counts to `Total_Econ` or `Prvt_Pct`. Association only. Optional beyond the Day 2 PDF.',
+      'Future exercise (after Day 2): with sector shares and `Qatari_Hhd_Pct` on the same zones, ask whether sector mix lines up with the share of households headed by a Qatari national. Report household share in percent. Citizen population percent is a different measure.',
+      'On the map, look for association and spatial clustering. No causation.',
+    ],
+    notes: [
+      'Both callouts are prose on the Exercise page; no extra lab steps in class.',
+      'Homework mirrors Lab E but one POI type at a time.',
+      'Future exercise sits after optional Lab D; scatter or side-by-side maps are enough for a first pass.',
     ],
   },
 ];
