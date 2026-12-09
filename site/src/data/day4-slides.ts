@@ -217,9 +217,9 @@ export const day4Slides: Slide[] = [
     id: 'ripley-k',
     title: 'Ripley’s K',
     body: [
-      'Tests clustering across many distances, not only nearest neighbour.',
+      'Asks whether clustering (or dispersion) holds across many distances, not one nearest-neighbour scale.',
       'Look for: Observed K above the confidence envelope → clustered at that distance.',
-      'Policy use: say at which scales schools look bunched.',
+      'Policy use: report at which distances the pattern is clustered vs random — more informative than a single yes/no.',
     ],
     image: {
       src: 'slides/day-04/doha-public-schools-ripley-k.png',

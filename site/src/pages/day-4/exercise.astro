@@ -316,13 +316,13 @@ const day4Ex9ResShareFlow = `flowchart TB
       <ExerciseSection id="ex4" number={4} title="Ripley’s K">
         <WhatsThePoint>
           <p>
-            <strong>Ripley’s K</strong> tests clustering across many distances at once, not only
-            nearest-neighbour distance. Schools might look clustered at short ranges and less so
-            farther out, or the reverse.
+            <strong>Ripley’s K</strong> asks whether clustering (or dispersion) holds across many
+            distances, not one nearest-neighbour scale. Schools might look clustered at short ranges
+            and less so farther out, or the reverse.
           </p>
           <p>
-            Policy use: say at what scales the pattern looks bunched. That is more informative than
-            a single yes/no cluster label.
+            Policy use: report at which distances the pattern is clustered vs random — more
+            informative than a single yes/no.
           </p>
         </WhatsThePoint>
         <p>Tool: <strong>Multi-Distance Spatial Cluster Analysis (Ripley’s K Function)</strong>.</p>
