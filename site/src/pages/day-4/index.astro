@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Day4HubNav from '../../components/Day4HubNav.astro';
 import DriveLink from '../../components/DriveLink.astro';
 import HypothesisCallout from '../../components/HypothesisCallout.astro';
 import links from '../../data/drive-links.json';
@@ -35,16 +36,12 @@ const base = import.meta.env.BASE_URL;
       <li>Use QND95 where distance matters. <code>NEAR_DIST</code> is straight-line metres.</li>
     </ul>
 
-    <nav class="hub-links" aria-label="Day 4">
-      <a href={`${base}day-4/slides/`}>Slides</a>
-      <a href={`${base}day-4/exercise/`}>Exercise</a>
-      <a href={`${base}day-4/data/`}>Data</a>
-    </nav>
+    <Day4HubNav />
 
     <section class="start-card" aria-labelledby="day-4-start-here">
       <div>
         <h2 id="day-4-start-here">Start here</h2>
-        <p>Use the course site to move between slides, exercise, and data.</p>
+        <p>Use the course site to move between slides, exercise, data, and glossary.</p>
         <p class="meta"><a href={courseUrl}>{courseUrl}</a></p>
         <p class="meta">Short link: <a href={shortCourseUrl}>{shortCourseUrl}</a></p>
         <p class="meta">

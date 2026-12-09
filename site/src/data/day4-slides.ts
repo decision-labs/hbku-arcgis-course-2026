@@ -31,7 +31,7 @@ export const day4Slides: Slide[] = [
     image: {
       src: 'slides/day-01/course-site-qr.png',
       alt: 'QR code for the course site',
-      caption: 'Keep the course site open for slides, exercise, and data.',
+      caption: 'Keep the course site open for slides, exercise, data, and glossary.',
     },
     notes: [
       'Use this as the quick reset before the day starts.',

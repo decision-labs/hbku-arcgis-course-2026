@@ -272,6 +272,40 @@ ul.clean {
   margin: 1rem 0 2rem;
 }
 
+.hub-links a[aria-current='page'] {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.glossary-toc {
+  margin: 0 0 1.75rem;
+}
+
+.glossary-group {
+  margin: 0 0 2rem;
+}
+
+.glossary-list {
+  margin: 0.6rem 0 0;
+  padding: 0;
+}
+
+.glossary-list dt {
+  margin: 1rem 0 0.25rem;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 600;
+}
+
+.glossary-list dt:first-child {
+  margin-top: 0;
+}
+
+.glossary-list dd {
+  margin: 0;
+  color: var(--ink);
+}
+
 .start-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
