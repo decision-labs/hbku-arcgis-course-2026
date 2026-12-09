@@ -60,3 +60,5 @@ Thumbs.db
 site/node_modules/
 site/dist/
 site/.astro/
+# OA reading PDFs are copied into public at build time from repo-root readings/
+site/public/readings/**/*.pdf

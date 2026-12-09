@@ -4,6 +4,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "copy-readings": "bash scripts/copy-readings.sh",
+    "predev": "npm run copy-readings",
+    "prebuild": "npm run copy-readings",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview"

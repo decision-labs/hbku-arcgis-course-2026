@@ -13,6 +13,7 @@ on:
       - 'slides/day-04/**'
       - 'slides/day-01-v2/satellite-doha.png'
       - 'slides/day-01-v2/population-density.jpeg'
+      - 'readings/**'
   workflow_dispatch:
 
 permissions:
@@ -48,6 +49,7 @@ jobs:
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install; fi
           npm run build
+        # prebuild runs scripts/copy-readings.sh → site/public/readings/*.pdf
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

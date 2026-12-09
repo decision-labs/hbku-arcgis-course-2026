@@ -1,6 +1,6 @@
 ---
 interface Props {
-  active?: 'hub' | 'slides' | 'exercise' | 'data' | 'glossary' | 'takeaways';
+  active?: 'hub' | 'slides' | 'exercise' | 'data';
 }
 
 const { active } = Astro.props;
@@ -10,8 +10,6 @@ const links = [
   { id: 'slides' as const, href: `${base}day-4/slides/`, label: 'Slides' },
   { id: 'exercise' as const, href: `${base}day-4/exercise/`, label: 'Exercise' },
   { id: 'data' as const, href: `${base}day-4/data/`, label: 'Data' },
-  { id: 'glossary' as const, href: `${base}day-4/glossary/`, label: 'Glossary' },
-  { id: 'takeaways' as const, href: `${base}day-4/takeaways/`, label: 'Takeaways' },
 ];
 ---
 

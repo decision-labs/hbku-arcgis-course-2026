@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { readings } from '../../data/readings';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="Readings"
+  description="Policy and GIS readings for the HBKU CPP ArcGIS intensive. Open PDFs on this site; DOIs for every paper."
+>
+  <div class="wrap">
+    <p class="meta"><a href={base}>Home</a></p>
+    <h1>Readings</h1>
+    <p class="lede">
+      Short set of papers that show how GIS supports public-policy claims. Use them in the concept
+      block or policy debrief, or before a lab that mirrors the same tools (join, buffer, overlay,
+      density).
+    </p>
+    <p>
+      Open PDFs below open on this course site — no GitHub login. Paywalled items stay DOI /
+      abstract only. Do not add pirated copies.
+    </p>
+
+    <ul class="clean">
+      {
+        readings.map((r) => (
+          <li>
+            <strong>{r.citation}</strong>
+            <br />
+            {r.why}
+            <br />
+            <span class="meta">
+              {r.teachingDay}. {r.accessNote}
+              {' · '}
+              <a href={r.doi} target="_blank" rel="noopener noreferrer">
+                DOI
+              </a>
+              {r.pdfPath ? (
+                <>
+                  {' · '}
+                  <a href={`${base}${r.pdfPath}`} target="_blank" rel="noopener noreferrer">
+                    PDF (course copy)
+                  </a>
+                </>
+              ) : null}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>How to use in class</h2>
+    <ul class="clean">
+      <li>Day 1: OECD Chapters 1–3 vocabulary (density, proximity, access to services).</li>
+      <li>Day 3: Hashem (park ha per 1,000); Owens on why zone choice changes density claims.</li>
+      <li>Day 4: Roslan buffers; Banick as “what cost distance looks like” for advanced groups. Also see <a href={`${base}takeaways/#readings`}>Takeaways → Readings</a>.</li>
+      <li>Day 5: Roslan or Hashem for optional school / metro / park access; Ngolanye for spatial inequality clusters.</li>
+    </ul>
+
+    <p class="meta">
+      Only open-access or publisher-permitted PDFs are stored. Hashem remains abstract-only until
+      library access or author permission.
+    </p>
+  </div>
+</BaseLayout>

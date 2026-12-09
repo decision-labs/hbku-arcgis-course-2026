@@ -41,7 +41,12 @@ const base = import.meta.env.BASE_URL;
     <section class="start-card" aria-labelledby="day-4-start-here">
       <div>
         <h2 id="day-4-start-here">Start here</h2>
-        <p>Use the course site to move between slides, exercise, data, glossary, and takeaways.</p>
+        <p>
+          Use the course site for slides, exercise, and data. Sitewide
+          <a href={`${base}glossary/`}>Glossary</a>,
+          <a href={`${base}takeaways/`}>Takeaways</a>, and
+          <a href={`${base}readings/`}>Readings</a> live in the top nav.
+        </p>
         <p class="meta"><a href={courseUrl}>{courseUrl}</a></p>
         <p class="meta">Short link: <a href={shortCourseUrl}>{shortCourseUrl}</a></p>
         <p class="meta">
@@ -97,7 +102,7 @@ const base = import.meta.env.BASE_URL;
 
     <p class="meta">
       Tomorrow is the last day (group photo planned). How to reach me after class:
-      <a href={`${base}day-4/takeaways/#help-tomorrow`}>Takeaways → Help &amp; tomorrow</a>.
+      <a href={`${base}takeaways/#help`}>Takeaways → Help &amp; closing</a>.
     </p>
 
     <p class="meta"><a href={base}>Back to home</a></p>

@@ -1,60 +1,18 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Day4HubNav from '../../components/Day4HubNav.astro';
-import { day4GlossaryGroups, day4GlossaryTermCount } from '../../data/day4-glossary';
-
+/** Bookmark redirect: glossary is sitewide at /glossary/ */
 const base = import.meta.env.BASE_URL;
-const termCount = day4GlossaryTermCount();
+const target = `${base}glossary/`;
 ---
 
-<BaseLayout
-  title="Day 4 glossary"
-  description="Plain-English glossary for Day 4 schools analysis: ANN, Kernel Density, Ripley’s K, LQ, Near, Res_Share, and related map terms."
->
-  <div class="wrap">
-    <p class="meta"><a href={`${base}day-4/`}>Day 4</a></p>
-    <h1>Day 4: Glossary</h1>
-    <p class="lede">
-      Short definitions for terms you meet in the Day 4 labs (and a few from earlier days). Policy
-      reading, not a software manual. {termCount} terms.
-    </p>
-
-    <Day4HubNav active="glossary" />
-
-    <nav class="glossary-toc" aria-label="Glossary sections">
-      <p class="label">On this page</p>
-      <ul class="clean">
-        {
-          day4GlossaryGroups.map((group) => (
-            <li>
-              <a href={`#${group.id}`}>{group.title}</a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-
-    {
-      day4GlossaryGroups.map((group) => (
-        <section class="glossary-group" id={group.id} aria-labelledby={`${group.id}-title`}>
-          <h2 id={`${group.id}-title`}>{group.title}</h2>
-          <dl class="glossary-list">
-            {group.entries.map((entry) => (
-              <>
-                <dt>{entry.term}</dt>
-                <dd>{entry.definition}</dd>
-              </>
-            ))}
-          </dl>
-        </section>
-      ))
-    }
-
-    <p class="meta">
-      Click-paths stay on the <a href={`${base}day-4/exercise/`}>Exercise</a> page. Downloads are on{' '}
-      <a href={`${base}day-4/data/`}>Data</a>. Key ideas and readings:
-      <a href={`${base}day-4/takeaways/`}>Takeaways</a>.
-    </p>
-    <p class="meta"><a href={`${base}day-4/`}>Back to Day 4</a></p>
-  </div>
-</BaseLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>Moved · Glossary</title>
+  </head>
+  <body>
+    <p>Glossary moved to <a href={target}>{target}</a>.</p>
+  </body>
+</html>
