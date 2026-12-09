@@ -5,14 +5,16 @@ Published figures from the case slides:
 - Mean nearest-school distance on 35,221 residential points: 545.30 m
 - Points within 400 m: 16,913 (48.02%)
 - Zone 50: NEAR_DIST 1,522.53 m, Join_Count 3,320
-- Zone 57: NEAR_DIST 10,941.88 m, Join_Count 1
-- Zone 58: NEAR_DIST null (no residential points)
-- Access-map filter used in class: Join_Count > 0 And NEAR_DIST IS NOT NULL (11 of 57 zones have Join_Count = 0 on the check layer). Proxy only — no visa/family fields on these 57 zones.
+- Zone 57: NEAR_DIST 10,941.88 m, Join_Count 1 (fails Res_Share > 0.30 — near-zero residential land-use share)
+- Zone 58: NEAR_DIST null; also fails Res_Share > 0.30
+- Access-map keep rule in class: Res_Share > 0.30 (residential RULEID 1–2 area / sum of selected land-use class areas in the zone — not zone polygon area). Pack check: 33 keep / 24 drop. Join Data\zones\zone-residential-share.csv or rebuild.
 
 Land use sources (also in Data\landuse\day04-landuse.gdb):
 - Doha_Landuse — source, 221,007 polygons
 - Doha_Residential_Landuse — derived, 35,221
 - Doha_Residential_Points — derived, 35,221 (includes NEAR fields)
+- zone-residential-share.csv — Res_Share / Res_Class by ZONE_NO
+- reference-outputs\zone-residential-share\ — same table for instructor QA
 
 Source credit:
 Qatar GISnet, GIS Center, Ministry of Municipality. Residential land use: Ministry of Municipality. Distance is a straight line.

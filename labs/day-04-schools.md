@@ -12,8 +12,8 @@ This lab follows the original rebuild chain (`edu-day-4-steps.docx`), adapted fo
 6. Spatial Join + LQ fields (denominators 76/65/141 over **977,009**).
 7. Feature To Point → Near → Spatial Join **Mean** `NEAR_DIST` by zone.
 8. Extra Near: schools→residential (400 m); schools→petrol (75 m; published **0 of 141**).
-9. Symbolize mean `NEAR_DIST`; Definition Query `Join_Count > 0 And NEAR_DIST IS NOT NULL` (exclude zones with no residential points — proxy for non-family / non-residential zones); three policy bullets. Optional check against `doha-zones-school-access.shp`.
+9. Symbolize mean `NEAR_DIST`; keep zones with `Res_Share > 0.30` (residential RULEID 1–2 area / sum of selected land-use class areas in the zone — not zone polygon area). Join `zone-residential-share.csv` or rebuild via Tabulate Intersection; three policy bullets. Optional check against `doha-zones-school-access.shp`.
 
-**RULEID:** pack uses integers. Residential after clip = `RULEID IN (1, 2)`. Class default = shipped `Doha_Residential_Landuse`.
+**RULEID:** pack uses integers. Residential after clip = `RULEID IN (1, 2)`. Class default = shipped `Doha_Residential_Landuse`. Empty area outside land-use polygons is excluded from the Res_Share denominator.
 
 Instructor rebuild notes: `slides/day-04-schools-rebuild.md`.

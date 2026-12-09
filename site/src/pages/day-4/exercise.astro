@@ -14,6 +14,7 @@ const uiBase = `${base}slides/day-01/ui`;
 const day4UiBase = `${base}slides/day-04/ui`;
 const addDataIcon = `${uiBase}/add-data.png`;
 const exportFeaturesVideo = `${day4UiBase}/day-4-arcgis-export-features.mp4`;
+const tinyResPocketVideo = `${day4UiBase}/tiny-residential-pocket-industrial-zone.mp4`;
 const day4LabFlow = `flowchart TB
   S["schools: public 65 · private 76 · combined 141"]
   Z["zones + municipality + study area"]
@@ -31,8 +32,16 @@ const day4LabFlow = `flowchart TB
   Z --> SJ
   S --> Extra["Lab E: school to residential Near · petrol Near"]
   Pet --> Extra
-  SJ --> Page["Lab F: map · exclude non-residential · bullets"]
+  SJ --> Page["Lab F: map · Res_Share filter · bullets"]
   SJ -.-> Check["Optional check: doha-zones-school-access"]`;
+const day4Ex9ResShareFlow = `flowchart TB
+  A["Select land-use classes: RULEID 1 or 2 = Residential; all other RULEID = Other"]
+  B["Intersect or Tabulate Intersection with doha-zones"]
+  C["Aggregate area by ZONE_NO and class"]
+  D["Res_Share = Res_Area / sum of selected class areas"]
+  E["Keep zone if Res_Share greater than 0.30"]
+  F["Definition Query on access map"]
+  A --> B --> C --> D --> E --> F`;
 ---
 
 <BaseLayout title="Day 4 exercises" description="Day 4 schools workflow: clustering, location quotients, build zone school-access, exclude non-residential zones, then three policy bullets.">
@@ -43,7 +52,8 @@ const day4LabFlow = `flowchart TB
     <p class="lede">
       Build the schools analysis chain in ArcGIS Pro: clustering tools, school counts relative to
       zone population, then mean nearest-school distance by zone from residential points.
-      Exclude zones with no residential points from the access map, then write three short policy bullets.
+      Keep only zones with more than 30% residential land-use area on the access map, then write three
+      short policy bullets.
     </p>
     <p class="lede">
       Download the <a href={`${base}day-4/data/`} target="_blank" rel="noopener noreferrer">Day 4 start package</a>,
@@ -79,7 +89,7 @@ const day4LabFlow = `flowchart TB
         <li><a href="#ex7">Exercise 7: school→residential and petrol</a></li>
         <li><a href="#lab-f">Lab F: map, exclude, bullets</a></li>
         <li><a href="#ex8">Exercise 8: symbolize and check Zone 50 / 57 / 58</a></li>
-        <li><a href="#ex9">Exercise 9: exclude non-residential zones</a></li>
+        <li><a href="#ex9">Exercise 9: residential share filter</a></li>
         <li><a href="#ex10">Exercise 10: write three policy bullets</a></li>
       </ol>
     </nav>
@@ -193,8 +203,9 @@ const day4LabFlow = `flowchart TB
           </ExerciseStep>
           <ExerciseStep id="d4-ex1-6">
             Add from <code>Data\landuse\day04-landuse.gdb</code>:
-            <code>Doha_Residential_Landuse</code> (35,221). Optionally add
-            <code>Doha_Landuse</code> only if you will practise the residential filter rebuild.
+            <code>Doha_Residential_Landuse</code> (35,221). Add
+            <code>Doha_Landuse</code> as well — Exercise 9 needs it for the residential-share filter
+            (or join the shipped share table instead).
           </ExerciseStep>
           <ExerciseStep id="d4-ex1-7">
             Add <code>Data\petrol\doha-petrol-stations.shp</code> (42). Save the project.
@@ -753,8 +764,9 @@ const day4LabFlow = `flowchart TB
       <section id="lab-f" class="exercise-lab-banner" aria-labelledby="lab-f-title">
         <h2 id="lab-f-title">Lab F — map, exclude, bullets</h2>
         <p>
-          Goal: one graduated-colour map of zone mean <code>NEAR_DIST</code>, a definition query
-          that drops zones with no residential points, and three short policy bullets.
+          Goal: one graduated-colour map of zone mean <code>NEAR_DIST</code>, a residential-share
+          filter that drops zones that are not mostly residential land use, and three short policy
+          bullets.
         </p>
       </section>
 
@@ -788,72 +800,202 @@ const day4LabFlow = `flowchart TB
         </ol>
       </ExerciseSection>
 
-      <ExerciseSection id="ex9" number={9} title="Exclude non-residential zones">
+      <ExerciseSection id="ex9" number={9} title="Residential share filter">
         <WhatsThePoint>
           <p>
-            In Qatar, some zones hold large expatriate worker populations without families — often in
-            industrial or labour-camp style settings. A school-access map that treats those zones like
-            family neighbourhoods misleads. This pack has no visa or household-composition fields for
-            the 57 Doha zones, so you cannot label “expat without families” directly. What you
-            <em>can</em> detect is a usable proxy: zones with
-            <strong>no residential land-use points</strong> (<code>RULEID IN (1, 2)</code> → Feature To
-            Point → Spatial Join). On your access layer those zones show
-            <code>Join_Count = 0</code> and null <code>NEAR_DIST</code> (Zone 58 is the class example).
-            Exclude them from the access map before you write policy bullets.
+            Industrial and labour-camp style zones in Doha can hold a tiny residential pocket. That
+            pocket still produces <code>Join_Count &gt; 0</code> after Feature To Point, so a
+            Join_Count filter keeps the zone and skews the school-access map. Keep a zone only when
+            residential land-use area is <strong>more than 30%</strong> of the
+            <em>selected land-use class areas</em> in that zone. Denominator =
+            Residential area + Other area from the land-use polygons you classified — not the whole
+            zone polygon. Empty space outside land-use polygons is excluded. In this pack,
+            residential means <code>RULEID</code> 1 or 2 only. Other RULEID values are unlabeled —
+            treat them as Other for this filter, not as named industrial or commercial classes.
           </p>
         </WhatsThePoint>
-        <p>
-          Published check layer: <strong>11 of 57</strong> zones have
-          <code>Join_Count = 0</code>. Day 2 household fields (<code>HHD_QATARI</code>,
-          <code>Qatari_Hhd_Pct</code>) sit on a different 91-zone system and are not in this pack.
-          We will not use those fields here.
+
+        <video
+          class="ui-video"
+          controls
+          playsinline
+          preload="metadata"
+          src={tinyResPocketVideo}
+        >
+          Tiny residential pocket inside a mostly non-residential zone.
+        </video>
+        <p class="meta">
+          A tiny residential pocket can pass a Join_Count filter. That is why the keep rule is
+          residential land-use share greater than 30%.
         </p>
-        <p>First find the zones the proxy would drop:</p>
+
+        <MermaidDiagram
+          diagram={day4Ex9ResShareFlow}
+          caption="Select classes, assign each polygon to a zone, aggregate area by class, Res_Share = Res_Area / sum of selected class areas, keep above 30%."
+        />
+
+        <p>
+          Locked formula:
+          <code>Res_Share = Res_Area / (Res_Area + Other_Area)</code>
+          where both areas come from the selected land-use classes after intersect with the zone.
+          Do <strong>not</strong> divide by zone <code>Shape_Area</code>. Empty area outside land-use
+          polygons is out of the denominator. Published check table:
+          <code>Data\zones\zone-residential-share.csv</code> — <strong>33 of 57</strong> zones keep
+          (<code>Res_Share &gt; 0.30</code>); <strong>24</strong> drop. Zone 57 is a clear drop
+          (near-zero residential share despite census population). Zone 58 also drops.
+        </p>
+
+        <p>
+          <strong>Class path A (rebuild).</strong> Run the tools below on
+          <code>Doha_Landuse</code> and your access layer. Write outputs to the project geodatabase.
+        </p>
+
+        <p>Step 1 — classify land use into two buckets before any zone join:</p>
         <table class="tool-params">
           <thead>
             <tr><th>Param</th><th>Value</th></tr>
           </thead>
           <tbody>
-            <tr><td>Layer</td><td><code>Doha_Zones_School_Access</code></td></tr>
-            <tr><td>Select By Attributes</td><td><code>Join_Count = 0</code></td></tr>
+            <tr><td>Layer</td><td><code>Doha_Landuse</code></td></tr>
+            <tr>
+              <td>Add Field</td>
+              <td><code>LU_Class</code> (Text, length 20)</td>
+            </tr>
+            <tr>
+              <td>Calculate Field (Python)</td>
+              <td><code>&quot;Residential&quot; if !RULEID! in (1, 2) else &quot;Other&quot;</code></td>
+            </tr>
           </tbody>
         </table>
         <ol class="exercise-checklist">
           <ExerciseStep id="d4-ex9-1">
-            Open the attribute table for <code>Doha_Zones_School_Access</code>. Run Select By
-            Attributes with <code>Join_Count = 0</code>. Confirm Zone 58 is selected and note how many
-            zones match (check layer: 11). Clear the selection when you have counted them.
-          </ExerciseStep>
-          <ExerciseStep id="d4-ex9-2">
-            Optional cross-check: open <code>doha-zones-population-2019</code> and look up the same
-            <code>ZONE_NO</code> values. Some excluded zones still show a non-null
-            <code>Population</code> (for example Zone 58). That is people counted without
-            <code>RULEID IN (1, 2)</code> residential polygons in the Near chain — a reminder that
-            land-use residential is not the same as “no one lives there.”
+            Add <code>Doha_Landuse</code> from <code>Data\landuse\day04-landuse.gdb</code> if it is
+            not already on the map. Add field <code>LU_Class</code>. Calculate
+            <code>&quot;Residential&quot; if !RULEID! in (1, 2) else &quot;Other&quot;</code>.
+            Do not invent labels for other RULEID values.
           </ExerciseStep>
         </ol>
-        <p>Then keep only zones with a residential-based mean distance on the map:</p>
+
+        <p>Step 2 — assign each land-use polygon piece to the zone it falls in:</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Tool</td><td><strong>Tabulate Intersection</strong></td></tr>
+            <tr><td>Input Zone Features</td><td><code>doha-zones</code> (or your access layer)</td></tr>
+            <tr><td>Zone Fields</td><td><code>ZONE_NO</code></td></tr>
+            <tr><td>Input Class Features</td><td><code>Doha_Landuse</code></td></tr>
+            <tr><td>Class Fields</td><td><code>LU_Class</code></td></tr>
+            <tr><td>Output Table</td><td><code>Zone_LU_By_Class</code></td></tr>
+            <tr><td>Class Area Units</td><td>Square meters</td></tr>
+          </tbody>
+        </table>
+        <ol class="exercise-checklist" start={2}>
+          <ExerciseStep id="d4-ex9-2">
+            Run <strong>Tabulate Intersection</strong> with the settings above. The output table has
+            one row per <code>ZONE_NO</code> × <code>LU_Class</code> with an area field (often
+            <code>AREA</code>).
+          </ExerciseStep>
+        </ol>
+
+        <p>Step 3 — aggregate residential and total land-use area by zone:</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Tool</td><td><strong>Pivot Table</strong> (or two Summary Statistics runs)</td></tr>
+            <tr><td>Input Table</td><td><code>Zone_LU_By_Class</code></td></tr>
+            <tr><td>Input Field / Pivot Field</td><td><code>ZONE_NO</code> / <code>LU_Class</code></td></tr>
+            <tr><td>Value Field</td><td>area field from Tabulate Intersection</td></tr>
+            <tr><td>Output</td><td><code>Zone_LU_Pivot</code> with columns for Residential and Other</td></tr>
+          </tbody>
+        </table>
+        <ol class="exercise-checklist" start={3}>
+          <ExerciseStep id="d4-ex9-3">
+            Pivot (or summarize) so each <code>ZONE_NO</code> has <code>Res_Area</code> (Residential)
+            and <code>Other_Area</code>. Null residential area means 0 for the share math.
+            <code>Total_LU_Area</code> = Res_Area + Other_Area (sum of selected class areas only —
+            not zone polygon area).
+          </ExerciseStep>
+        </ol>
+
+        <p>Step 4 — calculate residential share and join to the access layer:</p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Join</td><td><code>Zone_LU_Pivot</code> → <code>Doha_Zones_School_Access</code> on <code>ZONE_NO</code></td></tr>
+            <tr><td>Add Field</td><td><code>Res_Share</code> (Double)</td></tr>
+            <tr>
+              <td>Calculate Field (Python)</td>
+              <td><code>(!Res_Area! or 0) / ((!Res_Area! or 0) + (!Other_Area! or 0)) if ((!Res_Area! or 0) + (!Other_Area! or 0)) &gt; 0 else 0</code></td>
+            </tr>
+            <tr><td>Denominator</td><td>Sum of selected class areas (<code>Res_Area + Other_Area</code>), not zone <code>Shape_Area</code></td></tr>
+            <tr><td>Optional Add Field</td><td><code>Res_Class</code> (Text)</td></tr>
+            <tr>
+              <td>Optional Calculate</td>
+              <td><code>&quot;Residential&quot; if !Res_Share! &gt; 0.30 else &quot;NonResidential&quot;</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <ol class="exercise-checklist" start={4}>
+          <ExerciseStep id="d4-ex9-4">
+            Join the pivoted areas to <code>Doha_Zones_School_Access</code> on <code>ZONE_NO</code>.
+            Calculate <code>Res_Share = Res_Area / (Res_Area + Other_Area)</code>. Do not use zone
+            polygon area. Optionally calculate <code>Res_Class</code>.
+          </ExerciseStep>
+        </ol>
+
+        <p>
+          <strong>Class path B (time-saver / check).</strong> Skip the rebuild and join the shipped
+          table instead. Same keep rule.
+        </p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Table</td><td><code>Data\zones\zone-residential-share.csv</code></td></tr>
+            <tr><td>Join Field</td><td><code>ZONE_NO</code> → <code>ZONE_NO</code></td></tr>
+            <tr><td>Fields transferred</td><td><code>Res_Share</code>, <code>Res_Class</code> (and area fields if useful)</td></tr>
+          </tbody>
+        </table>
+        <ol class="exercise-checklist" start={5}>
+          <ExerciseStep id="d4-ex9-5">
+            Add Data → <code>Data\zones\zone-residential-share.csv</code>. Join to
+            <code>Doha_Zones_School_Access</code> on <code>ZONE_NO</code>. Confirm Zone 57 has a
+            near-zero <code>Res_Share</code> and Zone 50 is above 0.30. Pack check: 33 keep, 24 drop.
+          </ExerciseStep>
+        </ol>
+
+        <p>Step 5 — keep only residential-class zones on the access map:</p>
         <table class="tool-params">
           <thead>
             <tr><th>Param</th><th>Value</th></tr>
           </thead>
           <tbody>
             <tr><td>Layer</td><td><code>Doha_Zones_School_Access</code></td></tr>
-            <tr><td>Definition Query</td><td><code>Join_Count &gt; 0 And NEAR_DIST IS NOT NULL</code></td></tr>
+            <tr><td>Definition Query</td><td><code>Res_Share &gt; 0.30</code></td></tr>
           </tbody>
         </table>
-        <ol class="exercise-checklist" start={3}>
-          <ExerciseStep id="d4-ex9-3">
+        <p class="meta">
+          Copyable expression: <code>Res_Share &gt; 0.30</code>
+          (or <code>Res_Class = &apos;Residential&apos;</code> if you calculated that field).
+        </p>
+        <ol class="exercise-checklist" start={6}>
+          <ExerciseStep id="d4-ex9-6">
             Right-click <code>Doha_Zones_School_Access</code> → Properties → Definition Query → New
-            definition query. Paste
-            <code>Join_Count &gt; 0 And NEAR_DIST IS NOT NULL</code>. Apply.
+            definition query. Paste <code>Res_Share &gt; 0.30</code>. Apply.
           </ExerciseStep>
-          <ExerciseStep id="d4-ex9-4">
-            Confirm Zone 58 is gone from the map and table. Zone 50 and Zone 57 remain. Zone 57 still
-            has only 1 residential point — the proxy removes empty residential zones; it does not fix
-            thin samples or tell you who lives in a zone.
+          <ExerciseStep id="d4-ex9-7">
+            Confirm Zone 57 and Zone 58 are off the map. Zone 50 remains. A zone with one tiny
+            residential polygon and mostly Other land use should not survive this filter even when
+            <code>Join_Count &gt; 0</code>.
           </ExerciseStep>
-          <ExerciseStep id="d4-ex9-5">Save the project.</ExerciseStep>
+          <ExerciseStep id="d4-ex9-8">Save the project.</ExerciseStep>
         </ol>
       </ExerciseSection>
 
@@ -861,14 +1003,16 @@ const day4LabFlow = `flowchart TB
         <WhatsThePoint>
           <p>
             Say what the filtered map implies in three short bullets a policy reader can use: the share of
-            homes within vs beyond 400 m, the straight-line limit of the measure, and why Zone 50
-            vs Zone 57 sample size matters when you compare means.
+            homes within vs beyond 400 m, the straight-line limit of the measure, and why the
+            residential-share filter (and thin samples like Zone 57 before it) matter for reading
+            zone means.
           </p>
         </WhatsThePoint>
         <p>
           Use the published case figures: 16,913 points (48.02%) within 400 m; 18,308 points
           (51.98%) beyond 400 m. One sentence must say the distance is a straight line. One
-          sentence must note Zone 57&apos;s mean rests on 1 point while Zone 50 has 3,320 points.
+          sentence must note that Zone 57 fails the 30% residential-share keep rule (and that its
+          Near mean rested on 1 point), while Zone 50 stays on the map with 3,320 points.
         </p>
         <ol class="exercise-checklist">
           <ExerciseStep id="d4-ex10-1">Write bullet 1 (access share within / beyond 400 m).</ExerciseStep>
@@ -883,8 +1027,8 @@ const day4LabFlow = `flowchart TB
       <li>You have ANN notes (and Ripley’s K tables); Kernel Density rasters if Spatial Analyst is on.</li>
       <li>You have zone LQ fields for private, public, and all schools, and a Graduated Colors map of <code>All_LQ</code>.</li>
       <li>You built <code>Doha_Zones_School_Access</code> with mean <code>NEAR_DIST</code>.</li>
-      <li>You applied <code>Join_Count &gt; 0 And NEAR_DIST IS NOT NULL</code> so zones with no residential points (for example Zone 58) are off the access map.</li>
-      <li>You have read Zone 50 (3,320 points), Zone 57 (1 point), and Zone 58 (excluded / null).</li>
+      <li>You applied <code>Res_Share &gt; 0.30</code> so zones that are not mostly residential land use (for example Zone 57 and Zone 58) are off the access map.</li>
+      <li>You have read Zone 50 (kept), Zone 57 (near-zero residential share — excluded), and Zone 58 (excluded).</li>
       <li>You have three short policy bullets.</li>
     </ul>
 

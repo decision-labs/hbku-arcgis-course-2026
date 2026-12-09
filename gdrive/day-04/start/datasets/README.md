@@ -8,7 +8,7 @@ CRS: QND95 (EPSG:2932).
 ## Folders
 
 - `schools/` — public, private, combined
-- `zones/` — zones, municipality, study area, school-access check layer
+- `zones/` — zones, municipality, study area, school-access check layer, `zone-residential-share.csv`
 - `population/` — `doha-zones-population-2019` (non-null Population sum 977,009)
 - `petrol/` — `doha-petrol-stations`
 - `landuse/day04-landuse.gdb` — source land use + derived residential

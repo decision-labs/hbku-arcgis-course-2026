@@ -45,7 +45,7 @@ export const day4Slides: Slide[] = [
       '1. Short concepts: schools, clustering, and nearest distance',
       '2. Lab A–C: add pack layers; ANN / Kernel Density / Ripley’s K; zone LQ',
       '3. Lab D–E: build residential Near and zone mean access; petrol check',
-      '4. Lab F: symbolize access, exclude non-residential zones, three short bullets',
+      '4. Lab F: symbolize access, Res_Share > 0.30 filter, three short bullets',
     ],
     notes: [
       'Keep the click-paths on the Exercise page.',
@@ -283,16 +283,16 @@ export const day4Slides: Slide[] = [
     id: 'map-page',
     title: 'Who belongs on the school-access map',
     body: [
-      'Some Doha zones house workers without families (often industrial / labour-camp style).',
-      'Treating those zones like family neighbourhoods misleads school-access averages.',
-      'This pack cannot see visa or family status.',
-      'Proxy you can apply: drop zones with `Join_Count = 0` / null `NEAR_DIST` (no `RULEID` 1–2 residential points).',
+      'Some Doha zones are mostly non-residential land use with a tiny residential pocket.',
+      'Join_Count > 0 still keeps those zones and skews school-access averages.',
+      'Keep rule: Res_Share > 0.30 (RULEID 1–2 area / sum of selected land-use class areas in the zone).',
+      'Denominator is selected class areas only — not the whole zone polygon.',
     ],
     notes: [
-      'Zone 58 is the class example of null NEAR_DIST.',
-      'Check layer: 11 of 57 zones have Join_Count = 0.',
-      'Day 2 household fields sit on 91 census zones, not these 57 Doha zones — do not invent a join in class.',
-      'Zone 57 stays after the filter (Join_Count = 1). Thin samples are a separate honesty problem.',
+      'Zone 57 fails the share filter despite Join_Count = 1 and large census population.',
+      'Pack check table: 33 of 57 zones keep at Res_Share > 0.30.',
+      'Empty area outside land-use polygons is excluded from the denominator.',
+      'Do not invent industrial or commercial RULEID labels — only 1 and 2 are residential here.',
     ],
   },
   {
@@ -301,11 +301,11 @@ export const day4Slides: Slide[] = [
     emphasis: 'title',
     body: [
       'Symbolize mean `NEAR_DIST` on the zone-access layer you built.',
-      'Definition Query: `Join_Count > 0 And NEAR_DIST IS NOT NULL`.',
-      'Write three bullets: pattern, limit, and why point counts matter for zone comparisons.',
+      'Definition Query: `Res_Share > 0.30`.',
+      'Write three bullets: pattern, limit, and why the share filter (and thin samples) matter.',
     ],
     notes: [
-      'Close by reminding them that a zone mean with one point is not the same kind of evidence as a zone mean with 3,320 points.',
+      'Close by reminding them that a tiny residential pocket must not keep an otherwise non-residential zone on the access map.',
     ],
   },
   {

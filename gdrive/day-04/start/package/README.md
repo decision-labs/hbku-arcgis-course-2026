@@ -18,6 +18,7 @@ Day-04/
     zones/doha-municipality.shp
     zones/doha-study-area.shp
     zones/doha-zones-school-access.shp (+ optional .gpkg)  — check / reference
+    zones/zone-residential-share.csv  — Res_Share by ZONE_NO (keep > 0.30)
     population/doha-zones-population-2019.shp
     petrol/doha-petrol-stations.shp
     landuse/day04-landuse.gdb
@@ -36,6 +37,7 @@ Day-04/
 | `doha-zones-population-2019` | Source (2019 pop for LQ) | 57; non-null Population sum 977,009 |
 | `doha-petrol-stations` | Source (Doha petrol POIs) | 42 |
 | `doha-zones-school-access` | Derived check layer (mean `NEAR_DIST`) | 57 |
+| `zone-residential-share.csv` | Derived check table (`Res_Share` = RULEID 1–2 area / sum of selected LU class areas) | 57 (33 keep at > 0.30) |
 
 Credit: Ministry of Municipality / GIS Center. Class work builds zone access in the project GDB; compare to the check shapefile if useful.
 

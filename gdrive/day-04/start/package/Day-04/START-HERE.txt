@@ -3,19 +3,21 @@ Day 4 start package: Doha schools — clustering, LQ, and build zone school acce
 1. Unzip this package wherever you keep course files. Keep the root folder named Day-04.
 2. Read the Day 4 Exercise page for the numbered steps (Labs A–F).
 3. Open ArcGIS Pro and create a new blank map project. Write tool outputs into the project geodatabase.
-4. Add schools, zones, municipality, study area, population 2019, residential land use, and petrol from Data\.
+4. Add schools, zones, municipality, study area, population 2019, residential land use, land use (for Ex 9), and petrol from Data\.
 5. Run ANN, Kernel Density (needs Spatial Analyst), and Ripley’s K; then zone LQ; then Feature To Point → Near → Spatial Join mean NEAR_DIST.
 6. Symbolize your zone-access layer. Optionally compare to Data\zones\doha-zones-school-access.shp.
-7. Definition Query: Join_Count > 0 And NEAR_DIST IS NOT NULL (exclude zones with no residential points). Write three short policy bullets.
+7. Residential-share filter: keep zones with Res_Share > 0.30 (residential RULEID 1–2 area / sum of selected land-use class areas in the zone — not zone polygon area). Join Data\zones\zone-residential-share.csv or rebuild with Tabulate Intersection. Write three short policy bullets.
 
 Checks:
 - CRS is QND95 / EPSG:2932. Distances are planar metres.
 - Public schools: 65. Private schools: 76. Combined: 141. Zones: 57. Petrol: 42.
 - Population: doha-zones-population-2019. Non-null Population sum = 977,009 (LQ denominators).
 - RULEID in the land-use GDB is integer. Residential after municipal clip = RULEID IN (1, 2). Class default: use shipped Doha_Residential_Landuse (35,221).
+- Res_Share check table: 33 of 57 zones keep at > 0.30. Empty area outside land-use polygons is not in the denominator.
 
 Land use:
 - Data\landuse\day04-landuse.gdb holds Doha_Landuse (source, 221,007), Doha_Residential_Landuse (derived, 35,221), and Doha_Residential_Points (derived; for inspection — rebuild points in your project gdb for Lab D).
+- Data\zones\zone-residential-share.csv — join key ZONE_NO; fields Res_Share, Res_Class.
 - Credit: Ministry of Municipality / GIS Center.
 
 Do not start from a finished .aprx.

@@ -29,6 +29,7 @@ const base = import.meta.env.BASE_URL;
       <li><strong>Petrol:</strong> <code>Data\petrol\doha-petrol-stations.shp</code> (42)</li>
       <li><strong>Land use:</strong> <code>Data\landuse\day04-landuse.gdb</code> — <code>Doha_Landuse</code>, <code>Doha_Residential_Landuse</code>, <code>Doha_Residential_Points</code></li>
       <li><strong>Check / reference access:</strong> <code>Data\zones\doha-zones-school-access.shp</code> (compare after Lab D)</li>
+      <li><strong>Residential share table:</strong> <code>Data\zones\zone-residential-share.csv</code> (join on <code>ZONE_NO</code>; keep <code>Res_Share &gt; 0.30</code>)</li>
       <li><strong>Projection:</strong> QND95 (<code>EPSG:2932</code>)</li>
     </ul>
     <p>
@@ -76,6 +77,11 @@ const base = import.meta.env.BASE_URL;
       <li>
         <strong>Zone access check layer</strong> — published mean nearest-school distance by zone
         (<code>NEAR_DIST</code> in metres). Students build their own copy in Lab D.
+      </li>
+      <li>
+        <strong>Residential share table</strong> — per-zone <code>Res_Share</code> =
+        <code>RULEID</code> 1–2 area / sum of selected land-use class areas in the zone (not zone
+        polygon area). Class keep rule: <code>Res_Share &gt; 0.30</code> (33 keep / 24 drop).
       </li>
     </ul>
 

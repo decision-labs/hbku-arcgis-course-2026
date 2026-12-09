@@ -1,0 +1,25 @@
+{
+  "layer": "zone-residential-share.csv",
+  "join_key": "ZONE_NO",
+  "fields": [
+    "ZONE_NO",
+    "Res_Area_m2",
+    "Total_LU_m2",
+    "Res_Share",
+    "Res_Class"
+  ],
+  "definition": {
+    "Res_Area_m2": "Intersection area of RULEID IN (1, 2) land-use polygons with the zone (m\u00b2, QND95).",
+    "Total_LU_m2": "Sum of selected land-use class areas in the zone (Residential + Other). Not zone polygon area.",
+    "Res_Share": "Res_Area_m2 / Total_LU_m2",
+    "Res_Class": "Residential if Res_Share > 0.30 else NonResidential"
+  },
+  "keep_rule": "Res_Share > 0.30",
+  "denominator": "Sum of selected land-use class areas after intersect with the zone. Empty area outside land-use polygons is excluded. Do not use Shape_Area.",
+  "counts": {
+    "zones": 57,
+    "keep": 33,
+    "exclude": 24
+  },
+  "note": "RULEID 1 and 2 only are residential; other RULEIDs are unlabeled Other for this filter."
+}
