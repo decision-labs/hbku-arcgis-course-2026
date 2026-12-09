@@ -7,7 +7,7 @@ Published figures from the case slides:
 - Zone 50: NEAR_DIST 1,522.53 m, Join_Count 3,320
 - Zone 57: NEAR_DIST 10,941.88 m, Join_Count 1 (fails Res_Share > 0.30 — near-zero residential land-use share)
 - Zone 58: NEAR_DIST null; also fails Res_Share > 0.30
-- Access-map keep rule in class: Res_Share > 0.30 (residential RULEID 1–2 area / sum of selected land-use class areas in the zone — not zone polygon area). Pack check: 33 keep / 24 drop. Join Data\zones\zone-residential-share.csv or rebuild.
+- Access-map keep rule in class: Res_Share > 0.30 (residential RULEID 1–2 area / sum of selected land-use class areas in the zone — not zone polygon area). Pack check: 33 keep / 24 drop. Rebuild with Intersect + Summary Statistics, or join Data\zones\zone-residential-share.csv as check/shortcut.
 
 Land use sources (also in Data\landuse\day04-landuse.gdb):
 - Doha_Landuse — source, 221,007 polygons

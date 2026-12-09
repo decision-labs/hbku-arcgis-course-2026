@@ -6,7 +6,7 @@ Day 4 start package: Doha schools — clustering, LQ, and build zone school acce
 4. Add schools, zones, municipality, study area, population 2019, residential land use, land use (for Ex 9), and petrol from Data\.
 5. Run ANN, Kernel Density (needs Spatial Analyst), and Ripley’s K; then zone LQ; then Feature To Point → Near → Spatial Join mean NEAR_DIST.
 6. Symbolize your zone-access layer. Optionally compare to Data\zones\doha-zones-school-access.shp.
-7. Residential-share filter: keep zones with Res_Share > 0.30 (residential RULEID 1–2 area / sum of selected land-use class areas in the zone — not zone polygon area). Join Data\zones\zone-residential-share.csv or rebuild with Tabulate Intersection. Write three short policy bullets.
+7. Residential-share filter: keep zones with Res_Share > 0.30 (residential RULEID 1–2 area / sum of selected land-use class areas in the zone — not zone polygon area). Rebuild with Intersect + Summary Statistics (Basic/Standard), or join Data\zones\zone-residential-share.csv as check/shortcut. Skip Tabulate Intersection (Advanced only). Write three short policy bullets.
 
 Checks:
 - CRS is QND95 / EPSG:2932. Distances are planar metres.
