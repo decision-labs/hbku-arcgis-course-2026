@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Precompute 15-minute driving isochrones for Day 3 healthcare facilities via OpenRouteService.
+"""Precompute multi-ring driving isochrones for Day 3 healthcare facilities via OpenRouteService.
 
 Default origins: combined PHCC + HMC points in healthcare-facilities.shp (42 features).
+Ranges: 5, 10, 15, 30, 60 minutes → ORS range seconds [300, 600, 900, 1800, 3600].
 Requires ORS_API_KEY in the environment. Never commit the key.
 
 Example:
@@ -30,13 +31,17 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_FACILITIES = ROOT / "gdrive/day-03/start/datasets/facilities/healthcare-facilities.shp"
 DEFAULT_OUT = ROOT / "gdrive/day-03/start/datasets/isochrones"
 ORS_URL = "https://api.heigit.org/openrouteservice/v2/isochrones/driving-car"
-RANGE_SECONDS = 900
+# Five drive-time rings: 5, 10, 15, 30, 60 minutes (ORS free tier allows ≤5 intervals).
+RANGE_SECONDS = [300, 600, 900, 1800, 3600]
+RANGE_MINUTES = [r // 60 for r in RANGE_SECONDS]
 BATCH_SIZE = 5  # ORS free tier typically caps locations per request
 QND95 = "EPSG:2932"
 WGS84 = "EPSG:4326"
 
-PER_STEM = "healthcare-15min-drive-isochrones"
-UNION_STEM = "healthcare-15min-drive-isochrones-union"
+PER_STEM = "healthcare-drive-isochrones"
+UNION_STEM = "healthcare-drive-isochrones-union"
+# Legacy single-ring (15 min only) stem kept for docs / cleanup notes.
+LEGACY_15MIN_STEM = "healthcare-15min-drive-isochrones"
 
 
 def write_shapefile(gdf: gpd.GeoDataFrame, shp_path: Path) -> None:
@@ -105,14 +110,14 @@ def fetch_batch(session: requests.Session, key: str, locations: list[list[float]
     }
     body = {
         "locations": locations,
-        "range": [RANGE_SECONDS],
+        "range": RANGE_SECONDS,
         "range_type": "time",
         "attributes": ["area"],
     }
-    resp = session.post(ORS_URL, headers=headers, json=body, timeout=120)
+    resp = session.post(ORS_URL, headers=headers, json=body, timeout=180)
     if resp.status_code == 429:
         time.sleep(5)
-        resp = session.post(ORS_URL, headers=headers, json=body, timeout=120)
+        resp = session.post(ORS_URL, headers=headers, json=body, timeout=180)
     if not resp.ok:
         raise RuntimeError(f"ORS {resp.status_code}: {resp.text[:500]}")
     return resp.json()
@@ -145,10 +150,14 @@ def main() -> int:
     session = requests.Session()
 
     records = list(gdf_wgs.itertuples(index=True))
+    n_ranges = len(RANGE_SECONDS)
     for start in range(0, len(records), BATCH_SIZE):
         batch = records[start : start + BATCH_SIZE]
         locations = [[float(r.geometry.x), float(r.geometry.y)] for r in batch]
-        print(f"ORS batch {start // BATCH_SIZE + 1}: {len(locations)} location(s)…")
+        print(
+            f"ORS batch {start // BATCH_SIZE + 1}: {len(locations)} location(s) "
+            f"× {n_ranges} range(s)…"
+        )
         try:
             payload = fetch_batch(session, key, locations)
         except Exception as exc:  # noqa: BLE001 — surface and continue for smoke docs
@@ -165,21 +174,28 @@ def main() -> int:
             continue
 
         features = payload.get("features") or []
-        # ORS returns one feature per location×range; order matches request locations.
-        for i, feat in enumerate(features):
-            if i >= len(batch):
-                break
-            r = batch[i]
-            geom = shape(feat["geometry"])
+        # ORS returns one feature per location×range. Prefer group_index + value;
+        # fall back to location-major then range order if group_index is missing.
+        for feat_i, feat in enumerate(features):
             props = feat.get("properties") or {}
+            group_idx = props.get("group_index")
+            if group_idx is None:
+                group_idx = feat_i // n_ranges
+            group_idx = int(group_idx)
+            if group_idx < 0 or group_idx >= len(batch):
+                continue
+            r = batch[group_idx]
+            value = int(props.get("value", RANGE_SECONDS[feat_i % n_ranges]))
+            geom = shape(feat["geometry"])
             rows.append(
                 {
                     "HC_KEY": getattr(r, "HC_KEY", None),
                     "HC_NAME": getattr(r, "HC_NAME", None),
                     "Facility_T": facility_type(r),
-                    "value": props.get("value", RANGE_SECONDS),
-                    "center_lon": locations[i][0],
-                    "center_lat": locations[i][1],
+                    "value": value,
+                    "minutes": value // 60,
+                    "center_lon": locations[group_idx][0],
+                    "center_lat": locations[group_idx][1],
                     "geometry": geom,
                 }
             )
@@ -199,16 +215,24 @@ def main() -> int:
     union_path = args.out_dir / f"{UNION_STEM}.gpkg"
     per_shp = args.out_dir / f"{PER_STEM}.shp"
     union_shp = args.out_dir / f"{UNION_STEM}.shp"
-    out.to_file(per_path, layer="healthcare_15min_drive", driver="GPKG")
+    out.to_file(per_path, layer="healthcare_drive_isochrones", driver="GPKG")
     write_shapefile(out, per_shp)
 
-    union_geom = unary_union(list(out.geometry))
+    # Dissolved surface for the outermost ring (60 min) — nested smaller rings sit inside.
+    max_range = max(RANGE_SECONDS)
+    outer = out[out["value"] == max_range]
+    if outer.empty:
+        outer = out
+    union_geom = unary_union(list(outer.geometry))
     union_gdf = gpd.GeoDataFrame(
         [
             {
-                "label": "PHCC + HMC 15-minute drive (union)",
-                "range_seconds": RANGE_SECONDS,
-                "facility_count": len(out),
+                "label": "PHCC + HMC drive reach (union, max ring)",
+                "range_seconds": max_range,
+                "minutes": max_range // 60,
+                "facility_count": int(outer["HC_KEY"].nunique())
+                if "HC_KEY" in outer.columns
+                else len(outer),
                 "geometry": union_geom,
             }
         ],
@@ -216,15 +240,20 @@ def main() -> int:
         crs=QND95,
     )
     union_gdf = validate_geometries(union_gdf)
-    union_gdf.to_file(union_path, layer="healthcare_15min_drive_union", driver="GPKG")
+    union_gdf.to_file(union_path, layer="healthcare_drive_isochrones_union", driver="GPKG")
     write_shapefile(union_gdf, union_shp)
 
     site_dir = ROOT / "site/public/data/day-03"
     site_dir.mkdir(parents=True, exist_ok=True)
-    site_geojson = site_dir / "healthcare-15min-drive-isochrones.geojson"
+    site_geojson = site_dir / f"{PER_STEM}.geojson"
     facilities_geojson = site_dir / "healthcare-facilities.geojson"
     out_wgs = out.to_crs(WGS84)
     site_geojson.write_text(out_wgs.to_json(), encoding="utf-8")
+    # Keep a lean 15-minute-only GeoJSON under the legacy filename for old site links.
+    legacy_geojson = site_dir / f"{LEGACY_15MIN_STEM}.geojson"
+    legacy_wgs = out_wgs[out_wgs["value"] == 900].copy()
+    if not legacy_wgs.empty:
+        legacy_geojson.write_text(legacy_wgs.to_json(), encoding="utf-8")
 
     fac_cols = [c for c in ("HC_KEY", "HC_CODE", "HC_NAME", "Facility_T", "geometry") if c in gdf_wgs.columns]
     gdf_wgs_export = gdf_wgs[fac_cols].copy()
@@ -232,16 +261,18 @@ def main() -> int:
 
     captured_at = datetime.now(timezone.utc).isoformat()
     meta = {
-        "title": "PHCC + HMC 15-minute driving isochrones (OpenRouteService)",
+        "title": "PHCC + HMC multi-ring driving isochrones (OpenRouteService)",
         "optional_stretch": True,
         "service": ORS_URL,
         "profile": "driving-car",
         "range_type": "time",
         "range_seconds": RANGE_SECONDS,
+        "range_minutes": RANGE_MINUTES,
         "origins": "healthcare-facilities.shp (combined PHCC + HMC mapped points)",
         "origin_shapefile": facilities_path.name,
         "origin_count_requested": len(gdf_wgs),
-        "origin_count_returned": len(out),
+        "origin_count_returned": int(out["HC_KEY"].nunique()) if "HC_KEY" in out.columns else len(out),
+        "feature_count": len(out),
         "coordinate_system_pack": "QND95 (EPSG:2932)",
         "coordinate_system_api": "WGS84 lon/lat",
         "outputs": {
@@ -249,6 +280,13 @@ def main() -> int:
             "union_shp": union_shp.name,
             "per_facility_gpkg": per_path.name,
             "union_gpkg": union_path.name,
+        },
+        "legacy_15min_only": {
+            "note": (
+                f"Earlier pack builds used {LEGACY_15MIN_STEM}.shp "
+                "(single 900-second ring). Prefer healthcare-drive-isochrones.*"
+            ),
+            "files_may_still_exist": True,
         },
         "legacy_hmc_only": {
             "note": "Earlier pack builds used hmc-15min-drive-isochrones.shp (15 HMC points only).",
@@ -261,6 +299,7 @@ def main() -> int:
             "No ArcGIS Network Analyst license required to regenerate.",
             "ArcGIS Pro: Add Data from the .shp files; GeoPackage copies are optional backup.",
             "Facility_T on each polygon is the classroom PHCC or HMC label from the combined points layer.",
+            "Symbology tip: classify or unique-value on minutes (5 / 10 / 15 / 30 / 60) for multi-ring display.",
         ],
         "skipped": skipped,
         "captured_at_utc": captured_at,
@@ -274,14 +313,18 @@ def main() -> int:
         copy_shapefile_tree(union_shp, pkg)
         for src in (per_path, union_path, args.out_dir / "capture-meta.json"):
             (pkg / src.name).write_bytes(src.read_bytes())
+        readme_src = args.out_dir / "README.md"
+        if readme_src.exists():
+            (pkg / "README.md").write_bytes(readme_src.read_bytes())
         print(f"Also wrote package copy → {pkg}")
 
-    print(f"Wrote {per_shp} ({len(out)} features)")
+    print(f"Wrote {per_shp} ({len(out)} features; ranges {RANGE_MINUTES} min)")
     print(f"Wrote {per_path}")
     print(f"Wrote {union_shp}")
     print(f"Wrote {union_path}")
     print(f"Wrote {args.out_dir / 'capture-meta.json'}")
     print(f"Wrote {site_geojson}")
+    print(f"Wrote {legacy_geojson} (legacy filename mirror)")
     print(f"Wrote {facilities_geojson}")
     if skipped:
         print(f"Skipped {len(skipped)} batch error(s); see capture-meta.json", file=sys.stderr)

@@ -85,7 +85,7 @@ export const glossaryGroups: GlossaryGroup[] = [
       {
         term: 'Isochrone',
         definition:
-          'A polygon of places reachable within a set travel time on the road network (Day 3 optional stretch). Different from a fixed-distance buffer.',
+          'A polygon of places reachable within a set travel time on the road network (Day 3 optional stretch: multi-ring 5 / 10 / 15 / 30 / 60 minute drive bands). Different from a fixed-distance buffer.',
       },
       {
         term: 'Overlay',

@@ -111,9 +111,9 @@ Do not say that proximity “drives” settlement pattern from this alone. Many 
 
 ## Optional stretch: drive-time isochrones
 
-A fixed circle ignores roads, traffic, and barriers. An **isochrone** is a zone reachable within a set **drive time** (for example fifteen minutes) along the road network. It can be a more realistic sketch of “how long to get there.”
+A fixed circle ignores roads, traffic, and barriers. An **isochrone** is a zone reachable within a set **drive time** along the road network. It can be a more realistic sketch of “how long to get there.”
 
-The course may offer optional fifteen-minute drive polygons from the same mapped facilities for comparison. They use network routing and static speed assumptions. They still omit capacity, queues, and which services each site provides. Use them as a **follow-up check**, not as a replacement for stating clearly that the headline shares use straight-line 5 km.
+The course may offer optional **multi-ring** drive polygons (5, 10, 15, 30, and 60 minutes) from the same mapped facilities for comparison. They use network routing and static speed assumptions. They still omit capacity, queues, and which services each site provides. Use them as a **follow-up check**, not as a replacement for stating clearly that the headline shares use straight-line 5 km.
 
 ---
 

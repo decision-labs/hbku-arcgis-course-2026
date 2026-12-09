@@ -10,8 +10,11 @@ Day 3 start package: who is outside 5 km of a mapped healthcare facility.
 8. Export one layout PDF with title, legend, source, and a line that 5 km is straight-line.
 9. Write three short points for a memo.
 10. Optional stretch only: if Data\isochrones\ is present, Add Data
-    healthcare-15min-drive-isochrones.shp and compare the 15-minute drive polygons
-    (all 42 mapped PHCC + HMC facilities) with the 5 km circles. Do not replace the required layout.
+    healthcare-drive-isochrones.shp and compare the multi-ring drive polygons
+    (5 / 10 / 15 / 30 / 60 minutes from all 42 mapped PHCC + HMC facilities)
+    with the 5 km circles. Symbology tip: unique values on the minutes field.
+    Older local copies may still include healthcare-15min-drive-isochrones.shp (15 min only).
+    Do not replace the required layout.
 
 Checks:
 - Facilities should total 42 (27 PHCC + 15 HMC if added separately).

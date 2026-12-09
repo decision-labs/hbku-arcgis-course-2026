@@ -1,21 +1,39 @@
 {
-  "title": "PHCC + HMC 15-minute driving isochrones (OpenRouteService)",
+  "title": "PHCC + HMC multi-ring driving isochrones (OpenRouteService)",
   "optional_stretch": true,
   "service": "https://api.heigit.org/openrouteservice/v2/isochrones/driving-car",
   "profile": "driving-car",
   "range_type": "time",
-  "range_seconds": 900,
+  "range_seconds": [
+    300,
+    600,
+    900,
+    1800,
+    3600
+  ],
+  "range_minutes": [
+    5,
+    10,
+    15,
+    30,
+    60
+  ],
   "origins": "healthcare-facilities.shp (combined PHCC + HMC mapped points)",
   "origin_shapefile": "healthcare-facilities.shp",
   "origin_count_requested": 42,
   "origin_count_returned": 42,
+  "feature_count": 210,
   "coordinate_system_pack": "QND95 (EPSG:2932)",
   "coordinate_system_api": "WGS84 lon/lat",
   "outputs": {
-    "per_facility_shp": "healthcare-15min-drive-isochrones.shp",
-    "union_shp": "healthcare-15min-drive-isochrones-union.shp",
-    "per_facility_gpkg": "healthcare-15min-drive-isochrones.gpkg",
-    "union_gpkg": "healthcare-15min-drive-isochrones-union.gpkg"
+    "per_facility_shp": "healthcare-drive-isochrones.shp",
+    "union_shp": "healthcare-drive-isochrones-union.shp",
+    "per_facility_gpkg": "healthcare-drive-isochrones.gpkg",
+    "union_gpkg": "healthcare-drive-isochrones-union.gpkg"
+  },
+  "legacy_15min_only": {
+    "note": "Earlier pack builds used healthcare-15min-drive-isochrones.shp (single 900-second ring). Prefer healthcare-drive-isochrones.*",
+    "files_may_still_exist": true
   },
   "legacy_hmc_only": {
     "note": "Earlier pack builds used hmc-15min-drive-isochrones.shp (15 HMC points only).",
@@ -27,8 +45,9 @@
     "Compare with the 5 km buffer; do not treat as a drop-in replacement.",
     "No ArcGIS Network Analyst license required to regenerate.",
     "ArcGIS Pro: Add Data from the .shp files; GeoPackage copies are optional backup.",
-    "Facility_T on each polygon is the classroom PHCC or HMC label from the combined points layer."
+    "Facility_T on each polygon is the classroom PHCC or HMC label from the combined points layer.",
+    "Symbology tip: classify or unique-value on minutes (5 / 10 / 15 / 30 / 60) for multi-ring display."
   ],
   "skipped": [],
-  "captured_at_utc": "2026-12-08T22:33:56.788065+00:00"
+  "captured_at_utc": "2026-12-09T22:34:38.560394+00:00"
 }

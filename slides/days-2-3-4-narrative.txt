@@ -40,7 +40,7 @@ A separate check asks whether facility points look clustered compared to a rando
 
 Another result relates population density, people per square kilometre, to straight-line distance to the nearest mapped facility. R squared is about 0.05, 0.0525 in the materials. That is weak. Distance to the nearest mapped site does not explain much of how dense places are. Do not claim proximity drives settlement from this alone.
 
-Optional stretch: isochrones are areas reachable within a set drive time, say fifteen minutes, along the road network. They can sketch lived travel better than a circle. The course may offer fifteen-minute drive polygons for comparison. They still omit capacity and queues. Use them as a follow-up check, not a replacement for stating that headline shares use straight-line five kilometres.
+Optional stretch: isochrones are areas reachable within a set drive time along the road network. They can sketch lived travel better than a circle. The course may offer multi-ring drive polygons (five, ten, fifteen, thirty, and sixty minutes) for comparison. They still omit capacity and queues. Use them as a follow-up check, not a replacement for stating that headline shares use straight-line five kilometres.
 
 Close with limits. The facility layer is incomplete. Straight-line five kilometres is planning shorthand. Buffers do not measure quality or which site fits which need. Honest layouts name source, legend, and that distance is straight-line.
 

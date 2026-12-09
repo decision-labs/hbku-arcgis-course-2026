@@ -16,7 +16,7 @@ Day-03/
     facilities/hmc.shp
     blocks/census-blocks-2020.shp (+ sidecars)
     zones/zone-2020.shp (+ sidecars)
-    isochrones/healthcare-15min-drive-isochrones.shp (+ sidecars; .gpkg optional backup)
+    isochrones/healthcare-drive-isochrones.shp (+ sidecars; .gpkg optional backup; 5/10/15/30/60 min rings)
 ```
 
 ## How to start

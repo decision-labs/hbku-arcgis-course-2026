@@ -99,7 +99,7 @@ Roughly four in five in this tally live inside the combined buffers. Roughly one
 
 ### Optional stretch
 
-**Isochrones** are areas reachable within a set **drive time** (e.g. fifteen minutes) on the road network. They can sketch lived travel better than a circle. Optional fifteen-minute drive polygons may be offered for comparison. They still omit capacity and queues. Use as a **follow-up check**, not a replacement for stating that headline shares use straight-line 5 km.
+**Isochrones** are areas reachable within a set **drive time** on the road network. They can sketch lived travel better than a circle. Optional **multi-ring** drive polygons (5 / 10 / 15 / 30 / 60 minutes) may be offered for comparison. They still omit capacity and queues. Use as a **follow-up check**, not a replacement for stating that headline shares use straight-line 5 km.
 
 ### Limits (say out loud)
 

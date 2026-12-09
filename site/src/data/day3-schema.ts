@@ -96,14 +96,15 @@ export const day3SchemaLayers: SchemaLayer[] = [
     fields: zoneFields,
   },
   {
-    title: 'Stretch: PHCC + HMC 15-minute drive isochrones (optional)',
-    path: 'Data\\isochrones\\healthcare-15min-drive-isochrones.shp',
+    title: 'Stretch: PHCC + HMC multi-ring drive isochrones (optional)',
+    path: 'Data\\isochrones\\healthcare-drive-isochrones.shp',
     summary:
-      'Optional stretch only — not required for the Day 3 PDF. Drive-time polygons from all 42 mapped PHCC + HMC points (OpenRouteService driving-car, 900 seconds), reprojected to QND95. Add Data in ArcGIS Pro from the shapefile. Compare with the 5 km Euclidean buffer; do not replace it. Also ships healthcare-15min-drive-isochrones-union.shp and optional .gpkg copies.',
+      'Optional stretch only — not required for the Day 3 PDF. Multi-ring drive-time polygons from all 42 mapped PHCC + HMC points (OpenRouteService driving-car; ranges 5 / 10 / 15 / 30 / 60 minutes → [300, 600, 900, 1800, 3600] seconds), reprojected to QND95. Add Data in ArcGIS Pro from the shapefile. Compare with the 5 km Euclidean buffer; do not replace it. Also ships healthcare-drive-isochrones-union.shp and optional .gpkg copies. Older local copies may still include healthcare-15min-drive-isochrones.shp (15-minute ring only).',
     fields: [
       { name: 'HC_NAME / HC_KEY', meaning: 'Facility identity carried from healthcare-facilities.shp.' },
       { name: 'Facility_T', meaning: 'PHCC or HMC classroom label on each polygon.', lab: true },
-      { name: 'value', meaning: 'Travel-time range in seconds (900 = 15 minutes).' },
+      { name: 'value', meaning: 'Travel-time range in seconds (300 / 600 / 900 / 1800 / 3600).' },
+      { name: 'minutes', meaning: 'Same range in minutes (5 / 10 / 15 / 30 / 60) — use for symbology.' },
     ],
   },
 ];
@@ -117,5 +118,5 @@ export const day3SchemaNotes: string[] = [
   'For travel-time access, see the optional stretch isochrones layer or the live ORS section on the exercise page.',
   'These 42 facilities may not include every public or private clinic in Qatar.',
   'Shapefile names truncate long source fields (for example HC_SHORT_N, ZONE_, MUNICIPALI).',
-  'Stretch isochrones: optional drive-time polygons from all 42 mapped PHCC + HMC facilities (OpenRouteService, 900 seconds). Compare with the 5 km buffer. ORS uses static OSM speeds. Regenerate with scripts/fetch-hmc-isochrones-ors.py and an ORS free key, or try QGIS / ArcGIS Online services.',
+  'Stretch isochrones: optional multi-ring drive-time polygons from all 42 mapped PHCC + HMC facilities (OpenRouteService; 5 / 10 / 15 / 30 / 60 minutes). Compare with the 5 km buffer. ORS uses static OSM speeds. Regenerate with scripts/fetch-hmc-isochrones-ors.py and an ORS free key, or try QGIS / ArcGIS Online services.',
 ];
