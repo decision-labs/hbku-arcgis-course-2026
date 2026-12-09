@@ -48,7 +48,7 @@ Use **QND95 (EPSG:2932)** for distance work. Planar metres match course copy.
 5. **Ripley’s K** with user study area = `doha-study-area`.
 6. **LQ:** Spatial Join schools → population zones; Calculate Field with denominators 76/977009, 65/977009, 141/977009.
 7. **Access:** Feature To Point (Inside) on `Doha_Residential_Landuse` → Near to 141 schools (Planar) → Spatial Join to zones with **Mean** `NEAR_DIST`.
-8. Extra Near: schools→residential (400 m); schools→petrol (75 m; published result **0 of 141**).
+8. Extra Near: schools→residential (400 m); schools→petrol (75 m — count from selection).
 9. Symbolize mean `NEAR_DIST`; Definition Query `Res_Share > 0.30` (residential `RULEID` 1–2 area / sum of selected land-use class areas in the zone — not zone polygon area; empty LU gaps excluded). Rebuild (classify → Intersect / Pairwise Intersect → Select Residential → Summary Statistics by ZONE_NO → `Res_Area`; Select Other → Summary → `Other_Area`; join both; null-safe `Res_Share`) or join shipped `zone-residential-share.csv` as check/shortcut. Basic/Standard only — skip Pivot Table (licence-locked) and Tabulate Intersection (Advanced only). Pack check: 33 keep / 24 drop. Three policy bullets. Optionally compare to `doha-zones-school-access.shp`.
 
 ### RULEID trap
@@ -77,16 +77,10 @@ Class default: use shipped `Doha_Residential_Landuse` (already clip + filter). O
 | Residential points | **35,221** |
 | School points in Near | **141** (65 + 76) |
 | Zone features | **57** |
-| Mean `NEAR_DIST` (all points) | **545.30 m** |
-| Points within 400 m | **16,913** (48.02%) |
-| Petrol within 75 m of schools | **0 of 141** |
+| Mean / share within 400 m / petrol ≤ 75 m | Compute from your Near table (do not paste published case means) |
 | Non-null 2019 Population sum | **977,009** |
 
-| Zone | Mean `NEAR_DIST` | `Join_Count` |
-|------|------------------|--------------|
-| **50** | ~1,522.53 m | **3,320** |
-| **57** | ~10,941.88 m | **1** |
-| **58** | **null** | **0** |
+Spot-check Zone 50, 57, and 58 in the access table for `NEAR_DIST` and `Join_Count` (null vs thin sample vs large sample).
 
 ---
 

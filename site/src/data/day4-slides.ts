@@ -305,33 +305,19 @@ export const day4Slides: Slide[] = [
     ],
     notes: [
       'This is the rebuild students own. Compare to doha-zones-school-access if time allows.',
-      'Published petrol check: 0 of 141 schools within 75 m.',
+      'Optional petrol Near: students select NEAR_DIST <= 75 and read the count from their table.',
     ],
   },
   {
-    id: 'point-mean',
-    title: '545.30 m',
+    id: 'read-your-table',
+    title: 'Read the numbers from your table',
     body: [
-      'Minimum 1.47 m. Median 412.66 m. Maximum 10,941.88 m.',
-      'That figure is the mean for 35,221 residential points.',
+      'After Near, open the residential points table. Mean, min, median, and max of `NEAR_DIST` are yours to compute.',
+      'Select `NEAR_DIST <= 400` and report the share within vs beyond. 400 m is a discussion threshold, not a national standard.',
     ],
     notes: [
-      'These four figures are nearest-school distance on the points.',
-      'The maximum, 10,941.88 m, is one residential point.',
-      'The median is 412.66 m, just past the 400 m threshold.',
-    ],
-  },
-  {
-    id: 'within-threshold',
-    title: '16,913 points within 400 m',
-    body: [
-      '48.02% of the residential points.',
-      'Beyond 400 m: 18,308 points, 51.98%.',
-    ],
-    notes: [
-      '16,913 plus 18,308 is 35,221.',
-      'Slightly more than half the points sit beyond 400 m.',
-      '400 m is the case threshold from the previous slide.',
+      'Do not put published case means or 400 m shares on the slide.',
+      'Students quote what their attribute table and selection count show.',
     ],
   },
   {
@@ -339,7 +325,7 @@ export const day4Slides: Slide[] = [
     title: 'Mean distance by zone',
     body: [
       '`Doha_Zones_School_Access`, field `NEAR_DIST`.',
-      'The darkest class on this export runs from 4,243.16 m to 10,941.88 m.',
+      'Darker zones sit farther, on average, from the nearest mapped school.',
     ],
     image: {
       src: 'slides/day-04/mean-nearest-school-distance-doha.jpg',
@@ -354,32 +340,29 @@ export const day4Slides: Slide[] = [
   },
   {
     id: 'zone-stats',
-    title: '234.93 m to 10,941.88 m',
+    title: 'Two different averages',
     body: [
-      'Those two figures are the lowest zone mean and the highest zone mean.',
-      'Median of the zone means: 428.88 m. Mean of the zone means: 858.36 m.',
+      'Point mean: average `NEAR_DIST` across all residential points.',
+      'Mean of zone means: each zone enters once, whatever its Join_Count.',
+      'Those answer different questions. Do not swap them.',
     ],
     notes: [
-      '234.93 m is the minimum zone mean. 10,941.88 m is the maximum zone mean.',
-      '545.30 m is the mean of the 35,221 points. 858.36 m is the mean of the zone means, so each zone enters once.',
-      'The maximum zone mean is Zone 57.',
+      'Colouring zones uses mean per zone, not the national point mean.',
+      'Ask students to find min and max zone means in their own access table.',
     ],
   },
   {
     id: 'zone-50',
-    title: 'Zone 50 has 3,320 points',
+    title: 'Join_Count changes the story',
     body: [
-      'The mean nearest-school distance there is 1,522.53 m.',
-      'Zone 57: 10,941.88 m, 1 point.',
-      'Zone 49: 4,243.15 m, 4 points.',
-      'Zone 28: 1,355.22 m, 58 points.',
-      'Zone 61: 1,292.51 m, 48 points.',
-      'A mean from 1 point is a weak comparison with a mean from 3,320 points.',
+      'Spot-check Zone 50, 57, and 58 in your access table.',
+      'Read `NEAR_DIST` and `Join_Count` before you interpret a dark polygon.',
+      'A mean from 1 point is a weak comparison with a mean from thousands.',
     ],
     notes: [
-      'Zone 50 is the large sample among these higher-distance zones.',
-      'Zone 57 has only one residential point, so treat that mean carefully.',
-      'Quote a zone from this list only after you have seen ZONE_NO and NEAR_DIST in the table.',
+      'Students find the values in their Spatial Join output.',
+      'Zone 57 is typically a thin sample; Zone 58 has no residential points (null, not zero).',
+      'Quote a zone only after you have seen ZONE_NO and NEAR_DIST in the table.',
     ],
   },
   {
@@ -447,7 +430,7 @@ export const day4Slides: Slide[] = [
     notes: [
       'In this pair, the left map is the schools. Red is public, 65. Blue is private, 76.',
       'The right map is mean nearest-school distance by zone.',
-      'Then ask which dark zone has 3,320 points. The answer is Zone 50, after they read it in the table.',
+      'Ask which dark zones have large vs tiny Join_Count — they answer from the table.',
     ],
   },
 ];

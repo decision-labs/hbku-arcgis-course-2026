@@ -642,8 +642,9 @@ const day4Ex9ResShareFlow = `flowchart TB
           </ExerciseStep>
           <ExerciseStep id="d4-ex6-3">
             Optional check: Select By Attributes on the points,
-            <code>NEAR_DIST &lt;= 400</code>. The published case figures are 16,913 points (48.02%)
-            within 400 m and 18,308 (51.98%) beyond.
+            <code>NEAR_DIST &lt;= 400</code>. Note the selected count and the share within vs
+            beyond 400 m from your table — 400 m is a discussion threshold, not a national
+            standard.
           </ExerciseStep>
         </ol>
 
@@ -762,8 +763,9 @@ const day4Ex9ResShareFlow = `flowchart TB
         </table>
         <ol class="exercise-checklist" start={3}>
           <ExerciseStep id="d4-ex7-3">
-            Run Near with the settings above. Select <code>NEAR_DIST &lt;= 75</code>. The published
-            case result is 0 of 141 schools within 75 m of a mapped petrol station.
+            Run Near with the settings above. Select <code>NEAR_DIST &lt;= 75</code>. How many of
+            the 141 schools fall within 75 m of a mapped petrol station? Read the count from your
+            selection.
           </ExerciseStep>
         </ol>
       </ExerciseSection>
@@ -801,9 +803,9 @@ const day4Ex9ResShareFlow = `flowchart TB
             Graduated Colors on <code>NEAR_DIST</code>, Normalization None, light-to-dark ramp.
           </ExerciseStep>
           <ExerciseStep id="d4-ex8-2">
-            Open the attribute table. Sort on <code>ZONE_NO</code>. Published check values:
-            Zone 50 ≈ 1,522.53 m (Join_Count 3,320); Zone 57 ≈ 10,941.88 m (1 point); Zone 58 null
-            (no residential points).
+            Open the attribute table. Sort on <code>ZONE_NO</code>. Read
+            <code>NEAR_DIST</code> and <code>Join_Count</code> for Zone 50, 57, and 58. Note which
+            means rest on many points, which on one, and which are null (no residential points).
           </ExerciseStep>
           <ExerciseStep id="d4-ex8-3">Save the project.</ExerciseStep>
         </ol>
@@ -1079,22 +1081,22 @@ const day4Ex9ResShareFlow = `flowchart TB
       <ExerciseSection id="ex10" number={10} title="Write three policy bullets">
         <WhatsThePoint>
           <p>
-            Say what the filtered map implies in three short bullets a policy reader can use: the share of
-            homes within vs beyond 400 m, the straight-line limit of the measure, and why the
-            residential-share filter (and thin samples like Zone 57 before it) matter for reading
-            zone means.
+            Say what the filtered map implies in three short bullets a policy reader can use: the
+            pattern you see (including the share within vs beyond 400 m from your selection), the
+            straight-line limit of the measure, and why the residential-share filter (and thin
+            samples) matter for reading zone means.
           </p>
         </WhatsThePoint>
         <p>
-          Use the published case figures: 16,913 points (48.02%) within 400 m; 18,308 points
-          (51.98%) beyond 400 m. One sentence must say the distance is a straight line. One
-          sentence must note that Zone 57 fails the 30% residential-share keep rule (and that its
-          Near mean rested on 1 point), while Zone 50 stays on the map with 3,320 points.
+          Quote numbers from your own Near selection and zone access table. One sentence must say
+          the distance is a straight line. One sentence must note which zones the
+          <code>Res_Share &gt; 0.30</code> keep rule drops or keeps, and why
+          <code>Join_Count</code> matters when you compare zone means.
         </p>
         <ol class="exercise-checklist">
-          <ExerciseStep id="d4-ex10-1">Write bullet 1 (access share within / beyond 400 m).</ExerciseStep>
+          <ExerciseStep id="d4-ex10-1">Write bullet 1 (pattern / access share from your table).</ExerciseStep>
           <ExerciseStep id="d4-ex10-2">Write bullet 2 (straight-line limit).</ExerciseStep>
-          <ExerciseStep id="d4-ex10-3">Write bullet 3 (Zone 50 vs Zone 57 sample size).</ExerciseStep>
+          <ExerciseStep id="d4-ex10-3">Write bullet 3 (Res_Share filter and thin samples).</ExerciseStep>
         </ol>
       </ExerciseSection>
     </ExerciseChecklist>
