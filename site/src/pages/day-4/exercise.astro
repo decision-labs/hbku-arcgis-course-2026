@@ -590,8 +590,10 @@ const day4Ex9ResShareFlow = `flowchart TB
           </p>
           <p>
             Averaging <code>NEAR_DIST</code> by zone answers: how far is a typical home in this
-            zone from the nearest school? The optional 400 m select is a quick share check
-            (within vs beyond a short walk-scale distance).
+            zone from the nearest school? <code>Join_Count</code> is how many points fed that
+            mean. A high mean on one point is a thinner sample than the same mean on thousands.
+            The optional 400 m select is a quick share check (within vs beyond a short walk-scale
+            distance).
           </p>
         </WhatsThePoint>
         <p>
@@ -775,8 +777,10 @@ const day4Ex9ResShareFlow = `flowchart TB
         <WhatsThePoint>
           <p>
             Make the zone mean distance readable on the map. Darker zones sit farther, on average,
-            from the nearest school. Spot-check Zone 50, 57, and 58 so you trust the numbers before
-            you decide which zones belong in a school-access reading.
+            from the nearest school. Spot-check Zone 50, 57, and 58 — and their
+            <code>Join_Count</code> — before you decide which zones belong in a school-access
+            reading. A high mean on one residential point is thinner evidence than the same mean
+            on thousands.
           </p>
         </WhatsThePoint>
         <p>Darker means a longer mean distance.</p>

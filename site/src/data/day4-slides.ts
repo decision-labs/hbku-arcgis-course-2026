@@ -59,10 +59,12 @@ export const day4Slides: Slide[] = [
     title: 'Today’s policy question',
     body: [
       'Which Doha zones have longer straight-line distance to the nearest mapped school?',
-      'How should we read high zone means when the number of residential points differs sharply?',
+      'A high mean NEAR_DIST on few residential points is a thinner sample than the same mean on many.',
+      'Does Join_Count change how we read the map?',
     ],
     notes: [
-      'This keeps the day about interpretation, not only about the NEAR_DIST field name.',
+      'Keep the day about interpretation, not only the NEAR_DIST field name.',
+      'Join_Count is the sample size behind each zone mean.',
     ],
   },
   {
@@ -280,7 +282,7 @@ export const day4Slides: Slide[] = [
     body: [
       'Average the point distances inside each zone.',
       'Darker zones sit farther, on average, from the nearest mapped school.',
-      'A mean from 1 point is a weak comparison with a mean from thousands.',
+      'Join_Count is the sample size. A high mean on 1 point is thinner evidence than the same mean on thousands.',
     ],
     image: {
       src: 'slides/day-04/mean-nearest-school-distance-doha.jpg',
@@ -289,7 +291,7 @@ export const day4Slides: Slide[] = [
     },
     notes: [
       'This is the access map students rebuild in Lab D.',
-      'Flag Zone 57 (1 point) vs Zone 50 (3,320 points) before the Res_Share filter.',
+      'Flag Zone 57 (Join_Count 1) vs Zone 50 (Join_Count 3,320) before the Res_Share filter.',
     ],
   },
   {
