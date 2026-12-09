@@ -2,7 +2,7 @@
 
 Short set of papers that show how GIS supports public-policy claims. Use them in the concept block or policy debrief, or as optional reading before a lab that mirrors the same tools (join, buffer, overlay, density).
 
-PDFs sit in each paper folder when we could download them legally. Paywalled items have metadata and abstract only. Do not add pirated copies.
+PDFs sit in each paper folder when we could download them legally. Paywalled items have metadata and abstract only.
 
 ## Index
 
