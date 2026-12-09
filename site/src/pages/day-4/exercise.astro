@@ -231,6 +231,18 @@ const day4LabFlow = `flowchart TB
             for each run in your notes.
           </ExerciseStep>
         </ol>
+        <p>You should see something like this for public schools (from Geoprocessing Messages / the ANN report):</p>
+        <figure class="exercise-figure">
+          <img
+            src={`${base}slides/day-04/doha-public-schools-ann.png`}
+            alt="ArcGIS Pro Average Nearest Neighbor Summary: z-score far left on the bell curve, Clustered pattern selected"
+          />
+          <figcaption>
+            Expected outcome: the z-score sits on the far left of the curve (here about −4.88), so the
+            pattern is clustered. Observed mean distance is shorter than expected (~508 m vs ~718 m;
+            NN ratio ~0.71). Less than a 1% chance this clustering is random.
+          </figcaption>
+        </figure>
       </ExerciseSection>
 
       <ExerciseSection id="ex3" number={3} title="Kernel Density (1,000 m)">
