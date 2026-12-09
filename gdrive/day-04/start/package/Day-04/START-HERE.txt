@@ -1,21 +1,22 @@
-Day 4 start package: Doha schools and mean nearest-school distance by zone.
+Day 4 start package: Doha schools — clustering, LQ, and build zone school access.
 
 1. Unzip this package wherever you keep course files. Keep the root folder named Day-04.
-2. Read the Day 4 Exercise page for the numbered steps.
-3. Open ArcGIS Pro and create a new blank map project.
-4. Add Data\schools\doha-public-schools.shp and Data\schools\doha-private-schools.shp.
-5. Add Data\zones\doha-zones-school-access.shp.
-6. Symbolize NEAR_DIST with graduated colours. Read Zone 50, 57, and 58 in the table.
+2. Read the Day 4 Exercise page for the numbered steps (Labs A–F).
+3. Open ArcGIS Pro and create a new blank map project. Write tool outputs into the project geodatabase.
+4. Add schools, zones, municipality, study area, population 2019, residential land use, and petrol from Data\.
+5. Run ANN, Kernel Density (needs Spatial Analyst), and Ripley’s K; then zone LQ; then Feature To Point → Near → Spatial Join mean NEAR_DIST.
+6. Symbolize your zone-access layer. Optionally compare to Data\zones\doha-zones-school-access.shp.
 7. Export one layout PDF and write three short policy bullets.
 
 Checks:
-- CRS is QND95 / EPSG:2932. Distances are in metres.
-- Public schools: 65. Private schools: 76. Combined: 141. Zones: 57.
-- NEAR_DIST is already on the zone layer. Class work uses that table. Do not rebuild the residential points in the timed lab.
+- CRS is QND95 / EPSG:2932. Distances are planar metres.
+- Public schools: 65. Private schools: 76. Combined: 141. Zones: 57. Petrol: 42.
+- Population: doha-zones-population-2019. Non-null Population sum = 977,009 (LQ denominators).
+- RULEID in the land-use GDB is integer. Residential after municipal clip = RULEID IN (1, 2). Class default: use shipped Doha_Residential_Landuse (35,221).
 
-Land use (optional / rebuild source):
-- Data\landuse\day04-landuse.gdb holds Doha_Landuse (source, 221,007), Doha_Residential_Landuse (derived, 35,221), and Doha_Residential_Points (derived, 35,221, with NEAR fields).
-- Credit: Ministry of Municipality / GIS Center. Layer name in the project is Doha_Landuse (parent product often called General_Landuse).
+Land use:
+- Data\landuse\day04-landuse.gdb holds Doha_Landuse (source, 221,007), Doha_Residential_Landuse (derived, 35,221), and Doha_Residential_Points (derived; for inspection — rebuild points in your project gdb for Lab D).
+- Credit: Ministry of Municipality / GIS Center.
 
 Do not start from a finished .aprx.
 

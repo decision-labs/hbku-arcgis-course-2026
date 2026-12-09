@@ -8,28 +8,29 @@ import { chatLabel, chatUrl, courseUrl, shortCourseUrl, teachingAssistantName } 
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Day 4" description="Schools in Doha and nearest-school distance by zone.">
+<BaseLayout title="Day 4" description="Schools in Doha: clustering, LQ, and nearest-school distance by zone.">
   <div class="wrap">
     <p class="label">Friday, 10:00–14:00</p>
     <h1>Day 4 — Which Doha zones sit farther from schools</h1>
     <HypothesisCallout text="Residential areas in some Doha zones sit farther from the nearest mapped school than others." />
     <p class="lede">
-      Today&apos;s learning outcome is to read a distance layer carefully, then make one page that
-      says what the zone means show and what they leave out.
+      Today&apos;s learning outcome is to run the schools analysis chain, build a zone mean-distance
+      layer, then make one page that says what the zone means show and what they leave out.
     </p>
 
     <h2>Today&apos;s flow</h2>
     <ol class="clean">
-      <li>Short concepts: mapped schools, residential points, and nearest distance</li>
-      <li><strong>Lab A:</strong> add the schools and the zone-access layer, then read the table</li>
-      <li>Short concepts: thresholds, zone means, and weak comparisons</li>
-      <li><strong>Lab B:</strong> symbolize <code>NEAR_DIST</code>, export one layout, write three policy bullets</li>
+      <li>Short concepts: mapped schools, clustering, and nearest distance</li>
+      <li><strong>Labs A–C:</strong> add pack layers; ANN / Kernel Density / Ripley’s K; zone LQ</li>
+      <li><strong>Labs D–E:</strong> Feature To Point → Near → zone mean access; petrol check</li>
+      <li><strong>Lab F:</strong> symbolize <code>NEAR_DIST</code>, export one layout, write three policy bullets</li>
     </ol>
 
     <ul class="clean">
       <li>The participant start pack opens with a blank project, not a finished <code>.aprx</code>.</li>
-      <li>The public-facing output is one zone-access page, not a replay of every analysis step.</li>
-      <li>Use QND95 where distance matters. In this lab, <code>NEAR_DIST</code> is straight-line metres.</li>
+      <li>Students build zone school access. The precomputed access shapefile is a check / reference.</li>
+      <li>Kernel Density needs Spatial Analyst. ANN, Ripley’s K, Near, and Spatial Join do not.</li>
+      <li>Use QND95 where distance matters. <code>NEAR_DIST</code> is straight-line metres.</li>
     </ul>
 
     <nav class="hub-links" aria-label="Day 4">
@@ -58,9 +59,9 @@ const base = import.meta.env.BASE_URL;
 
     <h2>Start downloads</h2>
     <p>
-      The start pack includes the school layers, Doha zone layers, and the zone-access layer
-      from the exercise page. Open a new blank map project in ArcGIS Pro, then add data from
-      wherever you unzipped <code>Day-04</code>.
+      The start pack includes schools, zones, study area, 2019 zone population, petrol stations,
+      land-use GDB, and a precomputed zone-access check layer. Open a new blank map project, then
+      add data from wherever you unzipped <code>Day-04</code>.
     </p>
     <div class="btn-row">
       <DriveLink href={links.day04StartDatasets} label="Day 4 datasets" />
@@ -69,8 +70,8 @@ const base = import.meta.env.BASE_URL;
 
     <h2>Solution downloads</h2>
     <p>
-      Solution materials are for instructors or after class. They mirror the school and zone
-      geometry used in class and add the published figures for quick checks against the source case.
+      Solution materials are for instructors or after class. They mirror the start layers and add
+      published figures plus reference outputs (LQ zones, Ripley tables, petrol Near).
     </p>
     <div class="btn-row">
       <DriveLink href={links.day04SolutionDatasets} label="Solution datasets" secondary />
@@ -81,7 +82,8 @@ const base = import.meta.env.BASE_URL;
     <p>
       The Day 4 slides use these published figures from the downloaded case: mean nearest-school
       distance <strong>545.30 m</strong>; within 400 m <strong>16,913 points</strong> (<strong>48.02%</strong>);
-      beyond 400 m <strong>18,308 points</strong> (<strong>51.98%</strong>).
+      beyond 400 m <strong>18,308 points</strong> (<strong>51.98%</strong>). Petrol check:
+      <strong>0 of 141</strong> schools within 75 m.
     </p>
 
     <div class="stub-note">

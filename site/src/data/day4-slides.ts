@@ -42,14 +42,15 @@ export const day4Slides: Slide[] = [
     title: 'Today’s flow',
     emphasis: 'title',
     body: [
-      '1. Short concepts: schools, residential points, and nearest distance',
-      '2. Lab A: add the layers, read the zone table, inspect the distance field',
-      '3. Short concepts: thresholds, zone means, and weak comparisons',
-      '4. Lab B: export one school-access layout and write three short bullets',
+      '1. Short concepts: schools, clustering, and nearest distance',
+      '2. Lab A–C: add pack layers; ANN / Kernel Density / Ripley’s K; zone LQ',
+      '3. Lab D–E: build residential Near and zone mean access; petrol check',
+      '4. Lab F: one school-access layout and three short bullets',
     ],
     notes: [
       'Keep the click-paths on the Exercise page.',
-      'The public-facing output is one map page and three plain-language statements.',
+      'Students build zone access. The precomputed access shapefile is a check, not the only path.',
+      'Kernel Density needs Spatial Analyst. Flag machines that lack it.',
     ],
   },
   {
@@ -124,15 +125,16 @@ export const day4Slides: Slide[] = [
     id: 'layers',
     title: "Today's layers",
     body: [
-      'Schools: `Data\\\\schools\\\\doha-public-schools.shp` and `Data\\\\schools\\\\doha-private-schools.shp`',
-      'Optional combined layer: `Data\\\\schools\\\\doha-schools.shp`',
-      'Zones: `Data\\\\zones\\\\doha-zones.shp` and `Data\\\\zones\\\\doha-municipality.shp`',
-      'Access layer: `Data\\\\zones\\\\doha-zones-school-access.shp`',
-      'Key field: `NEAR_DIST` in metres',
+      'Schools: public, private, and combined 141',
+      'Zones, municipality, study area; population 2019 by zone',
+      'Land use GDB: residential polygons (and source land use)',
+      'Petrol stations (42)',
+      'Check layer: `doha-zones-school-access` (compare after you build)',
     ],
     notes: [
-      'The start pack is intentionally lean and opens with a blank project.',
-      'Students do not need to rebuild the whole analysis chain to make the page.',
+      'The start pack opens with a blank project. Outputs go in the project geodatabase.',
+      'RULEID in the pack is integer: residential after clip is RULEID IN (1, 2).',
+      'Precomputed zone access remains for QA, not as the only student path.',
     ],
   },
   {
@@ -141,12 +143,40 @@ export const day4Slides: Slide[] = [
     emphasis: 'title',
     body: [
       'Open the Day 4 Exercise page.',
-      'Add the schools and the zone-access layer.',
-      'Read Zone 50, Zone 57, and Zone 58 in the table.',
-      'Stop when the map and the table both make sense.',
+      'Add schools, zones, population, residential land use, and petrol from the pack.',
+      'Confirm counts: 65 / 76 / 141 schools; 57 zones; 42 petrol.',
     ],
     notes: [
-      'Walk the room and make sure people are reading the zone-access layer, not only the school points.',
+      'Walk the room on Add Data paths. Do not start from a finished .aprx.',
+    ],
+  },
+  {
+    id: 'lab-b-c',
+    title: 'Lab B and C — clustering and LQ',
+    emphasis: 'title',
+    body: [
+      'ANN on public and private schools.',
+      'Kernel Density at 1,000 m (Spatial Analyst).',
+      'Ripley’s K with the study-area boundary.',
+      'Spatial Join school counts to 2019 population zones; calculate LQ fields.',
+    ],
+    notes: [
+      'LQ denominators use 76, 65, and 141 over 977,009 — published pack totals only.',
+      'If Spatial Analyst is missing, skip Kernel Density and continue.',
+    ],
+  },
+  {
+    id: 'lab-d-e',
+    title: 'Lab D and E — build access',
+    emphasis: 'title',
+    body: [
+      'Feature To Point on residential land use.',
+      'Near to 141 schools; Spatial Join mean NEAR_DIST by zone.',
+      'Optional Near checks: schools to residential (400 m); schools to petrol (75 m).',
+    ],
+    notes: [
+      'This is the rebuild students own. Compare to doha-zones-school-access if time allows.',
+      'Published petrol check: 0 of 141 schools within 75 m.',
     ],
   },
   {
@@ -266,10 +296,10 @@ export const day4Slides: Slide[] = [
   },
   {
     id: 'lab-b',
-    title: 'Lab B — your turn',
+    title: 'Lab F — your turn',
     emphasis: 'title',
     body: [
-      'Symbolize `NEAR_DIST`.',
+      'Symbolize mean `NEAR_DIST` on the zone-access layer you built.',
       'Export one A4 layout PDF.',
       'Write three bullets: pattern, limit, and why point counts matter for zone comparisons.',
     ],

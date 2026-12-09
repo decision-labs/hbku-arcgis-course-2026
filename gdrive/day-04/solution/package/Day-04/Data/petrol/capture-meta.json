@@ -1,0 +1,9 @@
+{
+  "title": "Doha petrol stations",
+  "layer": "doha-petrol-stations.shp",
+  "source_layer": "Doha_Petrol_Stations",
+  "features": 42,
+  "crs": "EPSG:2932",
+  "filter": "SUBCATEGORY = 7 intersect Doha zones (pre-exported)",
+  "credit": "Qatar GISnet landmarks, GIS Center, Ministry of Municipality"
+}

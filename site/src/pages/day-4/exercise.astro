@@ -4,6 +4,7 @@ import ExerciseChecklist from '../../components/ExerciseChecklist.astro';
 import ExerciseSection from '../../components/ExerciseSection.astro';
 import ExerciseStep from '../../components/ExerciseStep.astro';
 import HypothesisCallout from '../../components/HypothesisCallout.astro';
+import MermaidDiagram from '../../components/MermaidDiagram.astro';
 import { exerciseStorageKey } from '../../data/exercise-storage';
 
 const base = import.meta.env.BASE_URL;
@@ -15,39 +16,82 @@ const insertNewLayoutCue = `${uiBase}/insert-new-layout-a4-landscape.png`;
 const insertMapFrameCue = `${uiBase}/insert-map-frame-button.png`;
 const insertMapSurroundsCue = `${uiBase}/insert-map-surrounds.png`;
 const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
+
+const day4LabFlow = `flowchart TB
+  S["schools: public 65 · private 76 · combined 141"]
+  Z["zones + municipality + study area"]
+  P["population 2019 by zone"]
+  L["land use GDB: residential polygons"]
+  Pet["petrol stations 42"]
+  S --> ANN["Lab B: ANN · Kernel Density · Ripley's K"]
+  S --> LQ["Lab C: Spatial Join + LQ fields"]
+  P --> LQ
+  L --> FTP["Lab D: Feature To Point"]
+  FTP --> Near["Near to 141 schools"]
+  Near --> SJ["Spatial Join Mean NEAR_DIST by zone"]
+  S --> Extra["Lab E: school→residential Near · petrol Near"]
+  Pet --> Extra
+  SJ --> Page["Lab F: layout + three policy bullets"]
+  SJ -.-> Check["Optional check: doha-zones-school-access"]`;
 ---
 
-<BaseLayout title="Day 4 exercises" description="Day 4 schools workflow: add public and private schools, map mean nearest-school distance by zone, and export one layout.">
+<BaseLayout title="Day 4 exercises" description="Day 4 schools workflow: clustering, location quotients, build zone school-access, then one layout.">
   <div class="wrap exercise-prose">
     <p class="meta"><a href={`${base}day-4/`}>Day 4</a></p>
     <h1>Day 4 exercises</h1>
     <HypothesisCallout text="Residential areas in some Doha zones sit farther from the nearest mapped school than others." />
     <p class="lede">
-      Add the public and private school points and the zone layer that already has mean nearest-school
-      distance. Read a few zones in the table, map <code>NEAR_DIST</code>, and export one page that
-      says what those distances show.
+      Build the schools analysis chain in ArcGIS Pro: clustering tools, school counts relative to
+      zone population, then mean nearest-school distance by zone from residential points.
+      End with one layout and three short policy bullets.
     </p>
     <p class="lede">
       Download the <a href={`${base}day-4/data/`} target="_blank" rel="noopener noreferrer">Day 4 start package</a>,
-      unzip it, and keep the root folder named <code>Day-04</code>. Distances are already on the zone
-      layer (straight-line metres in QND95). Start from a blank map project.
+      unzip it, and keep the root folder named <code>Day-04</code>. Work offline from the pack.
+      Write tool outputs into your project geodatabase. Start from a blank map project.
     </p>
+
+    <div class="stub-note">
+      <strong>Licenses.</strong> Average Nearest Neighbor and Ripley’s K (Multi-Distance Spatial
+      Cluster Analysis) are Spatial Statistics tools. <strong>Kernel Density needs the Spatial
+      Analyst extension.</strong> If Kernel Density is unavailable, skip that block, note it for
+      your instructor, and continue with Ripley’s K and the access chain. Near, Feature To Point,
+      and Spatial Join do not need Spatial Analyst.
+    </div>
 
     <nav aria-label="Exercise list">
       <p class="label">On this page</p>
       <ol class="exercise-toc">
+        <li><a href="#lab-data-flow">Lab and data flow</a></li>
         <li><a href="#sources">Data sources</a></li>
         <li><a href="#setup">Shared setup</a></li>
-        <li><a href="#lab-a">Lab A: add schools and zones</a></li>
-        <li><a href="#ex1">Exercise 1: add the school points</a></li>
-        <li><a href="#ex2">Exercise 2: add the school-access zones</a></li>
-        <li><a href="#ex3">Exercise 3: read Zone 50, 57, and 58</a></li>
-        <li><a href="#lab-b">Lab B: map and export</a></li>
-        <li><a href="#ex4">Exercise 4: symbolize <code>NEAR_DIST</code></a></li>
-        <li><a href="#ex5">Exercise 5: export one layout</a></li>
-        <li><a href="#ex6">Exercise 6: write three policy bullets</a></li>
+        <li><a href="#lab-a">Lab A: add the pack layers</a></li>
+        <li><a href="#ex1">Exercise 1: schools, zones, population, land use, petrol</a></li>
+        <li><a href="#lab-b">Lab B: clustering</a></li>
+        <li><a href="#ex2">Exercise 2: Average Nearest Neighbor</a></li>
+        <li><a href="#ex3">Exercise 3: Kernel Density (1,000 m)</a></li>
+        <li><a href="#ex4">Exercise 4: Ripley’s K</a></li>
+        <li><a href="#lab-c">Lab C: location quotient</a></li>
+        <li><a href="#ex5">Exercise 5: school counts and LQ by zone</a></li>
+        <li><a href="#lab-d">Lab D: build zone school access</a></li>
+        <li><a href="#ex6">Exercise 6: residential points, Near, zone mean</a></li>
+        <li><a href="#lab-e">Lab E: extra Near checks</a></li>
+        <li><a href="#ex7">Exercise 7: school→residential and petrol</a></li>
+        <li><a href="#lab-f">Lab F: map and export</a></li>
+        <li><a href="#ex8">Exercise 8: symbolize and check Zone 50 / 57 / 58</a></li>
+        <li><a href="#ex9">Exercise 9: export one layout</a></li>
+        <li><a href="#ex10">Exercise 10: write three policy bullets</a></li>
       </ol>
     </nav>
+
+    <section id="lab-data-flow" class="laws-cheatsheet" aria-labelledby="lab-data-flow-title">
+      <h2 id="lab-data-flow-title">Lab and data flow</h2>
+      <MermaidDiagram code={day4LabFlow} />
+      <p>
+        <code>Data\zones\doha-zones-school-access.shp</code> is a finished check layer. Build your
+        own zone-access output in Lab D, then compare if you want.
+      </p>
+    </section>
 
     <section id="sources" class="laws-cheatsheet" aria-labelledby="sources-title">
       <h2 id="sources-title">Data sources</h2>
@@ -57,12 +101,19 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
       </p>
       <ul>
         <li>
-          School points — Qatar GISnet POIs, GIS Center, Ministry of Municipality
-          (65 public, 76 private in Doha Municipality).
+          School points and petrol stations — Qatar GISnet POIs, GIS Center, Ministry of Municipality
+          (65 public, 76 private, 42 petrol in Doha Municipality).
         </li>
         <li>
-          Zones / school access — Doha Municipality zones with mean nearest-school distance
-          already computed. Residential land use: Ministry of Municipality.
+          Zones / municipality — Doha Municipality (57 zones), QND95.
+        </li>
+        <li>
+          Zone population 2019 — sum of non-null zone <code>Population</code> cells = 977,009
+          (use this total in the LQ denominators below).
+        </li>
+        <li>
+          Residential land use — Ministry of Municipality / GIS Center
+          (<code>day04-landuse.gdb</code>).
         </li>
       </ul>
     </section>
@@ -78,25 +129,26 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
           </ExerciseStep>
           <ExerciseStep id="d4-setup-3">Read <code>Day-04\START-HERE.txt</code>.</ExerciseStep>
           <ExerciseStep id="d4-setup-4">
-            Open ArcGIS Pro → <strong>New Project</strong> → <strong>Map</strong>. Save it in your
-            workshop folder. Do not begin from a finished Day 4 <code>.aprx</code>.
+            Open ArcGIS Pro → <strong>New Project</strong> → <strong>Map</strong>. Name it something
+            like <code>Doha_Schools_Access</code>. Save it in your workshop folder. Do not begin from
+            a finished Day 4 <code>.aprx</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d4-setup-5">
+            Confirm the map coordinate system is QND95 / Qatar National Grid (<code>EPSG:2932</code>).
+            Distances in this lab are planar metres.
           </ExerciseStep>
         </ol>
       </ExerciseSection>
 
       <section id="lab-a" class="exercise-lab-banner" aria-labelledby="lab-a-title">
-        <h2 id="lab-a-title">Lab A — add schools and zones</h2>
+        <h2 id="lab-a-title">Lab A — add the pack layers</h2>
         <p>
-          Start when the slides say <strong>Lab A — your turn</strong>. Goal: put public schools,
-          private schools, and the school-access zone layer on the same map, then read three zones.
+          Start when the slides say <strong>Lab A — your turn</strong>. Goal: put schools, zones,
+          population, residential land use, and petrol on the map from the offline pack.
         </p>
       </section>
 
-      <ExerciseSection id="ex1" number={1} title="Add the school points">
-        <p>
-          <strong>Data:</strong> <code>Data\schools\doha-public-schools.shp</code> and
-          <code>Data\schools\doha-private-schools.shp</code>
-        </p>
+      <ExerciseSection id="ex1" number={1} title="Add schools, zones, population, land use, petrol">
         <ol class="exercise-checklist">
           <ExerciseStep id="d4-ex1-1">
             Map →
@@ -106,73 +158,240 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
             </span>
             → browse to your <code>Day-04</code> folder.
           </ExerciseStep>
-          <ExerciseStep id="d4-ex1-2">Add <code>Data\schools\doha-public-schools.shp</code>.</ExerciseStep>
-          <ExerciseStep id="d4-ex1-3">Add <code>Data\schools\doha-private-schools.shp</code>.</ExerciseStep>
+          <ExerciseStep id="d4-ex1-2">
+            Add <code>Data\schools\doha-public-schools.shp</code> and
+            <code>Data\schools\doha-private-schools.shp</code>. Check counts: 65 public, 76 private.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex1-3">
+            Add <code>Data\schools\doha-schools.shp</code> (combined 141) for tools that need all
+            schools in one layer.
+          </ExerciseStep>
           <ExerciseStep id="d4-ex1-4">
-            Open each attribute table and check the counts: 65 public, 76 private.
+            Add <code>Data\zones\doha-zones.shp</code>,
+            <code>Data\zones\doha-municipality.shp</code>, and
+            <code>Data\zones\doha-study-area.shp</code> (dissolved study boundary for Ripley’s K).
           </ExerciseStep>
           <ExerciseStep id="d4-ex1-5">
-            Optional: give public schools a red point symbol and private schools a blue point symbol.
+            Add <code>Data\population\doha-zones-population-2019.shp</code>. Field
+            <code>Population</code> is the 2019 zone population used for LQ.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex1-6">
+            Add from <code>Data\landuse\day04-landuse.gdb</code>:
+            <code>Doha_Residential_Landuse</code> (35,221). Optionally add
+            <code>Doha_Landuse</code> only if you will practise the residential filter rebuild.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex1-7">
+            Add <code>Data\petrol\doha-petrol-stations.shp</code> (42). Save the project.
           </ExerciseStep>
         </ol>
-      </ExerciseSection>
-
-      <ExerciseSection id="ex2" number={2} title="Add the school-access zones">
-        <p><strong>Data:</strong> <code>Data\zones\doha-zones-school-access.shp</code></p>
-        <ol class="exercise-checklist">
-          <ExerciseStep id="d4-ex2-1">
-            Use
-            <span class="ui-control">
-              <img class="ui-icon" src={addDataIcon} alt="" aria-hidden="true" />
-              <strong>Add Data</strong>
-            </span>
-            again and add <code>Data\zones\doha-zones-school-access.shp</code>.
-          </ExerciseStep>
-          <ExerciseStep id="d4-ex2-2">
-            If the zones sit on top of the school points, drag the school layers above the zones in
-            Contents.
-          </ExerciseStep>
-          <ExerciseStep id="d4-ex2-3">
-            Optional: add <code>Data\zones\doha-zones.shp</code> for orientation only.
-          </ExerciseStep>
-          <ExerciseStep id="d4-ex2-4">Save the project.</ExerciseStep>
-        </ol>
-      </ExerciseSection>
-
-      <ExerciseSection id="ex3" number={3} title="Read Zone 50, 57, and 58">
-        <p>
-          <code>NEAR_DIST</code> is the mean straight-line distance, in metres, from residential
-          points in the zone to the nearest school. <code>Join_Count</code> is the number of
-          residential points joined to the zone.
-        </p>
-        <ol class="exercise-checklist">
-          <ExerciseStep id="d4-ex3-1">
-            In Contents, right-click <code>doha-zones-school-access</code> → <strong>Attribute Table</strong>.
-          </ExerciseStep>
-          <ExerciseStep id="d4-ex3-2">
-            Confirm the feature count is 57. Sort on <code>ZONE_NO</code>.
-          </ExerciseStep>
-          <ExerciseStep id="d4-ex3-3">
-            Zone 50: <code>NEAR_DIST</code> ≈ 1,522.53 m, <code>Join_Count</code> = 3,320.
-          </ExerciseStep>
-          <ExerciseStep id="d4-ex3-4">
-            Zone 57: <code>NEAR_DIST</code> ≈ 10,941.88 m, <code>Join_Count</code> = 1.
-          </ExerciseStep>
-          <ExerciseStep id="d4-ex3-5">
-            Zone 58: <code>NEAR_DIST</code> is null (empty, not zero). Close the table.
-          </ExerciseStep>
-        </ol>
+        <div class="stub-note">
+          <strong>RULEID note.</strong> Reshma’s written steps use land-use domain labels such as
+          <code>Single-Family Residential</code>. In this pack, <code>RULEID</code> is stored as
+          integers. Residential after municipal clip is <code>RULEID IN (1, 2)</code>. The start pack
+          already ships that result as <code>Doha_Residential_Landuse</code>. Use that layer in class.
+          To rebuild it: Pairwise Clip <code>Doha_Landuse</code> with
+          <code>doha-municipality</code>, then Select By Attributes
+          <code>RULEID IN (1, 2)</code>, then Export Features.
+        </div>
       </ExerciseSection>
 
       <section id="lab-b" class="exercise-lab-banner" aria-labelledby="lab-b-title">
-        <h2 id="lab-b-title">Lab B — map and export</h2>
+        <h2 id="lab-b-title">Lab B — clustering</h2>
         <p>
-          Start when the slides say <strong>Lab B — your turn</strong>. Goal: one graduated-colour
-          map of <code>NEAR_DIST</code>, one layout PDF, and three short policy bullets.
+          Goal: describe whether public and private schools cluster, then map density and
+          multi-distance clustering.
         </p>
       </section>
 
-      <ExerciseSection id="ex4" number={4} title="Symbolize NEAR_DIST">
+      <ExerciseSection id="ex2" number={2} title="Average Nearest Neighbor">
+        <p>
+          Tool: <strong>Average Nearest Neighbor</strong> (Spatial Statistics). Distance method:
+          Euclidean. Leave Generate Report unchecked if the option appears.
+        </p>
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d4-ex2-1">
+            Run Average Nearest Neighbor on <code>doha-private-schools</code>. Open Geoprocessing
+            Messages and record Observed Mean Distance, Expected Mean Distance, and Nearest Neighbor
+            Ratio.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex2-2">
+            Repeat for <code>doha-public-schools</code> with the same settings. Save the three values
+            for each run in your notes.
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex3" number={3} title="Kernel Density (1,000 m)">
+        <p>
+          Tool: <strong>Kernel Density</strong> (Spatial Analyst). Population field: None. Search
+          radius: 1,000 metres. Output cell size can stay at the tool default (the case used about
+          45.5 m).
+        </p>
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d4-ex3-1">
+            Run Kernel Density for private schools → output raster name e.g.
+            <code>Doha_Private_Schools_KD</code> in the project geodatabase or a folder.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex3-2">
+            Repeat for public schools → <code>Doha_Public_Schools_KD</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex3-3">
+            Repeat for combined <code>doha-schools</code> → <code>Doha_All_Schools_KD</code>.
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <ExerciseSection id="ex4" number={4} title="Ripley’s K">
+        <p>
+          Tool: <strong>Multi-Distance Spatial Cluster Analysis (Ripley’s K Function)</strong>.
+          Weight Field: None. Confidence envelope: 99 permutations (0,9,99,999 style setting as
+          offered). Boundary correction: Ripley’s edge correction formula. Study Area Method: User
+          provided study area feature class → <code>doha-study-area</code>. Leave Beginning Distance
+          and Distance Increment blank.
+        </p>
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d4-ex4-1">
+            Run for private schools. Output table e.g. <code>Doha_Private_Schools_RipleyK</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex4-2">
+            Run for public schools → <code>Doha_Public_Schools_RipleyK</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex4-3">
+            Run for combined schools → <code>Doha_All_Schools_RipleyK</code>. Skim Observed K vs the
+            confidence envelope in the output table.
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <section id="lab-c" class="exercise-lab-banner" aria-labelledby="lab-c-title">
+        <h2 id="lab-c-title">Lab C — location quotient</h2>
+        <p>
+          Goal: school counts per zone relative to population. LQ above 1 means relatively more
+          schools per person than the Doha-wide average used here; below 1 means relatively fewer.
+        </p>
+      </section>
+
+      <ExerciseSection id="ex5" number={5} title="School counts and LQ by zone">
+        <p>
+          Write outputs to the <strong>project geodatabase</strong> so field names are not truncated
+          (shapefile limits shorten names like <code>Priv_per_1000</code>).
+        </p>
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d4-ex5-1">
+            Spatial Join: Target = <code>doha-zones-population-2019</code>; Join Features =
+            <code>doha-private-schools</code>; Join Operation = Join one to one; Match Option =
+            Intersect; Search Radius = 0. Output: <code>Doha_Zones_Private_Schools</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex5-2">
+            Repeat with public schools → <code>Doha_Zones_Public_Schools</code>.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex5-3">
+            On <code>Doha_Zones_Private_Schools</code>, add Double field <code>Priv_per_1000</code>.
+            Calculate Field (Python 3):
+            <code>(!Join_Count! / !Population!) * 1000 if !Population! not in (None, 0) else None</code>
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex5-4">
+            Add Double <code>Priv_LQ</code>. Calculate:
+            <code>(!Join_Count! / !Population!) / (76 / 977009) if !Population! not in (None, 0) else None</code>
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex5-5">
+            On the public join layer, add <code>Pub_per_1000</code> with the same per-1,000 expression,
+            then <code>Pub_LQ</code> with
+            <code>(!Join_Count! / !Population!) / (65 / 977009) if !Population! not in (None, 0) else None</code>
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex5-6">
+            Spatial Join population zones to combined <code>doha-schools</code> →
+            <code>Doha_Zones_All_Schools</code>. Add <code>All_per_1000</code> and
+            <code>All_LQ</code> using 141 in the denominator:
+            <code>(!Join_Count! / !Population!) / (141 / 977009) if !Population! not in (None, 0) else None</code>
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <section id="lab-d" class="exercise-lab-banner" aria-labelledby="lab-d-title">
+        <h2 id="lab-d-title">Lab D — build zone school access</h2>
+        <p>
+          Goal: one zone layer with mean straight-line distance from residential points to the
+          nearest school. This is the main access product for today’s map page.
+        </p>
+      </section>
+
+      <ExerciseSection id="ex6" number={6} title="Residential points, Near, zone mean">
+        <p>
+          Start from pack layer <code>Doha_Residential_Landuse</code> (35,221). Do not reuse the
+          shipped <code>Doha_Residential_Points</code> Near fields for this build — create a fresh
+          point layer in your project geodatabase.
+        </p>
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d4-ex6-1">
+            Feature To Point: Input = <code>Doha_Residential_Landuse</code>; Output =
+            <code>Doha_Residential_Points</code> in the project geodatabase; check
+            <strong>Inside</strong>. Expect 35,221 points.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex6-2">
+            Near (Analysis): Input = your residential points; Near Features =
+            <code>doha-schools</code> (141); Search Radius blank; Location and Angle unchecked;
+            Method = Planar. Run.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex6-3">
+            Optional check: Select By Attributes on the points,
+            <code>NEAR_DIST &lt;= 400</code>. The published case figures are 16,913 points (48.02%)
+            within 400 m and 18,308 (51.98%) beyond.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex6-4">
+            Spatial Join: Target = <code>doha-zones</code>; Join Features = residential points with
+            <code>NEAR_DIST</code>; Output = <code>Doha_Zones_School_Access</code>; Join one to one;
+            Keep all target features; Match = Intersect.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex6-5">
+            In the Spatial Join field map, set merge rule for <code>NEAR_DIST</code> to
+            <strong>Mean</strong>. Run. You should get 57 zones with mean distance and a join count.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex6-6">
+            Optional: add <code>Data\zones\doha-zones-school-access.shp</code> and compare
+            <code>NEAR_DIST</code> / <code>Join_Count</code> for Zone 50, 57, and 58 against your
+            build.
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <section id="lab-e" class="exercise-lab-banner" aria-labelledby="lab-e-title">
+        <h2 id="lab-e-title">Lab E — extra Near checks</h2>
+        <p>
+          Goal: reverse distance from schools to residential land use, and school distance to petrol
+          stations. These support the case narrative; the layout still centres on zone mean distance.
+        </p>
+      </section>
+
+      <ExerciseSection id="ex7" number={7} title="School→residential and petrol Near">
+        <ol class="exercise-checklist">
+          <ExerciseStep id="d4-ex7-1">
+            Export Features from <code>doha-schools</code> →
+            <code>Doha_Schools_Residential_Near</code> in the project geodatabase.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex7-2">
+            Near: Input = that copy; Near Features = <code>Doha_Residential_Landuse</code>; Planar.
+            Select <code>NEAR_DIST &lt;= 400</code> and note how many of 141 schools fall within 400 m
+            of residential land use.
+          </ExerciseStep>
+          <ExerciseStep id="d4-ex7-3">
+            Export another copy of <code>doha-schools</code> →
+            <code>Doha_Schools_Petrol_Near</code>. Near to <code>doha-petrol-stations</code>. Select
+            <code>NEAR_DIST &lt;= 75</code>. The published case result is 0 of 141 schools within 75 m
+            of a mapped petrol station.
+          </ExerciseStep>
+        </ol>
+      </ExerciseSection>
+
+      <section id="lab-f" class="exercise-lab-banner" aria-labelledby="lab-f-title">
+        <h2 id="lab-f-title">Lab F — map and export</h2>
+        <p>
+          Goal: one graduated-colour map of your zone mean <code>NEAR_DIST</code>, one layout PDF,
+          and three short policy bullets.
+        </p>
+      </section>
+
+      <ExerciseSection id="ex8" number={8} title="Symbolize and check Zone 50 / 57 / 58">
         <p>Darker means a longer mean distance.</p>
         <figure class="exercise-figure">
           <img
@@ -182,31 +401,26 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
           <figcaption>Reference look: darker zones have a longer mean straight-line distance.</figcaption>
         </figure>
         <ol class="exercise-checklist">
-          <ExerciseStep id="d4-ex4-1">
-            Right-click <code>doha-zones-school-access</code> →
+          <ExerciseStep id="d4-ex8-1">
+            Right-click your <code>Doha_Zones_School_Access</code> →
             <span class="ui-control">
               <img class="ui-icon" src={symbologyRightClickCue} alt="" aria-hidden="true" />
               <strong>Symbology</strong>
-            </span>.
+            </span>
+            → Graduated Colors on <code>NEAR_DIST</code>, Normalization None, light-to-dark ramp.
           </ExerciseStep>
-          <ExerciseStep id="d4-ex4-2">
-            Primary symbology →
-            <span class="ui-control">
-              <img class="ui-icon" src={symbologyGraduatedColorsCue} alt="" aria-hidden="true" />
-              <strong>Graduated Colors</strong>
-            </span>.
+          <ExerciseStep id="d4-ex8-2">
+            Open the attribute table. Sort on <code>ZONE_NO</code>. Published check values:
+            Zone 50 ≈ 1,522.53 m (Join_Count 3,320); Zone 57 ≈ 10,941.88 m (1 point); Zone 58 null
+            (no residential points).
           </ExerciseStep>
-          <ExerciseStep id="d4-ex4-3">Field: <code>NEAR_DIST</code>. Normalization: None.</ExerciseStep>
-          <ExerciseStep id="d4-ex4-4">
-            Choose a light-to-dark colour ramp. If dark colours sit on the small numbers, reverse the ramp.
-          </ExerciseStep>
-          <ExerciseStep id="d4-ex4-5">Save the project.</ExerciseStep>
+          <ExerciseStep id="d4-ex8-3">Save the project.</ExerciseStep>
         </ol>
       </ExerciseSection>
 
-      <ExerciseSection id="ex5" number={5} title="Export one layout">
+      <ExerciseSection id="ex9" number={9} title="Export one layout">
         <ol class="exercise-checklist">
-          <ExerciseStep id="d4-ex5-1">
+          <ExerciseStep id="d4-ex9-1">
             Insert →
             <span class="ui-control">
               <img class="ui-icon" src={insertNewLayoutCue} alt="" aria-hidden="true" />
@@ -214,7 +428,7 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
             </span>
             → A4 Landscape.
           </ExerciseStep>
-          <ExerciseStep id="d4-ex5-2">
+          <ExerciseStep id="d4-ex9-2">
             Insert →
             <span class="ui-control">
               <img class="ui-icon" src={insertMapFrameCue} alt="" aria-hidden="true" />
@@ -222,7 +436,7 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
             </span>
             → drag a large frame with a margin.
           </ExerciseStep>
-          <ExerciseStep id="d4-ex5-3">
+          <ExerciseStep id="d4-ex9-3">
             Insert →
             <span class="ui-control">
               <img class="ui-icon" src={insertMapSurroundsCue} alt="" aria-hidden="true" />
@@ -230,7 +444,7 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
             </span>
             and rename the heading to mean distance to the nearest school, metres.
           </ExerciseStep>
-          <ExerciseStep id="d4-ex5-4">
+          <ExerciseStep id="d4-ex9-4">
             Insert →
             <span class="ui-control">
               <img class="ui-icon" src={insertGraphicsTextCue} alt="" aria-hidden="true" />
@@ -238,34 +452,37 @@ const insertGraphicsTextCue = `${uiBase}/insert-graphics-text.png`;
             </span>
             for the title: Mean nearest-school distance by zone, Doha.
           </ExerciseStep>
-          <ExerciseStep id="d4-ex5-5">
+          <ExerciseStep id="d4-ex9-5">
             Add a source line: Source: Qatar GISnet, GIS Center, Ministry of Municipality.
-            Residential land use: Ministry of Municipality.
+            Residential land use: Ministry of Municipality. Population: zone population 2019
+            (pack layer).
           </ExerciseStep>
-          <ExerciseStep id="d4-ex5-6">
+          <ExerciseStep id="d4-ex9-6">
             Add one more line: The distance is a straight line.
           </ExerciseStep>
-          <ExerciseStep id="d4-ex5-7">Share → Export Layout → PDF. Open the PDF once and read it.</ExerciseStep>
+          <ExerciseStep id="d4-ex9-7">Share → Export Layout → PDF. Open the PDF once and read it.</ExerciseStep>
         </ol>
       </ExerciseSection>
 
-      <ExerciseSection id="ex6" number={6} title="Write three policy bullets">
+      <ExerciseSection id="ex10" number={10} title="Write three policy bullets">
         <p>
           Use the published case figures: 16,913 points (48.02%) within 400 m; 18,308 points
           (51.98%) beyond 400 m. One sentence must say the distance is a straight line. One
           sentence must note Zone 57&apos;s mean rests on 1 point while Zone 50 has 3,320 points.
         </p>
         <ol class="exercise-checklist">
-          <ExerciseStep id="d4-ex6-1">Write bullet 1 (access share within / beyond 400 m).</ExerciseStep>
-          <ExerciseStep id="d4-ex6-2">Write bullet 2 (straight-line limit).</ExerciseStep>
-          <ExerciseStep id="d4-ex6-3">Write bullet 3 (Zone 50 vs Zone 57 sample size).</ExerciseStep>
+          <ExerciseStep id="d4-ex10-1">Write bullet 1 (access share within / beyond 400 m).</ExerciseStep>
+          <ExerciseStep id="d4-ex10-2">Write bullet 2 (straight-line limit).</ExerciseStep>
+          <ExerciseStep id="d4-ex10-3">Write bullet 3 (Zone 50 vs Zone 57 sample size).</ExerciseStep>
         </ol>
       </ExerciseSection>
     </ExerciseChecklist>
 
     <h2>You are done when</h2>
     <ul>
-      <li>Public and private schools are on the map.</li>
+      <li>You have ANN notes (and Ripley’s K tables); Kernel Density rasters if Spatial Analyst is on.</li>
+      <li>You have zone LQ fields for private, public, and all schools.</li>
+      <li>You built <code>Doha_Zones_School_Access</code> with mean <code>NEAR_DIST</code>.</li>
       <li>The legend is mean distance to the nearest school, in metres.</li>
       <li>The page names Doha, the source line, and that the distance is a straight line.</li>
       <li>You have read Zone 50 (3,320 points), Zone 57 (1 point), and Zone 58 (null).</li>

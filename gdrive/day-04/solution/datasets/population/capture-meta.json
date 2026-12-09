@@ -1,0 +1,11 @@
+{
+  "title": "Doha zones with 2019 population",
+  "layer": "doha-zones-population-2019.shp",
+  "source_layer": "Doha_Zones_Population_2019",
+  "features": 57,
+  "crs": "EPSG:2932",
+  "population_sum_non_null": 977009,
+  "year": 2019,
+  "credit": "Qatar GIS Center / Ministry of Municipality (from Reshma schools GDB)",
+  "note": "48 zones have numeric Population; sum of those cells is 977009 (LQ denominators in edu-day-4-steps)."
+}

@@ -19,21 +19,22 @@ const base = import.meta.env.BASE_URL;
     <p class="label">Recommended workshop download</p>
     <p>
       Unzip wherever you like. Keep the root folder named <code>Day-04</code> so the paths on
-      the exercise page stay the same.
+      the exercise page stay the same. Build the analysis in a new blank map project; write outputs
+      to the project geodatabase.
     </p>
     <ul>
-      <li><strong>Schools:</strong> <code>Data\schools\doha-public-schools.shp</code> and <code>Data\schools\doha-private-schools.shp</code></li>
-      <li><strong>Optional combined schools:</strong> <code>Data\schools\doha-schools.shp</code></li>
-      <li><strong>Zones:</strong> <code>Data\zones\doha-zones.shp</code> and <code>Data\zones\doha-municipality.shp</code></li>
-      <li><strong>Access layer:</strong> <code>Data\zones\doha-zones-school-access.shp</code></li>
-      <li><strong>Land use (optional):</strong> <code>Data\landuse\day04-landuse.gdb</code> — source <code>Doha_Landuse</code>, derived residential polygons and points</li>
-      <li><strong>Distance field:</strong> <code>NEAR_DIST</code> in metres</li>
+      <li><strong>Schools:</strong> <code>Data\schools\doha-public-schools.shp</code>, <code>doha-private-schools.shp</code>, <code>doha-schools.shp</code> (141)</li>
+      <li><strong>Zones:</strong> <code>Data\zones\doha-zones.shp</code>, <code>doha-municipality.shp</code>, <code>doha-study-area.shp</code></li>
+      <li><strong>Population 2019:</strong> <code>Data\population\doha-zones-population-2019.shp</code> (LQ; non-null sum 977,009)</li>
+      <li><strong>Petrol:</strong> <code>Data\petrol\doha-petrol-stations.shp</code> (42)</li>
+      <li><strong>Land use:</strong> <code>Data\landuse\day04-landuse.gdb</code> — <code>Doha_Landuse</code>, <code>Doha_Residential_Landuse</code>, <code>Doha_Residential_Points</code></li>
+      <li><strong>Check / reference access:</strong> <code>Data\zones\doha-zones-school-access.shp</code> (compare after Lab D)</li>
       <li><strong>Projection:</strong> QND95 (<code>EPSG:2932</code>)</li>
     </ul>
     <p>
-      There is no starter <code>.aprx</code> in the pack. Create a new blank map project and use
-      Add Data on the shapefiles below. Class maps use the precomputed zone layer; the land-use
-      geodatabase is for optional rebuild or inspection.
+      There is no starter <code>.aprx</code> in the pack. Class work follows the rebuild chain on the
+      exercise page. <code>RULEID</code> is integer in the GDB — residential after municipal clip is
+      <code>RULEID IN (1, 2)</code>; the pack ships that result as <code>Doha_Residential_Landuse</code>.
     </p>
     <div class="btn-row">
       <DriveLink href={links.day04StartPackage} label="Download Day 4 start package" />
@@ -54,28 +55,27 @@ const base = import.meta.env.BASE_URL;
     </p>
     <ul>
       <li>
-        <strong>Schools</strong> (<code>schools/doha-public-schools.shp</code>,
-        <code>schools/doha-private-schools.shp</code>, <code>schools/doha-schools.shp</code>) —
-        the downloaded case cites Qatar GISnet POIs,
-        GIS Center, Ministry of Municipality. The archive preserves the ArcGIS Pro project and the
-        exported JPEGs, but not a public REST link for those point layers.
+        <strong>Schools</strong> —
+        Qatar GISnet POIs, GIS Center, Ministry of Municipality (65 public, 76 private in Doha).
       </li>
       <li>
-        <strong>Zones</strong> (<code>zones/doha-zones.shp</code>,
-        <code>zones/doha-municipality.shp</code>) — Doha Municipality zones,
-        exported from the downloaded schools case in QND95. The source deck states 57 zones.
+        <strong>Zones / municipality / study area</strong> — Doha Municipality, 57 zones, QND95.
+        Study area is the dissolved zone boundary for Ripley’s K.
       </li>
       <li>
-        <strong>Zone access layer</strong> (<code>zones/doha-zones-school-access.shp</code>) —
-        the downloaded case layer used for the published map of mean nearest-school distance by
-        zone. Read field <code>NEAR_DIST</code> in metres.
+        <strong>Population 2019</strong> — <code>Doha_Zones_Population_2019</code> from the schools
+        case GDB. Non-null <code>Population</code> sum = 977,009 (LQ denominators in the exercise).
       </li>
       <li>
-        <strong>Land use</strong> (<code>landuse/day04-landuse.gdb</code>) —
-        <code>Doha_Landuse</code> (source, 221,007 polygons),
-        <code>Doha_Residential_Landuse</code> and <code>Doha_Residential_Points</code> (derived,
-        35,221 each). Credit: Ministry of Municipality / GIS Center. Parent product often called
-        General_Landuse; the project layer name is <code>Doha_Landuse</code>.
+        <strong>Petrol</strong> — landmarks filtered to petrol in Doha (42). Same GISnet credit.
+      </li>
+      <li>
+        <strong>Land use</strong> — <code>Doha_Landuse</code> (221,007), derived residential polygons
+        and points (35,221). Credit: Ministry of Municipality / GIS Center.
+      </li>
+      <li>
+        <strong>Zone access check layer</strong> — published mean nearest-school distance by zone
+        (<code>NEAR_DIST</code> in metres). Students build their own copy in Lab D.
       </li>
     </ul>
 
@@ -87,8 +87,8 @@ const base = import.meta.env.BASE_URL;
 
     <h2>Solution (instructor / after class)</h2>
     <p>
-      Solution materials include the same school and zone layers used in class, alongside the
-      worked zone-access layer and the two published case figures.
+      Solution materials include the start layers, published case figures, and
+      <code>reference-outputs/</code> (LQ zone layers, Ripley CSV tables, petrol Near).
     </p>
     <div class="btn-row">
       <DriveLink href={links.day04SolutionDatasets} label="Download Day 4 solution datasets" secondary />

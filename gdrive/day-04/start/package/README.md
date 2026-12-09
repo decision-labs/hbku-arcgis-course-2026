@@ -1,6 +1,6 @@
 # Day 4 — start package
 
-Participant folder for the Doha schools / mean nearest-school distance lab.
+Participant folder for the Doha schools rebuild lab (ANN, Kernel Density, Ripley’s K, LQ, Near, zone mean access).
 Unzip anywhere; keep the root folder named **Day-04**.
 
 Site link key: `day04StartPackage`
@@ -16,26 +16,32 @@ Day-04/
     schools/doha-schools.shp (+ optional .gpkg)
     zones/doha-zones.shp
     zones/doha-municipality.shp
-    zones/doha-zones-school-access.shp (+ optional .gpkg)
+    zones/doha-study-area.shp
+    zones/doha-zones-school-access.shp (+ optional .gpkg)  — check / reference
+    population/doha-zones-population-2019.shp
+    petrol/doha-petrol-stations.shp
     landuse/day04-landuse.gdb
       Doha_Landuse
       Doha_Residential_Landuse
       Doha_Residential_Points
 ```
 
-## Source vs derived (land use)
+## Source vs derived
 
 | Layer | Role | Features |
 |-------|------|----------|
 | `Doha_Landuse` | Source | 221,007 polygons |
 | `Doha_Residential_Landuse` | Derived (clip to municipality, then `RULEID IN (1, 2)`) | 35,221 |
-| `Doha_Residential_Points` | Derived (Feature To Point; includes `NEAR_DIST`) | 35,221 |
+| `Doha_Residential_Points` | Derived (Feature To Point; may include Near fields) | 35,221 |
+| `doha-zones-population-2019` | Source (2019 pop for LQ) | 57; non-null Population sum 977,009 |
+| `doha-petrol-stations` | Source (Doha petrol POIs) | 42 |
+| `doha-zones-school-access` | Derived check layer (mean `NEAR_DIST`) | 57 |
 
-Credit: Ministry of Municipality / GIS Center. Class maps still use the precomputed zone layer; the land-use GDB is for optional rebuild / inspection.
+Credit: Ministry of Municipality / GIS Center. Class work builds zone access in the project GDB; compare to the check shapefile if useful.
 
 ## Notes
 
 - Study area is Doha Municipality (57 zones), QND95 (EPSG:2932).
-- `NEAR_DIST` on `doha-zones-school-access` is mean straight-line distance in metres.
-- Do not rebuild the 35,221 residential points in the timed lab.
+- `RULEID` is integer in the GDB. Reshma’s doc used domain string labels; use `RULEID IN (1, 2)` after clip.
+- Kernel Density needs Spatial Analyst.
 - Reshma's archive labeled this case Day-03; the course site uses Day 4 for schools.
