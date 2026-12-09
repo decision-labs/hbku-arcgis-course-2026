@@ -8,7 +8,7 @@ Concepts: `slides/day-04-concepts.md`. Student steps: course site `day-4/exercis
 
 ## Source project and geodatabase
 
-Open the Reshma Day 3 schools project in the course archive:
+Open the schools case project in the course archive (archive folder labeled Day-03):
 
 `Day-03 2/Spatial Distribution and Accessibility of Educational Facilities/`
 
@@ -53,7 +53,7 @@ Use **QND95 (EPSG:2932)** for distance work. Planar metres match course copy.
 
 ### RULEID trap
 
-Reshma’s `edu-day-4-steps.docx` selects:
+The original lab steps (`edu-day-4-steps.docx`) select:
 
 `RULEID IN ('Single-Family Residential', 'Multi-Family Residential')`
 
@@ -105,7 +105,7 @@ Do not silently drop ANN or Ripley’s K. If Kernel Density is blocked, skip tha
 
 ## Solution pack extras
 
-`gdrive/day-04/solution/.../reference-outputs/` holds finished LQ zones, Ripley CSV tables, and petrol Near from Reshma’s GDB for instructor checks. KD rasters are not shipped (large; rebuild with Spatial Analyst).
+`gdrive/day-04/solution/.../reference-outputs/` holds finished LQ zones, Ripley CSV tables, and petrol Near from the schools case GDB for instructor checks. KD rasters are not shipped (large; rebuild with Spatial Analyst).
 
 ---
 

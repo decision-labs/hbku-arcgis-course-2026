@@ -2,7 +2,7 @@
 
 Canonical student steps live on the course site: **Day 4 → Exercise**.
 
-This lab follows Reshma’s rebuild chain (`edu-day-4-steps.docx`), adapted for the offline Day 4 start pack:
+This lab follows the original rebuild chain (`edu-day-4-steps.docx`), adapted for the offline Day 4 start pack:
 
 1. New blank Map project (QND95).
 2. Add schools, zones, study area, 2019 population, residential land use, petrol from `Day-04\Data`.

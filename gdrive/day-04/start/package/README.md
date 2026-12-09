@@ -42,6 +42,6 @@ Credit: Ministry of Municipality / GIS Center. Class work builds zone access in 
 ## Notes
 
 - Study area is Doha Municipality (57 zones), QND95 (EPSG:2932).
-- `RULEID` is integer in the GDB. Reshma’s doc used domain string labels; use `RULEID IN (1, 2)` after clip.
+- `RULEID` is integer in the GDB. The original lab steps used domain string labels; use `RULEID IN (1, 2)` after clip.
 - Kernel Density needs Spatial Analyst.
-- Reshma's archive labeled this case Day-03; the course site uses Day 4 for schools.
+- The source archive labeled this case Day-03; the course site uses Day 4 for schools.

@@ -6,6 +6,6 @@
   "crs": "EPSG:2932",
   "population_sum_non_null": 977009,
   "year": 2019,
-  "credit": "Qatar GIS Center / Ministry of Municipality (from Reshma schools GDB)",
+  "credit": "Qatar GIS Center / Ministry of Municipality (from schools case GDB)",
   "note": "48 zones have numeric Population; sum of those cells is 977009 (LQ denominators in edu-day-4-steps)."
 }

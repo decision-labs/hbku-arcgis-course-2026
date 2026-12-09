@@ -20,4 +20,4 @@ Land use:
 
 Do not start from a finished .aprx.
 
-Label note: Reshma's archive called this pack Day-03 (schools). On the course site it is Day 4.
+Label note: The source archive called this pack Day-03 (schools). On the course site it is Day 4.

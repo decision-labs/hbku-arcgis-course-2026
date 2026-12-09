@@ -23,4 +23,4 @@ CRS: QND95 (EPSG:2932).
 
 Credit: Ministry of Municipality / GIS Center. See `landuse/capture-meta.json`.
 
-Mapping note: Reshma's downloaded archive labeled the schools case **Day-03**; the course site publishes it as **Day 4**.
+Mapping note: The source archive labeled the schools case **Day-03**; the course site publishes it as **Day 4**.

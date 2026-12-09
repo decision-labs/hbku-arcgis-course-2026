@@ -16,6 +16,6 @@
   ],
   "note": "NEAR_DIST on school_access is mean straight-line distance (m) from residential points to the nearest of 141 schools. Students build their own zone-access layer in class; this shapefile is a check/reference.",
   "study_area": "doha-study-area.shp",
-  "study_area_note": "Dissolved Doha zones boundary for Ripley K (from Reshma GDB Doha_Study_Area).",
+  "study_area_note": "Dissolved Doha zones boundary for Ripley K (from schools case GDB layer Doha_Study_Area).",
   "school_access_role": "check / reference for student-built Doha_Zones_School_Access"
 }

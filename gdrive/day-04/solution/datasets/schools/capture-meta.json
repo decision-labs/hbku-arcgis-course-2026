@@ -1,6 +1,6 @@
 {
   "title": "Doha schools (public and private)",
-  "source_note": "Exported from Reshma Day-03 schools file geodatabase (site Day 4 = schools). School points are Qatar GISnet POIs, GIS Center, Ministry of Municipality.",
+  "source_note": "Exported from the Day-03 schools file geodatabase (site Day 4 = schools). School points are Qatar GISnet POIs, GIS Center, Ministry of Municipality.",
   "coordinate_system": "QND95 (EPSG:2932)",
   "classroom_files": {
     "combined": "doha-schools.shp",
