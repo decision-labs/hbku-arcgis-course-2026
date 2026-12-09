@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Day4HubNav from '../../components/Day4HubNav.astro';
+
+const base = import.meta.env.BASE_URL;
+const llmHref = `${base}llm.txt`;
+const gh = 'https://github.com/decision-labs/hbku-arcgis-course-2026';
+---
+
+<BaseLayout
+  title="Day 4 Takeaways"
+  description="Key takeaways, readings, and self-paced practice for Day 4 schools access and spatial stats."
+>
+  <div class="wrap">
+    <p class="meta"><a href={`${base}day-4/`}>Day 4</a></p>
+    <h1>Day 4: Takeaways</h1>
+    <p class="lede">
+      What to keep after the schools day: how to read the maps, what each measure answers, and where
+      to practice or read next.
+    </p>
+
+    <Day4HubNav active="takeaways" />
+
+    <nav class="glossary-toc" aria-label="On this page">
+      <p class="label">On this page</p>
+      <ul class="clean">
+        <li><a href="#key-takeaways">Key takeaways</a></li>
+        <li><a href="#readings">Readings</a></li>
+        <li><a href="#self-paced">Self-paced learning</a></li>
+        <li><a href="#quiz">Quiz from this day</a></li>
+      </ul>
+    </nav>
+
+    <section class="glossary-group" id="key-takeaways" aria-labelledby="key-takeaways-title">
+      <h2 id="key-takeaways-title">Key takeaways</h2>
+      <p>Three different jobs. Do not treat their maps as interchangeable.</p>
+      <ul class="clean">
+        <li>
+          <strong>School pattern</strong> (ANN, Kernel Density, Ripley’s K): do schools bunch or
+          scatter? ANN is one summary for the whole point set. Kernel Density shows where schools
+          pile up inside a search radius. Ripley’s K asks whether clustering holds across many
+          distances.
+        </li>
+        <li>
+          <strong>Relative supply</strong> (LQ): schools per person in a zone versus the Doha-wide
+          average used in the lab. LQ &gt; 1 means relatively more schools per people; LQ &lt; 1 means
+          relatively fewer. Raw school counts mislead when populations differ.
+        </li>
+        <li>
+          <strong>Access from homes</strong> (Near → zone mean <code>NEAR_DIST</code>): straight-line
+          metres on QND95 from residential points to the nearest mapped school. Road or walking
+          distance is a separate measure.
+        </li>
+      </ul>
+
+      <p>How to read the access map without overclaiming:</p>
+      <ul class="clean">
+        <li>
+          Residential points come from land-use polygons (Feature To Point). They approximate
+          residential locations. They are not households.
+        </li>
+        <li>
+          <code>Join_Count</code> is the sample size behind each zone mean. A high mean on one
+          residential point is thinner evidence than the same mean on thousands.
+        </li>
+        <li>
+          <code>Res_Share &gt; 0.30</code> keeps zones that are mostly residential among the selected
+          land-use class areas in that zone. A tiny housing pocket should not keep an otherwise
+          non-residential zone on the access map. Denominator is land-use class area, not the whole
+          zone polygon.
+        </li>
+        <li>
+          Density of schools is not the same as how far homes are. A high-LQ zone can still sit far
+          from residential pockets.
+        </li>
+        <li>
+          Published class figures (use only these; do not invent new Qatar numbers): mean nearest-school
+          distance for residential points <strong>545.30 m</strong>; within 400 m
+          <strong>48.02%</strong>; beyond 400 m <strong>51.98%</strong>; petrol check
+          <strong>0 of 141</strong> schools within 75 m. 400 m is an analytical threshold in this
+          case, not a national standard.
+        </li>
+        <li>
+          Closing policy habit: three short bullets — pattern, limit of the measure, and why sample
+          size / <code>Res_Share</code> matter — then say how the same nearness steps could transfer
+          to health, security, or other services.
+        </li>
+      </ul>
+      <p class="meta">
+        Short definitions: <a href={`${base}day-4/glossary/`}>Glossary</a>. Click-paths:
+        <a href={`${base}day-4/exercise/`}>Exercise</a>.
+      </p>
+    </section>
+
+    <section class="glossary-group" id="readings" aria-labelledby="readings-title">
+      <h2 id="readings-title">Readings</h2>
+      <p>
+        Course papers that match today’s tools (join, buffer / nearness, density, zone rates). Prefer
+        the open PDFs or DOI pages below. Hashem is paywalled — abstract and DOI only until you get
+        library access.
+      </p>
+      <ul class="clean">
+        <li>
+          <strong>Owens et al. 2010</strong> — why census-zone density can mislead; circle and road
+          buffers.
+          <a href="https://doi.org/10.1186/1476-072X-9-8" target="_blank" rel="noopener noreferrer"
+            >DOI</a
+          >
+          ·
+          <a
+            href={`${gh}/raw/main/readings/01-owens-2010/owens-et-al-2010.pdf`}
+            target="_blank"
+            rel="noopener noreferrer">PDF (course copy)</a
+          >
+        </li>
+        <li>
+          <strong>Roslan et al. 2025</strong> — walkability with buffers and thematic maps (stretch
+          for buffer thinking).
+          <a href="https://doi.org/10.21837/pm.v23i35.1675" target="_blank" rel="noopener noreferrer"
+            >DOI</a
+          >
+          ·
+          <a
+            href={`${gh}/raw/main/readings/02-roslan-2025/roslan-et-al-2025.pdf`}
+            target="_blank"
+            rel="noopener noreferrer">PDF (course copy)</a
+          >
+        </li>
+        <li>
+          <strong>Ngolanye et al. 2024</strong> — join census to zones; cluster maps for policy
+          targeting.
+          <a href="https://doi.org/10.1007/s43762-024-00154-w" target="_blank" rel="noopener noreferrer"
+            >DOI</a
+          >
+          ·
+          <a
+            href={`${gh}/raw/main/readings/06-ngolanye-2024/ngolanye-et-al-2024.pdf`}
+            target="_blank"
+            rel="noopener noreferrer">PDF (course copy)</a
+          >
+        </li>
+        <li>
+          <strong>Banick &amp; Kawasoe 2019</strong> — travel-time / remoteness model (optional
+          stretch beyond straight-line Near).
+          <a href="https://doi.org/10.1596/1813-9450-8966" target="_blank" rel="noopener noreferrer"
+            >DOI</a
+          >
+          ·
+          <a
+            href={`${gh}/raw/main/readings/04-banick-kawasoe-2019/banick-kawasoe-2019-world-bank.pdf`}
+            target="_blank"
+            rel="noopener noreferrer">PDF (course copy)</a
+          >
+        </li>
+        <li>
+          <strong>OECD 2012</strong> — compact city language for density, proximity, and access
+          (Chapters 1–3).
+          <a href="https://doi.org/10.1787/9789264167865-en" target="_blank" rel="noopener noreferrer"
+            >DOI</a
+          >
+          ·
+          <a
+            href={`${gh}/raw/main/readings/05-oecd-compact-city-2012/oecd-compact-city-policies-2012.pdf`}
+            target="_blank"
+            rel="noopener noreferrer">PDF (course copy)</a
+          >
+        </li>
+        <li>
+          <strong>Hashem 2015</strong> — Greater Doha green space vs population by zone (Qatar case;
+          paywalled).
+          <a href="https://doi.org/10.1080/13549839.2013.855182" target="_blank" rel="noopener noreferrer"
+            >DOI / abstract</a
+          >
+          · PDF not in the course pack
+        </li>
+      </ul>
+      <p class="meta">
+        Index and teaching notes:
+        <a href={`${gh}/blob/main/readings/README.md`} target="_blank" rel="noopener noreferrer"
+          >readings/README.md</a
+        >.
+      </p>
+    </section>
+
+    <section class="glossary-group" id="self-paced" aria-labelledby="self-paced-title">
+      <h2 id="self-paced-title">Self-paced learning</h2>
+      <ul class="clean">
+        <li>
+          Re-run the stretches you want to own on the
+          <a href={`${base}day-4/exercise/`}>Exercise</a> page:
+          <a href={`${base}day-4/exercise/#lab-b`}>Lab B clustering</a>,
+          <a href={`${base}day-4/exercise/#lab-c`}>Lab C LQ</a>,
+          <a href={`${base}day-4/exercise/#lab-d`}>Lab D zone access</a>,
+          <a href={`${base}day-4/exercise/#lab-f`}>Lab F map + Res_Share + bullets</a>.
+        </li>
+        <li>
+          Skim the <a href={`${base}day-4/glossary/`}>Glossary</a> once without ArcGIS open, then
+          reopen the access map and name what each field answers.
+        </li>
+        <li>
+          Walk the <a href={`${base}day-4/slides/`}>Slides</a> again and stop on ANN vs Kernel Density
+          vs Near: which question does each slide answer?
+        </li>
+        <li>
+          Instructor rebuild / QA recipe (source vs derived layers, RULEID trap, pack checks):
+          <a
+            href={`${gh}/blob/main/slides/day-04-schools-rebuild.md`}
+            target="_blank"
+            rel="noopener noreferrer">day-04-schools-rebuild.md</a
+          >.
+        </li>
+        <li>
+          Lab checklist mirror:
+          <a href={`${gh}/blob/main/labs/day-04-schools.md`} target="_blank" rel="noopener noreferrer"
+            >labs/day-04-schools.md</a
+          >.
+        </li>
+        <li>
+          Optional comparison: Day 3 healthcare buffer vs Day 4 school Near — same policy idea
+          (who sits farther from a service?), different geometry. Start from the
+          <a href={`${base}day-3/`}>Day 3 hub</a> if you still have that pack.
+        </li>
+      </ul>
+      <p class="meta">
+        ArcPy smoke tests and other <code>.work</code> notebooks are instructor tooling, not a student
+        path. Stick to the site labs and the rebuild doc above.
+      </p>
+    </section>
+
+    <section class="glossary-group" id="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Quiz from this day</h2>
+      <p>
+        Copy <a href={llmHref} download="llm.txt"><code>llm.txt</code></a> into an AI chat and ask it
+        to write a short quiz from what you studied today. The file is a self-contained brief: course
+        context, concepts, what a good quiz should cover, and hard constraints (plain English; no
+        invented Qatar numbers).
+      </p>
+      <div class="btn-row">
+        <a class="btn" href={llmHref} download="llm.txt">Download llm.txt</a>
+        <a class="btn secondary" href={llmHref} target="_blank" rel="noopener noreferrer"
+          >Open llm.txt</a
+        >
+      </div>
+      <p class="meta">
+        Tip: paste the file, then say “Write 8 mixed questions (concept + map reading). Include an
+        answer key.”
+      </p>
+    </section>
+
+    <p class="meta"><a href={`${base}day-4/`}>Back to Day 4</a></p>
+  </div>
+</BaseLayout>

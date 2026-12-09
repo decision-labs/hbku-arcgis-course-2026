@@ -1,0 +1,75 @@
+# HBKU CPP — ArcGIS Pro intensive — Day 4 quiz brief
+
+Copy this whole file into an AI chat. Ask it to write a short quiz for students who just finished Day 4.
+
+## Course context
+
+- Institution: Hamad Bin Khalifa University (HBKU), College of Public Policy (CPP), Doha
+- Course: short ArcGIS Pro intensive for policy students (MPP / social policy / global health). Mixed GIS experience. Goal: spatial evidence for a policy question, not a software manual.
+- Day theme: schools in Doha Municipality — clustering, relative supply (LQ), and mean nearest-school distance by zone from residential land-use points.
+- Policy question (class framing): Which Doha zones have longer straight-line distance to the nearest mapped school? What does that mean for reading access maps for social policy / service planning?
+- Software: ArcGIS Pro. Distance work uses QND95 (Qatar National Grid, EPSG:2932); distances are planar metres.
+- Out of scope for this quiz: Python, ModelBuilder, Enterprise publishing, deep spatial stats theory, Image Analyst, inventing new Qatar statistics.
+
+## What students studied today
+
+Three jobs (keep them distinct in quiz questions):
+
+1. School pattern
+   - ANN (Average Nearest Neighbor): one summary for a point set — are schools closer together than random? Ratio under 1 usually means clustered. Does not show where clusters sit.
+   - Kernel Density: surface of school concentration inside a search radius (class used 1,000 m). Needs Spatial Analyst. Hotter cells = more schools nearby. Density of schools ≠ how far homes are.
+   - Ripley’s K: clustering vs dispersion across many distances. Observed K above the confidence envelope at a distance → clustered at that scale.
+
+2. Relative supply
+   - Location Quotient (LQ): schools per person in a zone vs the Doha-wide average used in the lab.
+   - LQ > 1 → relatively more schools per people than that average; LQ < 1 → relatively fewer.
+   - Raw school counts mislead when populations differ. LQ is not travel distance.
+
+3. Access from homes
+   - Feature To Point on residential land-use polygons → points stand in for polygons; not households.
+   - Near → NEAR_DIST: straight-line metres from each residential point to the nearest of 141 mapped schools (65 public + 76 private).
+   - Spatial Join mean NEAR_DIST by zone → zone access map. Join_Count = sample size behind the mean.
+   - Res_Share > 0.30: keep rule for the access map. Res_Share = residential land-use area (RULEID 1–2) ÷ (residential + other selected land-use class areas) in the zone. Not zone polygon area. Tiny housing pocket must not keep an otherwise non-residential zone on the map.
+   - Road / walking distance and school capacity / seats are NOT in this measure.
+
+## Published class figures only (do not invent others)
+
+If a question uses numbers, use only these from the published Day 4 case:
+
+- 57 Doha Municipality zones; 141 schools (65 public, 76 private); 42 petrol stations
+- Residential points after Feature To Point: 35,221
+- Mean nearest-school distance (residential points): 545.30 m (min 1.47 m; median 412.66 m; max 10,941.88 m)
+- Within 400 m: 16,913 points (48.02%); beyond 400 m: 18,308 points (51.98%)
+- 400 m is an analytical threshold in this case, not a national standard
+- Petrol check: 0 of 141 schools within 75 m
+- Pack check for Res_Share > 0.30: 33 of 57 zones keep, 24 drop (e.g. Zone 57 drops on thin / non-residential share; Zone 50 stays with a large Join_Count in class discussion)
+- Public schools ANN in class materials: nearest-neighbor ratio about 0.71, labelled Clustered (Observed ~508 m, Expected ~718 m)
+- Population denominator used for LQ in the pack: 977,009 (with school counts 76 / 65 / 141 as published)
+
+If you need a number that is not listed here, write “[figure not in brief]” or ask a conceptual question instead. Do not invent Qatar census or school statistics.
+
+## What a good quiz should cover
+
+Mix of:
+
+- Concept: ANN vs Kernel Density vs Ripley’s K vs LQ vs Near (what question each answers)
+- Interpretation: reading a high mean NEAR_DIST with Join_Count = 1 vs Join_Count in the thousands
+- Policy caution: what the map does / does not show (straight-line ≠ road; points ≠ households; school density ≠ access)
+- Procedure sense (light): why Res_Share filter; why QND95 for distance; Feature To Point before Near
+- Optional short application: how the same nearness chain could transfer to another sector (health, security) without claiming Qatar results for that sector
+
+Suggested shape: 6–10 questions. Mix short answer, multiple choice, and 1–2 “read this map/result” items. Include an answer key. Difficulty: policy graduate students new to GIS — precise language, no trick software menus.
+
+## Constraints for the quiz author (the AI)
+
+- Plain English. Short sentences.
+- No AI filler words (leverage, robust, seamless, unlock, delve, tapestry, etc.).
+- No “not X but Y” contrast spam.
+- Do not invent Qatar statistics, zone rankings, or school counts beyond the published figures above.
+- Prefer policy-readable interpretation over tool-button trivia.
+- Mark any invented scenario clearly as hypothetical (e.g. “Suppose a zone has…”).
+- Audience: HBKU CPP policy students after Day 4 lab.
+
+## Example prompt the student can add
+
+“Using only this brief, write 8 quiz questions with an answer key. Include: (1) ANN vs Near, (2) LQ vs counts, (3) Join_Count interpretation, (4) Res_Share purpose, (5) one published figure check, (6) one limit of straight-line distance, (7) Kernel Density vs access, (8) one short policy bullet critique.”
