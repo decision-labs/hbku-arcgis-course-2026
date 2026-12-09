@@ -14,114 +14,114 @@ export type GlossaryGroup = {
 export const glossaryGroups: GlossaryGroup[] = [
   {
     id: 'foundations',
-    title: 'Foundations (Days 1–2)',
+    title: 'Foundations',
     entries: [
       {
         term: 'Attribute table',
         definition:
-          'The spreadsheet behind a map layer: one row per feature, columns for facts (population, ZONE_NO, sector counts). Reading the table is how you check what a map is really showing.',
+          'An attribute table is the spreadsheet behind a map layer. Each row is one feature, and each column holds a fact such as population or a zone identifier. Reading the table is how you check what a map is really showing.',
       },
       {
         term: 'Basemap',
         definition:
-          'Background context (streets, imagery). It orients the eye. It is not usually the evidence layer you analyse.',
+          'A basemap is background context such as streets or imagery. It helps readers place the evidence layer in familiar geography.',
       },
       {
         term: 'CRS / coordinate system',
         definition:
-          'How map positions are stored and measured. Wrong CRS makes distances and areas wrong. This course uses QND95 for distance work.',
+          'A coordinate reference system (CRS) defines how map positions are stored and measured. Distances and areas are only trustworthy when layers share a suitable CRS for the job. This course uses QND95 for distance work in Qatar.',
       },
       {
         term: 'Count vs rate (or density)',
         definition:
-          'A count is how many (people, jobs, schools). A rate divides by a base (per person, per km²). Counts favour large or populous zones; rates answer “relative to what?” Prefer rates when comparing zones of different size or population.',
+          'A count is how many people, jobs, or facilities sit in a place. A rate or density divides that count by a base such as population or area. When zones differ in size or population, rates support fairer comparisons across places.',
       },
       {
         term: 'Join (attribute)',
         definition:
-          'Attaches columns from a table to features that share a key field (for example ZONE_NO). No geometry match required. Day 2 joins census / sector tables to zones.',
+          'An attribute join attaches columns from a table to map features that share a key field. The match runs on that identifier, so the geometries do not need to be rebuilt.',
       },
       {
         term: 'Layout',
         definition:
-          'A page for export: map frame, legend, title, north arrow, scale, and source note. A map for a memo needs a readable layout, not only a colourful layer.',
+          'A layout is the page you export for a memo or briefing. It holds the map frame plus legend, title, north arrow, scale bar, and a source note so a reader can trust the figure.',
       },
       {
         term: 'QND95',
         definition:
-          'Qatar National Datum 1995 / Qatar National Grid (EPSG:2932). Distances on this grid are in metres. Confirm the map is on QND95 before trusting buffers or NEAR_DIST.',
+          'QND95 is Qatar National Datum 1995 on the Qatar National Grid (EPSG:2932). Distances on this grid are in metres, which makes it a practical choice for buffers and nearest-distance work in Qatar.',
       },
       {
         term: 'Thematic map',
         definition:
-          'A map that shows one measured story with symbology (for example population by zone). Start from a policy question; the map should answer it.',
+          'A thematic map shows one measured story with symbology, such as population by zone. Start from a policy question, and let the map answer that question.',
       },
       {
         term: 'Vector vs raster',
         definition:
-          'Vector = points, lines, polygons with an attribute table. Raster = a grid of cells (elevation, imagery). Most of this course is vector zones and points.',
+          'Vector data stores points, lines, and polygons with an attribute table. Raster data stores a grid of cells, as in elevation or imagery. Most maps in this course use vector zones and points.',
       },
       {
         term: 'Zone / ZONE_NO',
         definition:
-          'Census / planning polygon used as the map unit. ZONE_NO is the zone number — the join key for population, sector shares, LQ, Res_Share, and access tables.',
+          'A zone is a census or planning polygon used as the map unit. ZONE_NO is the zone number that joins population and other tables to those polygons.',
       },
     ],
   },
   {
     id: 'access-overlay',
-    title: 'Access and overlay (Day 3)',
+    title: 'Access and overlay',
     entries: [
       {
         term: 'Buffer',
         definition:
-          'A ring of fixed distance around a feature (Day 3: 5 km around healthcare facilities). Straight-line buffer ≠ road travel time.',
+          'A buffer is a ring of fixed distance around a feature. It answers who or what falls inside a chosen straight-line threshold. Road travel time is a separate kind of reach measure.',
       },
       {
         term: 'Erase / Pairwise Erase',
         definition:
-          'Removes the area of one layer from another. Day 3 uses it to show places outside the 5 km healthcare buffer — who sits farther from care on that screen.',
+          'Erase removes the area of one layer from another. After you erase a service area from a study area, the leftover polygons show places that sit outside the chosen threshold.',
       },
       {
         term: 'Isochrone',
         definition:
-          'A polygon of places reachable within a set travel time on the road network (Day 3 optional stretch: multi-ring 5 / 10 / 15 / 30 / 60 minute drive bands). Different from a fixed-distance buffer.',
+          'An isochrone is a polygon of places reachable within a set travel time on the road network. It describes reach by time rather than by a fixed straight-line distance.',
       },
       {
         term: 'Overlay',
         definition:
-          'Combining layers by location (intersect, erase, union, spatial join) so you can ask who or what falls inside / outside a service area.',
+          'Overlay combines layers by location through tools such as intersect, erase, union, or spatial join. The result lets you ask who or what falls inside or outside a service area.',
       },
     ],
   },
   {
     id: 'spatial-stats',
-    title: 'Spatial stats (Day 4)',
+    title: 'Spatial stats',
     entries: [
       {
         term: 'ANN (Average Nearest Neighbor)',
         definition:
-          'One summary for a set of points: are they closer together than random placement would produce? Ratio under 1 usually means clustered. It does not show where clusters sit on the map.',
+          'Average Nearest Neighbor summarizes whether a whole set of points tends to cluster or disperse. A ratio under 1 usually points to clustering. The statistic is one global number for that set, so it does not show where clusters sit on the map.',
       },
       {
         term: 'Kernel Density',
         definition:
-          'A surface that shows where points pile up inside a search radius (Day 4 uses 1,000 m). Hotter cells mean more schools nearby. Needs Spatial Analyst. Density of schools is not the same as how far homes are.',
+          'Kernel Density builds a surface that shows where points pile up inside a search radius. Hotter cells mean more facilities nearby. The surface describes concentration of facilities, which is a different claim from how far homes sit from the nearest site.',
       },
       {
         term: 'Location Quotient (LQ)',
         definition:
-          'Compares schools per person in a zone to the Doha-wide average used in the lab. Relative supply, not travel distance.',
+          'A location quotient compares supply per person in a zone with a wider reference average. It answers relative supply questions rather than travel-distance questions.',
       },
       {
         term: 'LQ > 1',
         definition:
-          'The zone has relatively more schools per people than the city average used here. LQ < 1 means relatively fewer. Raw school counts mislead when populations differ.',
+          'An LQ above 1 means the zone has relatively more supply per people than the reference average. An LQ below 1 means relatively less. Raw facility counts can mislead when populations differ across zones.',
       },
       {
         term: 'Ripley’s K',
         definition:
-          'Asks whether clustering (or dispersion) holds across many distances, not only nearest-neighbour scale. Observed K above the confidence envelope at a distance means clustered at that scale.',
+          'Ripley’s K asks whether clustering or dispersion holds across many distances. When observed K sits above the confidence envelope at a distance, the points look clustered at that scale.',
       },
     ],
   },
@@ -132,53 +132,53 @@ export const glossaryGroups: GlossaryGroup[] = [
       {
         term: 'Definition Query',
         definition:
-          'A filter that hides features that fail a condition without deleting them. Day 4 keeps the access map to Res_Share > 0.30.',
+          'A definition query hides features that fail a condition without deleting them from the layer. Use it when you want the map to keep only rows that meet an analytical filter.',
       },
       {
         term: 'Feature To Point',
         definition:
-          'Turns each polygon into one point (usually inside the polygon). Day 4 uses it on residential land use. Points stand in for polygons; they are not households.',
+          'Feature To Point turns each polygon into one point, usually placed inside the polygon. Those points stand in for the polygons when a tool needs point inputs.',
       },
       {
         term: 'Graduated Colors',
         definition:
-          'Symbolises numeric fields with a colour ramp by class (for example population, Prvt_Pct, All_LQ, or mean NEAR_DIST). Darker or lighter means higher or lower values, depending on the ramp.',
+          'Graduated colors symbolize a numeric field with a colour ramp by class. Darker or lighter shades track higher or lower values, depending on the ramp you choose.',
       },
       {
         term: 'Join vs Spatial Join',
         definition:
-          'Attribute join matches on a shared ID. Spatial Join matches on location (inside, nearest, intersecting). Day 4 uses both.',
+          'An attribute join matches features on a shared identifier. A spatial join matches features on location, such as inside, nearest, or intersecting.',
       },
       {
         term: 'Near / NEAR_DIST',
         definition:
-          'Near writes the straight-line distance from each input feature to the nearest feature in another layer. NEAR_DIST is that distance in metres on QND95. Road or walking distance is a separate measure.',
+          'Near writes the straight-line distance from each input feature to the nearest feature in another layer. NEAR_DIST stores that distance in metres when the map is on QND95. Road or walking distance is a separate measure.',
       },
       {
         term: 'Spatial Join',
         definition:
-          'Transfers attributes (and counts or averages) based on where features sit relative to each other. Day 4 uses it for school counts per zone and for mean NEAR_DIST by zone.',
+          'A spatial join transfers attributes, counts, or averages based on where features sit relative to each other. Common policy uses include counting facilities per zone and averaging nearest distance by zone.',
       },
     ],
   },
   {
     id: 'data-fields',
-    title: 'Data and fields (Day 4 access map)',
+    title: 'Data and fields',
     entries: [
       {
         term: 'Join_Count',
         definition:
-          'Field Spatial Join adds: how many join features matched each target. For zone mean access, it is the sample size behind the mean. A high mean on 1 point is thinner evidence than the same mean on thousands.',
+          'Join_Count is a field Spatial Join adds to show how many join features matched each target. When you average access by zone, that count is the sample size behind the mean. A high mean built on one location is thinner evidence than the same mean built on thousands.',
       },
       {
         term: 'Res_Share',
         definition:
-          'Residential land-use area ÷ (residential + other selected land-use area) inside the zone. Not zone polygon area. Class keep rule: Res_Share > 0.30.',
+          'Res_Share is the residential land-use share inside a zone among the land-use classes you selected. A residential-share filter keeps zones that are mostly residential on that basis, so a small housing pocket is less likely to pull a largely non-residential zone onto an access map.',
       },
       {
         term: 'RULEID',
         definition:
-          'Integer land-use class code in the Day 4 GDB. Residential after municipal clip is RULEID IN (1, 2). Do not invent labels for other codes.',
+          'RULEID is an integer land-use class code in the course land-use layer. Residential classes use specific codes in the pack; keep those codes as given rather than inventing labels for other values.',
       },
     ],
   },
