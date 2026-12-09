@@ -208,6 +208,30 @@ export const day2Slides: Slide[] = [
     ],
   },
   {
+    id: 'lab-core-flow',
+    title: 'Core lab path (Labs A and B)',
+    body: [
+      'Zones plus the economic table → join on `ZONE_NO` → map the private sector\'s share.',
+      'Step-by-step clicks live on the Exercise page.',
+    ],
+    pre: `+-------------+  +------------------------+
+| Zones 2020  |  | Economic sector table  |
+| ZONE_NO     |  | ZONE_NO · sector counts|
++------+------+  +-----------+------------+
+       |                    |
+       +---------+----------+
+                 |
+          Join on ZONE_NO
+                 |
+     Map Total_Econ, then Prvt_Pct
+                 |
+       Layout PDF · three findings`,
+    notes: [
+      'Walk the diagram left to right: two inputs, one key, one share map, one deliverable.',
+      'Optional on the exercise page: sector charts, population scatter, Labs D and E.',
+    ],
+  },
+  {
     id: 'lab-a',
     title: 'Lab A: your turn',
     emphasis: 'title',
@@ -231,7 +255,52 @@ export const day2Slides: Slide[] = [
       'Write three short findings: what the count shows, what the share shows, one limit.',
     ],
     notes: [
-      'Close by previewing Day 3: buffer, outside blocks, layout.',
+      'Charts and scatter are on the exercise page after the map if time allows.',
+    ],
+  },
+  {
+    id: 'lab-d-flow',
+    title: 'Optional Lab D: Qatari household share',
+    body: [
+      'Blocks hold household counts; sum by zone, then map share in percent.',
+      'Same `ZONE_NO` join idea as the economic lab.',
+    ],
+    pre: `+-----------------------------+
+| Census blocks               |
+| Qatari & total households   |
++--------------+--------------+
+               |
+    Sum by zone · join ZONE_NO
+               |
+   Qatari household share (%)
+               |
+          Map · two findings`,
+    notes: [
+      'Attribute join on zone code, not a spatial join.',
+      'Click-path and field names are on the Exercise page.',
+    ],
+  },
+  {
+    id: 'lab-e-flow',
+    title: 'Optional Lab E: POI activity by zone',
+    body: [
+      'Count openstreetmap points inside each zone.',
+      'Compare join counts to Total_Econ or Prvt_Pct from Lab A.',
+      'Spatial join by location; no shared key on the points.',
+    ],
+    pre: `+-------------+     +----------------+
+| Zones 2020  |     | POI points     |
++------+------+     +--------+-------+
+       |                     |
+       +---------+-----------+
+                 |
+       Spatial join · POIs per zone
+                 |
+          Map · two findings`,
+    notes: [
+      'Contrast with Lab D: here you match by where points fall, not by `ZONE_NO` on the points.',
+      'Read POI counts next to Total_Econ or Prvt_Pct; association only, not proof of missing services.',
+      'Optional density field is on the exercise page if students finish early.',
     ],
   },
 ];

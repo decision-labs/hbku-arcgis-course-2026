@@ -32,9 +32,11 @@ HBKU College of Public Policy · Decision Labs
 2. Lab A: inspect the files and join the economic-sector table to zones
 3. Short concepts: Total_Econ vs Prvt_Pct
 4. Lab B: one indicator map and three short findings
+5. Optional on the exercise page: Qatari household share by zone; POI counts by zone
 
 ^ Click-paths live on the exercise page.
 ^ Deliverable: one map and three plain sentences.
+^ Labs D and E use blocks and points already in the Day 2 download.
 
 ---
 
@@ -169,6 +171,32 @@ The legend is in percent.
 
 ---
 
+## Core lab path (Labs A and B)
+
+Zones plus the economic table → join on `ZONE_NO` → map the private sector's share.
+
+Step-by-step clicks live on the Exercise page.
+
+```text
++-------------+  +------------------------+
+| Zones 2020  |  | Economic sector table  |
+| ZONE_NO     |  | ZONE_NO · sector counts|
++------+------+  +-----------+------------+
+       |                    |
+       +---------+----------+
+                 |
+          Join on ZONE_NO
+                 |
+     Map Total_Econ, then Prvt_Pct
+                 |
+       Layout PDF · three findings
+```
+
+^ Walk the diagram left to right: two inputs, one key, one share map, one deliverable.
+^ Optional on the exercise page: sector charts, population scatter, Labs D and E.
+
+---
+
 ## Lab A: your turn
 
 Open the Day 2 Exercise page.
@@ -191,4 +219,52 @@ Export one A4 layout PDF.
 
 Write three short findings: what the count shows, what the share shows, one limit.
 
-^ Close by previewing Day 3: buffer, outside blocks, layout.
+^ Charts and scatter are on the exercise page after the map if time allows.
+
+---
+
+## Optional Lab D: Qatari household share
+
+Blocks hold household counts; sum by zone, then map share in percent.
+
+Same `ZONE_NO` join idea as the economic lab.
+
+```text
++-----------------------------+
+| Census blocks               |
+| Qatari & total households   |
++--------------+--------------+
+               |
+    Sum by zone · join ZONE_NO
+               |
+   Qatari household share (%)
+               |
+          Map · two findings
+```
+
+^ Attribute join on zone code, not a spatial join.
+^ Click-path and field names are on the Exercise page.
+
+---
+
+## Optional Lab E: POI activity by zone
+
+Count OpenStreetMap points inside each zone. Compare counts to `Total_Econ` or `Prvt_Pct` from Lab A.
+
+Spatial join by location; no shared key on the points.
+
+```text
++-------------+     +----------------+
+| Zones 2020  |     | POI points     |
++------+------+     +--------+-------+
+       |                     |
+       +---------+-----------+
+                 |
+       Spatial join · POIs per zone
+                 |
+          Map · two findings
+```
+
+^ Contrast with Lab D: here you match by where points fall, not by `ZONE_NO` on the points.
+^ Read POI counts next to Total_Econ or Prvt_Pct; association only, not proof of missing services.
+^ Optional density field is on the exercise page if students finish early.

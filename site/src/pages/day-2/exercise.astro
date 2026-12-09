@@ -692,10 +692,11 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
       <section id="lab-e" class="exercise-lab-banner" aria-labelledby="lab-e-title">
         <h2 id="lab-e-title">Lab E — POI activity by zone (optional)</h2>
         <p>
-          Count OpenStreetMap points inside each zone. This is a simple activity layer, not a full
-          service catalog.
+          Count OpenStreetMap points inside each zone, then compare join counts (or optional density)
+          to economic size and mix already on your zones from Lab A, such as <code>Total_Econ</code> or
+          <code>Prvt_Pct</code>. This is a mapped-amenity layer, not a full service catalog.
         </p>
-        <HypothesisCallout text="Zones with more mapped OSM points show denser everyday activity and amenities than quiet zones." />
+        <HypothesisCallout text="Zones with higher economically active counts (Total_Econ) or a higher private sector share (Prvt_Pct) tend to show more mapped OpenStreetMap points per zone than zones with lower values on those fields. Test whether that association holds across zones." />
         <p class="label">NOTE</p>
         <p>
           OSM is crowd-sourced and incomplete. Missing points do not prove a place has no services.
@@ -706,7 +707,8 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
       <section id="lab-e-flow" class="laws-cheatsheet" aria-labelledby="lab-e-flow-title">
         <h3 id="lab-e-flow-title">Lab E data flow</h3>
         <p>
-          Count points inside each zone polygon, then map the join count (or optional density per km²).
+          Count points inside each zone polygon, map the join count (or optional density per km²), then
+          read that map next to <code>Total_Econ</code> or <code>Prvt_Pct</code> on the same zones.
         </p>
         <MermaidDiagram
           diagram={day2LabEPoiFlow}
@@ -749,7 +751,13 @@ const legendLayerNameCue = `${uiBase}/legend-layer-name.png`;
             (e.g. retail, food, health).
           </ExerciseStep>
           <ExerciseStep id="d2-ex11-7">
-            Write two short findings: one on which zones have high or low <code>Join_Count</code>, and one
+            Compare your <code>Join_Count</code> (or <code>POI_Dens_km2</code>) map to
+            <code>Total_Econ</code> or <code>Prvt_Pct</code> on the same zones. Note whether higher
+            economic counts or private share line up with higher mapped point counts.
+          </ExerciseStep>
+          <ExerciseStep id="d2-ex11-8">
+            Write two short findings: one on whether POI counts track
+            <code>Total_Econ</code> or <code>Prvt_Pct</code> across zones (association only), and one
             limit of OSM for a policy claim.
           </ExerciseStep>
         </ol>

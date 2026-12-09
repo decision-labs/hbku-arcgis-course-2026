@@ -122,5 +122,5 @@ export const day2SchemaNotes: string[] = [
   'These counts are economically active people. Count answers size. Share answers composition. The final layout map is Prvt_Pct.',
   'Census blocks and OSM points ship in the Day 2 start pack (same files as Day 1). Path: Data\\blocks\\ and Data\\points\\.',
   'Lab D: SUM HHD_QATARI and HHD_TOT by ZONENO2020, join to zones, Calculate Field Qatari_Hhd_Pct. Label maps as household share.',
-  'Lab E: Spatial Join points into zones; map Join_Count. OSM is incomplete and crowd-sourced; use for pattern, not a full inventory.',
+  'Lab E: Spatial Join points into zones; map Join_Count (optional POI_Dens_km2). Compare to Total_Econ or Prvt_Pct from Lab A. OSM is incomplete; use for pattern, not a full inventory.',
 ];

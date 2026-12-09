@@ -26,11 +26,11 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 ## Slide 3. Today's flow
 
-**On the slide:** Short concepts on attribute joins, spatial joins, counts, and shares. Lab A to join the economic-sector table on `ZONE_NO`. Short concepts on `Total_Econ` vs `Prvt_Pct`. Lab B for one indicator map and three short findings.
+**On the slide:** Short concepts on attribute joins, spatial joins, counts, and shares. Lab A to join the economic-sector table on `ZONE_NO`. Short concepts on `Total_Econ` vs `Prvt_Pct`. Lab B for one indicator map and three short findings. Optional on the exercise page: Qatari household share by zone; POI counts by zone.
 
-**You say:** Click-paths live on the exercise page. Deliverable: one map and three plain sentences.
+**You say:** Click-paths live on the exercise page. Deliverable: one map and three plain sentences. Labs D and E use blocks and points already in the Day 2 download.
 
-**Visual:** Title plus the four-part flow.
+**Visual:** Title plus the five-part flow.
 
 ---
 
@@ -134,7 +134,17 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 ---
 
-## Slide 14. Lab A: your turn
+## Slide 14. Core lab path (Labs A and B)
+
+**On the slide:** Short line: zones plus economic table, join on `ZONE_NO`, map the private sector's share. ASCII flow: two inputs → join → map `Total_Econ` then `Prvt_Pct` → layout PDF and three findings.
+
+**You say:** Walk the diagram top to bottom: two inputs, one key, one share map, one deliverable. Optional on the exercise page: sector charts, population scatter, Labs D and E.
+
+**Visual:** Lean text diagram in a `pre` block (site deck) or ```text fence (Deckset). Not the full Mermaid from the exercise page.
+
+---
+
+## Slide 15. Lab A: your turn
 
 **On the slide:** Open the Day 2 Exercise page. Add the zones file and the economic-sector layer. Join on `ZONE_NO`. Check that the joined layer still has 91 zones.
 
@@ -144,10 +154,30 @@ Wednesday session, the second teaching day. The Deckset file is `slides/day-02.m
 
 ---
 
-## Slide 15. Lab B: your turn
+## Slide 16. Lab B: your turn
 
 **On the slide:** Map `Prvt_Pct`. Export one A4 layout PDF. Write three short findings: what the count shows, what the share shows, one limit.
 
-**You say:** Close by previewing Day 3: buffer, outside blocks, layout.
+**You say:** Charts and scatter are on the exercise page after the map if time allows.
 
 **Visual:** Title plus the three output tasks.
+
+---
+
+## Slide 17. Optional Lab D: Qatari household share
+
+**On the slide:** Blocks with Qatari and total household fields → sum by zone, join `ZONE_NO` → Qatari household share in percent → map and two findings.
+
+**You say:** Same attribute-join pattern as the economic lab. Click-path on the Exercise page.
+
+**Visual:** Small ASCII flow (four boxes).
+
+---
+
+## Slide 18. Optional Lab E: POI activity by zone
+
+**On the slide:** Zones and POI points → spatial join to count points per zone → map and compare to `Total_Econ` or `Prvt_Pct` → two findings.
+
+**You say:** Here the match is by location, not a `ZONE_NO` field on the points. Students test whether mapped POI counts line up with economic size or private share on the same zones. Association only. Optional density is on the exercise page.
+
+**Visual:** Small ASCII flow (four boxes).
