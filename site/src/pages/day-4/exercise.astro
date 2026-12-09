@@ -12,8 +12,6 @@ import { exerciseStorageKey } from '../../data/exercise-storage';
 const base = import.meta.env.BASE_URL;
 const uiBase = `${base}slides/day-01/ui`;
 const addDataIcon = `${uiBase}/add-data.png`;
-const symbologyRightClickCue = `${uiBase}/symbology-right-click.png`;
-const symbologyGraduatedColorsCue = `${uiBase}/symbology-graduated-colors.png`;
 const day4LabFlow = `flowchart TB
   S["schools: public 65 · private 76 · combined 141"]
   Z["zones + municipality + study area"]
@@ -543,19 +541,10 @@ const day4LabFlow = `flowchart TB
             </table>
           </ExerciseStep>
           <ExerciseStep id="d4-ex5-7">
-            Right-click <code>Doha_Zones_All_Schools</code> →
-            <span class="ui-control">
-              <img class="ui-icon" src={symbologyRightClickCue} alt="" aria-hidden="true" />
-              <strong>Symbology</strong>
-            </span>
-            →
-            <span class="ui-control">
-              <img class="ui-icon" src={symbologyGraduatedColorsCue} alt="" aria-hidden="true" />
-              <strong>Graduated Colors</strong>
-            </span>
-            on <code>All_LQ</code> (primary map). Optional: switch the field to
-            <code>Priv_LQ</code> or <code>Pub_LQ</code> for alternate views. LQ above 1 means
-            more schools per people than the city average; below 1 means fewer.
+            Right-click <code>Doha_Zones_All_Schools</code> → <strong>Symbology</strong> →
+            <strong>Graduated Colors</strong> on <code>All_LQ</code> (primary map). Optional:
+            switch the field to <code>Priv_LQ</code> or <code>Pub_LQ</code> for alternate views.
+            LQ above 1 means more schools per people than the city average; below 1 means fewer.
             <table class="tool-params">
               <thead>
                 <tr><th>Param</th><th>Value</th></tr>
@@ -762,12 +751,8 @@ const day4LabFlow = `flowchart TB
         </figure>
         <ol class="exercise-checklist">
           <ExerciseStep id="d4-ex8-1">
-            Right-click your <code>Doha_Zones_School_Access</code> →
-            <span class="ui-control">
-              <img class="ui-icon" src={symbologyRightClickCue} alt="" aria-hidden="true" />
-              <strong>Symbology</strong>
-            </span>
-            → Graduated Colors on <code>NEAR_DIST</code>, Normalization None, light-to-dark ramp.
+            Right-click your <code>Doha_Zones_School_Access</code> → <strong>Symbology</strong> →
+            Graduated Colors on <code>NEAR_DIST</code>, Normalization None, light-to-dark ramp.
           </ExerciseStep>
           <ExerciseStep id="d4-ex8-2">
             Open the attribute table. Sort on <code>ZONE_NO</code>. Published check values:
