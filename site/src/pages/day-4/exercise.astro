@@ -547,6 +547,31 @@ const day4LabFlow = `flowchart TB
               </tbody>
             </table>
           </ExerciseStep>
+          <ExerciseStep id="d4-ex5-7">
+            Right-click <code>Doha_Zones_All_Schools</code> →
+            <span class="ui-control">
+              <img class="ui-icon" src={symbologyRightClickCue} alt="" aria-hidden="true" />
+              <strong>Symbology</strong>
+            </span>
+            →
+            <span class="ui-control">
+              <img class="ui-icon" src={symbologyGraduatedColorsCue} alt="" aria-hidden="true" />
+              <strong>Graduated Colors</strong>
+            </span>
+            on <code>All_LQ</code> (primary map). Optional: switch the field to
+            <code>Priv_LQ</code> or <code>Pub_LQ</code> for alternate views. LQ above 1 means
+            more schools per people than the city average; below 1 means fewer.
+            <table class="tool-params">
+              <thead>
+                <tr><th>Param</th><th>Value</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Field</td><td><code>All_LQ</code></td></tr>
+                <tr><td>Method</td><td><code>Natural Breaks (Jenks)</code></td></tr>
+                <tr><td>Classes</td><td><code>5</code></td></tr>
+              </tbody>
+            </table>
+          </ExerciseStep>
         </ol>
       </ExerciseSection>
 
@@ -839,7 +864,7 @@ const day4LabFlow = `flowchart TB
     <h2>You are done when</h2>
     <ul>
       <li>You have ANN notes (and Ripley’s K tables); Kernel Density rasters if Spatial Analyst is on.</li>
-      <li>You have zone LQ fields for private, public, and all schools.</li>
+      <li>You have zone LQ fields for private, public, and all schools, and a Graduated Colors map of <code>All_LQ</code>.</li>
       <li>You built <code>Doha_Zones_School_Access</code> with mean <code>NEAR_DIST</code>.</li>
       <li>The legend is mean distance to the nearest school, in metres.</li>
       <li>The page names Doha, the source line, and that the distance is a straight line.</li>
