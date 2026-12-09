@@ -11,7 +11,11 @@ Day 4 start package: Doha schools and mean nearest-school distance by zone.
 Checks:
 - CRS is QND95 / EPSG:2932. Distances are in metres.
 - Public schools: 65. Private schools: 76. Combined: 141. Zones: 57.
-- NEAR_DIST is already on the zone layer. Do not rebuild the residential points.
+- NEAR_DIST is already on the zone layer. Class work uses that table. Do not rebuild the residential points in the timed lab.
+
+Land use (optional / rebuild source):
+- Data\landuse\day04-landuse.gdb holds Doha_Landuse (source, 221,007), Doha_Residential_Landuse (derived, 35,221), and Doha_Residential_Points (derived, 35,221, with NEAR fields).
+- Credit: Ministry of Municipality / GIS Center. Layer name in the project is Doha_Landuse (parent product often called General_Landuse).
 
 Do not start from a finished .aprx.
 

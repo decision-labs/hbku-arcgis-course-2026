@@ -1,0 +1,28 @@
+{
+  "source_gdb": "Day-03 2/Spatial Distribution and Accessibility of Educational Facilities/Spatial Distribution and Accessibility of Educational Facilities.gdb",
+  "credit": "Ministry of Municipality / GIS Center (General_Landuse parent product; layer name in project is Doha_Landuse)",
+  "crs": "QND95 / EPSG:2932",
+  "exported": "2026-12-09T16:52Z",
+  "layers": [
+    {
+      "name": "Doha_Landuse",
+      "role": "source",
+      "features": 221007,
+      "geometry": "MultiPolygon"
+    },
+    {
+      "name": "Doha_Residential_Landuse",
+      "role": "derived",
+      "features": 35221,
+      "geometry": "MultiPolygon",
+      "note": "Municipal clip of Doha_Landuse then RULEID IN (1, 2)"
+    },
+    {
+      "name": "Doha_Residential_Points",
+      "role": "derived",
+      "features": 35221,
+      "geometry": "Point",
+      "note": "Feature To Point on residential land use; includes NEAR_DIST / NEAR_FID to schools"
+    }
+  ]
+}

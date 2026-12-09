@@ -28,22 +28,22 @@ Zones can also be rebuilt from Case study-02 `Zone2020.shp` with `MUNICIPAL_` = 
 
 ## Source vs derived layers
 
-| Layer | Role | Features (verified) | In Day 4 start shapefiles? |
-|-------|------|---------------------|----------------------------|
-| `Doha_Landuse` | Source | 221,007 polygons | No |
+| Layer | Role | Features (verified) | In Day 4 start pack? |
+|-------|------|---------------------|----------------------|
+| `Doha_Landuse` | Source | 221,007 polygons | Yes (`Data/landuse/day04-landuse.gdb`) |
 | `Doha_Municipality` | Source (study boundary) | 1 | Yes (`doha-municipality.shp`) |
 | `Doha_Zones` | Source | 57 (`MUNICIPAL_CODE` = 1) | Yes (`doha-zones.shp`) |
 | `Doha_Public_Schools` | Source | 65 (`SUBCATEGORY` 65) | Yes |
 | `Doha_Private_Schools` | Source | 76 (`SUBCATEGORY` 35) | Yes |
 | `Doha_Schools` | Source (all education POIs) | 289 | Only 141 used in the case |
-| `Doha_Residential_Landuse` | Derived | 35,221 | No |
-| `Doha_Residential_Points` | Derived (+ Near fields) | 35,221 | No |
+| `Doha_Residential_Landuse` | Derived | 35,221 | Yes (`day04-landuse.gdb`) |
+| `Doha_Residential_Points` | Derived (+ Near fields) | 35,221 | Yes (`day04-landuse.gdb`) |
 | `Doha_Zones_School_Access` | Derived (zone summary) | 57 | Yes (pre-baked) |
 | `road networks` (shapefile in .aprx) | Context | n/a | No; **not used** in this distance chain |
 
 There is no `General_Landuse` layer in the project. The parent polygon layer is `Doha_Landuse`.
 
-The **Day 4 zip alone cannot rebuild the full chain**. It omits land-use polygons and residential points on purpose.
+The **Day 4 start zip now includes** land-use polygons and residential points in `day04-landuse.gdb`. Timed class work still uses the precomputed zone means; use the GDB for optional full-chain rebuild.
 
 ---
 
@@ -188,7 +188,7 @@ Null on zone 58 means no residential points fell in that zone. It is not zero me
 
 1. **`RULEID` 1 and 2.** The expression reproduces the stored residential set after municipal clip. The repo does not document what those representation rule IDs mean in plain-language land-use labels. A catalog table `Landuse_2017_Rep_Rules` exists in the GDB but is not a readable attribute dictionary in this pack.
 
-2. **Day 4 start zip insufficient alone.** No `Doha_Landuse`, no residential polygons or points. Classroom delivery assumes precomputed zone access.
+2. **Classroom delivery still assumes precomputed zone access.** The start zip now ships `day04-landuse.gdb` for optional rebuild; the timed lab does not ask students to rebuild the 35,221 points.
 
 3. **Roads not in the distance rule.** The `road networks` layer appears in the .aprx for context. Distance is straight-line on QND95, not network or walking distance. Keep roads off for the schools lab unless you deliberately extend the case.
 

@@ -26,12 +26,14 @@ const base = import.meta.env.BASE_URL;
       <li><strong>Optional combined schools:</strong> <code>Data\schools\doha-schools.shp</code></li>
       <li><strong>Zones:</strong> <code>Data\zones\doha-zones.shp</code> and <code>Data\zones\doha-municipality.shp</code></li>
       <li><strong>Access layer:</strong> <code>Data\zones\doha-zones-school-access.shp</code></li>
+      <li><strong>Land use (optional):</strong> <code>Data\landuse\day04-landuse.gdb</code> — source <code>Doha_Landuse</code>, derived residential polygons and points</li>
       <li><strong>Distance field:</strong> <code>NEAR_DIST</code> in metres</li>
       <li><strong>Projection:</strong> QND95 (<code>EPSG:2932</code>)</li>
     </ul>
     <p>
       There is no starter <code>.aprx</code> in the pack. Create a new blank map project and use
-      Add Data on the shapefiles below.
+      Add Data on the shapefiles below. Class maps use the precomputed zone layer; the land-use
+      geodatabase is for optional rebuild or inspection.
     </p>
     <div class="btn-row">
       <DriveLink href={links.day04StartPackage} label="Download Day 4 start package" />
@@ -67,6 +69,13 @@ const base = import.meta.env.BASE_URL;
         <strong>Zone access layer</strong> (<code>zones/doha-zones-school-access.shp</code>) —
         the downloaded case layer used for the published map of mean nearest-school distance by
         zone. Read field <code>NEAR_DIST</code> in metres.
+      </li>
+      <li>
+        <strong>Land use</strong> (<code>landuse/day04-landuse.gdb</code>) —
+        <code>Doha_Landuse</code> (source, 221,007 polygons),
+        <code>Doha_Residential_Landuse</code> and <code>Doha_Residential_Points</code> (derived,
+        35,221 each). Credit: Ministry of Municipality / GIS Center. Parent product often called
+        General_Landuse; the project layer name is <code>Doha_Landuse</code>.
       </li>
     </ul>
 
