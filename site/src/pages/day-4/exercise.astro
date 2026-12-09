@@ -11,7 +11,9 @@ import { exerciseStorageKey } from '../../data/exercise-storage';
 
 const base = import.meta.env.BASE_URL;
 const uiBase = `${base}slides/day-01/ui`;
+const day4UiBase = `${base}slides/day-04/ui`;
 const addDataIcon = `${uiBase}/add-data.png`;
+const exportFeaturesVideo = `${day4UiBase}/day-4-arcgis-export-features.mp4`;
 const day4LabFlow = `flowchart TB
   S["schools: public 65 · private 76 · combined 141"]
   Z["zones + municipality + study area"]
@@ -678,6 +680,19 @@ const day4LabFlow = `flowchart TB
             school to a petrol station (for example within 75 m)?
           </p>
         </WhatsThePoint>
+        <p>
+          First copy the schools layer with <strong>Export Features</strong> so Near writes into
+          your project geodatabase, not the shapefile in the start pack.
+        </p>
+        <video
+          class="ui-video"
+          controls
+          playsinline
+          preload="metadata"
+          src={exportFeaturesVideo}
+        >
+          Export Features: copy doha-schools into the project geodatabase.
+        </video>
         <ol class="exercise-checklist">
           <ExerciseStep id="d4-ex7-1">
             Export Features from <code>doha-schools</code> →
