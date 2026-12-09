@@ -14,15 +14,16 @@ const llmHref = `${base}llm.txt`;
     <p class="meta"><a href={base}>Home</a></p>
     <h1>Takeaways</h1>
     <p class="lede">
-      What to keep after the intensive: how to read the maps, what each measure answers, where to
-      practice, and how to reach the instructor.
+      After the intensive, keep four things: how to read a map for a policy question, what each
+      measure answers, where to practice on your own, and how to reach the instructor.
     </p>
 
     <nav class="glossary-toc" aria-label="On this page">
       <p class="label">On this page</p>
       <ul class="clean">
         <li><a href="#week-spine">Week spine</a></li>
-        <li><a href="#day-4-jobs">Day 4: three different jobs</a></li>
+        <li><a href="#measures">What each measure answers</a></li>
+        <li><a href="#reading-maps">How to read maps for policy</a></li>
         <li><a href="#readings">Readings</a></li>
         <li><a href="#self-paced">Self-paced learning</a></li>
         <li><a href="#quiz">Quiz brief</a></li>
@@ -33,29 +34,28 @@ const llmHref = `${base}llm.txt`;
     <section class="glossary-group" id="week-spine" aria-labelledby="week-spine-title">
       <h2 id="week-spine-title">Week spine</h2>
       <p>
-        Policy question through the week: where population, housing pressure, and labour-force
-        composition change — and what that means for social policy and service planning.
+        The week’s policy question asks where population, housing pressure, and labour-force
+        composition change, and what that means for social policy and service planning.
       </p>
       <ul class="clean">
         <li>
-          <strong>Day 1 — Maps that answer a question.</strong> State a hypothesis. Check CRS
-          (QND95 for distance). Make one thematic map. Counts and densities answer different
-          questions.
+          <strong>Day 1 — Maps that answer a question.</strong> A useful map starts from a clear
+          hypothesis. Counts and densities answer different policy questions, so name which one
+          you are answering before you symbolize.
         </li>
         <li>
-          <strong>Day 2 — Data wrangling.</strong> Join a census / sector table to zones on
-          <code>ZONE_NO</code>. Prefer rates or shares over raw counts when zones differ in size
-          or population. One clean indicator map beats a cluttered layer stack.
+          <strong>Day 2 — Data wrangling.</strong> Tables become maps when rows join to zones on a
+          shared key. Rates and shares travel better across uneven zones than raw counts alone.
         </li>
         <li>
-          <strong>Day 3 — Who sits farther from a service.</strong> Buffer facilities, erase to
-          show outside areas, and write cautious bullets. Straight-line km ≠ road travel time.
-          Optional stretch: isochrones.
+          <strong>Day 3 — Who sits farther from a service.</strong> Distance and reach show who
+          falls outside a chosen threshold. Straight-line distance is a different claim from road
+          travel time.
         </li>
         <li>
-          <strong>Day 4 — Pattern, supply, and access.</strong> School clustering (ANN / Kernel
-          Density / Ripley’s K), relative supply (LQ), and mean nearest-school distance from
-          residential stand-in points. Do not treat those three maps as interchangeable.
+          <strong>Day 4 — Pattern, supply, and access.</strong> Clustering, relative supply, and
+          nearness each answer a different question. Treat them as separate jobs, then write
+          cautious policy bullets from what your map actually shows.
         </li>
       </ul>
       <p class="meta">
@@ -63,68 +63,86 @@ const llmHref = `${base}llm.txt`;
       </p>
     </section>
 
-    <section class="glossary-group" id="day-4-jobs" aria-labelledby="day-4-jobs-title">
-      <h2 id="day-4-jobs-title">Day 4: three different jobs</h2>
-      <p>Do not treat their maps as interchangeable.</p>
+    <section class="glossary-group" id="measures" aria-labelledby="measures-title">
+      <h2 id="measures-title">What each measure answers</h2>
+      <p>
+        Day 4 brings several related ideas. Each measure answers one question; switching measures
+        changes the claim you can make.
+      </p>
       <ul class="clean">
         <li>
-          <strong>School pattern</strong> (ANN, Kernel Density, Ripley’s K): do schools bunch or
-          scatter? ANN is one summary for the whole point set. Kernel Density shows where schools
-          pile up inside a search radius. Ripley’s K asks whether clustering holds across many
-          distances.
+          <strong>Average Nearest Neighbor (ANN).</strong> ANN summarizes whether a whole set of
+          points tends to cluster or disperse, as one global number for that set.
         </li>
         <li>
-          <strong>Relative supply</strong> (LQ): schools per person in a zone versus the Doha-wide
-          average used in the lab. LQ &gt; 1 means relatively more schools per people; LQ &lt; 1 means
-          relatively fewer. Raw school counts mislead when populations differ.
+          <strong>Kernel Density (KD).</strong> Kernel Density shows where points pile up inside a
+          search radius, so you can see local concentrations on the map.
         </li>
         <li>
-          <strong>Access from homes</strong> (Near → zone mean <code>NEAR_DIST</code>): straight-line
-          metres on QND95 from residential points to the nearest mapped school. Road or walking
-          distance is a separate measure.
+          <strong>Ripley’s K.</strong> Ripley’s K asks whether clustering holds across many
+          distances, rather than at a single fixed scale.
+        </li>
+        <li>
+          <strong>Location Quotient (LQ).</strong> LQ compares supply per person in a zone with a
+          wider reference average. Values above 1 mean relatively more supply per people; values
+          below 1 mean relatively less.
+        </li>
+        <li>
+          <strong>Near / mean nearest distance.</strong> Near measures how far places are from the
+          closest facility, usually as a straight-line distance. Averaging those distances by zone
+          describes typical nearness for that zone.
+        </li>
+        <li>
+          <strong>Residential-share filter.</strong> A residential-share filter keeps zones that
+          are mostly residential among the land-use classes you selected. It reduces the chance
+          that a small housing pocket pulls a largely non-residential zone onto an access map.
+        </li>
+        <li>
+          <strong>Sample size when averaging a mean.</strong> A zone mean is only as sturdy as the
+          points behind it. A high mean built on one location is thinner evidence than the same
+          mean built on thousands.
         </li>
       </ul>
+    </section>
 
-      <p>How to read the access map without overclaiming:</p>
+    <section class="glossary-group" id="reading-maps" aria-labelledby="reading-maps-title">
+      <h2 id="reading-maps-title">How to read maps for policy</h2>
       <ul class="clean">
         <li>
-          Residential points come from land-use polygons (Feature To Point). They approximate
-          residential locations. They are not households.
+          Say what the map measures before you interpret it. Pattern, relative supply, and access
+          support different sentences in a memo.
         </li>
         <li>
-          <code>Join_Count</code> is the sample size behind each zone mean. A high mean on one
-          residential point is thinner evidence than the same mean on thousands.
+          Stand-in points that come from land-use polygons approximate residential locations.
+          They are not households, so write claims at the level the data can support.
         </li>
         <li>
-          <code>Res_Share &gt; 0.30</code> keeps zones that are mostly residential among the selected
-          land-use class areas in that zone. A tiny housing pocket should not keep an otherwise
-          non-residential zone on the access map. Denominator is land-use class area, not the whole
-          zone polygon.
+          Density of facilities and distance from homes can disagree. A zone with relatively many
+          facilities per person can still leave residential pockets far from the nearest site.
         </li>
         <li>
-          Density of schools is not the same as how far homes are. A high-LQ zone can still sit far
-          from residential pockets.
+          Thresholds used in class are analytical choices for discussion. Quote shares and means
+          from your own table and map, and do not invent place-specific figures.
         </li>
         <li>
-          400 m is an analytical threshold for discussion in this lab, not a national planning
-          standard. Quote shares and means from your own Near table and zone map — do not invent
-          Qatar numbers.
-        </li>
-        <li>
-          Closing policy habit: three short bullets — pattern from your map/table, limit of the
-          measure, and why sample size / <code>Res_Share</code> matter — then say how the same
-          nearness steps could transfer to health, security, or other services.
+          Close with three short bullets: the pattern your map or table shows, the limit of the
+          measure, and why sample size or a residential-share filter shapes how far you should
+          push the claim. The same nearness habit can transfer to health, security, or other
+          services.
         </li>
       </ul>
       <p class="meta">
-        Click-paths: <a href={`${base}day-4/exercise/`}>Day 4 Exercise</a>.
+        Click-paths and worked examples live in the <a href={`${base}day-4/exercise/`}
+          >Day 4 Exercise</a
+        >.
       </p>
     </section>
 
     <section class="glossary-group" id="readings" aria-labelledby="readings-title">
       <h2 id="readings-title">Readings</h2>
       <p>
-        Course papers that match the week’s tools (join, buffer / nearness, density, zone rates).
+        These course papers sit next to the week’s ideas: joining tables to places, buffers and
+        nearness, density, and rates by zone.
       </p>
       <ul class="clean">
         {
@@ -155,27 +173,30 @@ const llmHref = `${base}llm.txt`;
 
     <section class="glossary-group" id="self-paced" aria-labelledby="self-paced-title">
       <h2 id="self-paced-title">Self-paced learning</h2>
+      <p>
+        When you want more practice, return to the day exercises and the glossary. Use the labs as
+        places to rehearse the ideas above, not as a second lecture.
+      </p>
       <ul class="clean">
         <li>
-          <a href={`${base}day-1/exercise/`}>Day 1 Exercise</a> — CRS check and one population map.
+          <a href={`${base}day-1/exercise/`}>Day 1 Exercise</a> — first thematic map from a clear
+          question.
         </li>
         <li>
-          <a href={`${base}day-2/exercise/`}>Day 2 Exercise</a> — join tables; rates / shares vs counts.
+          <a href={`${base}day-2/exercise/`}>Day 2 Exercise</a> — joining tables and mapping rates
+          or shares.
         </li>
         <li>
-          <a href={`${base}day-3/exercise/`}>Day 3 Exercise</a> — buffer, erase, who sits outside 5 km.
+          <a href={`${base}day-3/exercise/`}>Day 3 Exercise</a> — reach and who sits outside a
+          distance threshold.
         </li>
         <li>
-          <a href={`${base}day-4/exercise/`}>Day 4 Exercise</a> — clustering, LQ, zone mean access,
-          Res_Share filter, three policy bullets.
+          <a href={`${base}day-4/exercise/`}>Day 4 Exercise</a> — pattern, relative supply, and
+          access side by side.
         </li>
         <li>
-          Skim the <a href={`${base}glossary/`}>Glossary</a> once without ArcGIS open, then reopen a
-          map and name what each field answers.
-        </li>
-        <li>
-          Optional comparison: Day 3 healthcare buffer vs Day 4 school Near — same policy idea
-          (who sits farther from a service?), different geometry.
+          Skim the <a href={`${base}glossary/`}>Glossary</a> once without ArcGIS open, then reopen
+          a map and name what each field answers.
         </li>
       </ul>
       <p class="meta">
@@ -187,10 +208,10 @@ const llmHref = `${base}llm.txt`;
     <section class="glossary-group" id="quiz" aria-labelledby="quiz-title">
       <h2 id="quiz-title">Quiz brief</h2>
       <p>
-        Copy <a href={llmHref} download="llm.txt"><code>llm.txt</code></a> into an AI chat and ask it
-        to write a short concept quiz. The file lists Day 4 learning ideas (pattern, supply, access,
-        map reading) plus quiz rules — plain English, interpretive questions, no invented Qatar
-        numbers.
+        Copy <a href={llmHref} download="llm.txt"><code>llm.txt</code></a> into an AI chat and ask
+        it to write a short concept quiz. The file lists Day 4 learning ideas (pattern, supply,
+        access, and map reading) plus quiz rules: plain English, interpretive questions, and no
+        invented place-specific numbers.
       </p>
       <div class="btn-row">
         <a class="btn" href={llmHref} download="llm.txt">Download llm.txt</a>
@@ -207,13 +228,13 @@ const llmHref = `${base}llm.txt`;
     <section class="glossary-group" id="help" aria-labelledby="help-title">
       <h2 id="help-title">Help &amp; closing</h2>
       <p>
-        <strong>Help — how to reach me.</strong> Email
+        Email
         <a href="mailto:shoaib@decision-labs.com">shoaib@decision-labs.com</a>
         if something from class is stuck, or if you want a quick pointer afterward.
       </p>
       <p>
-        <strong>Group photo.</strong> Friendly reminder: we take a group photo on the last day of
-        the course. Bring yourself; no extra kit needed.
+        Friendly reminder: we take a group photo on the last day of the course. Bring yourself; no
+        extra kit needed.
       </p>
     </section>
 
