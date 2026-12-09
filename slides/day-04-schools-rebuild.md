@@ -49,7 +49,7 @@ Use **QND95 (EPSG:2932)** for distance work. Planar metres match course copy.
 6. **LQ:** Spatial Join schools → population zones; Calculate Field with denominators 76/977009, 65/977009, 141/977009.
 7. **Access:** Feature To Point (Inside) on `Doha_Residential_Landuse` → Near to 141 schools (Planar) → Spatial Join to zones with **Mean** `NEAR_DIST`.
 8. Extra Near: schools→residential (400 m); schools→petrol (75 m; published result **0 of 141**).
-9. Symbolize mean `NEAR_DIST`; Definition Query `Res_Share > 0.30` (residential `RULEID` 1–2 area / sum of selected land-use class areas in the zone — not zone polygon area; empty LU gaps excluded). Rebuild (classify → Intersect / Pairwise Intersect → Summary Statistics by ZONE_NO × LU_Class → pivot or two summaries → Res_Share) or join shipped `zone-residential-share.csv` as check/shortcut. Skip Tabulate Intersection (Advanced only). Pack check: 33 keep / 24 drop. Three policy bullets. Optionally compare to `doha-zones-school-access.shp`.
+9. Symbolize mean `NEAR_DIST`; Definition Query `Res_Share > 0.30` (residential `RULEID` 1–2 area / sum of selected land-use class areas in the zone — not zone polygon area; empty LU gaps excluded). Rebuild (classify → Intersect / Pairwise Intersect → Select Residential → Summary Statistics by ZONE_NO → `Res_Area`; Select Other → Summary → `Other_Area`; join both; null-safe `Res_Share`) or join shipped `zone-residential-share.csv` as check/shortcut. Basic/Standard only — skip Pivot Table (licence-locked) and Tabulate Intersection (Advanced only). Pack check: 33 keep / 24 drop. Three policy bullets. Optionally compare to `doha-zones-school-access.shp`.
 
 ### RULEID trap
 

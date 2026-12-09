@@ -35,11 +35,11 @@ const day4LabFlow = `flowchart TB
   SJ --> Page["Lab F: map · Res_Share filter · bullets"]
   SJ -.-> Check["Optional check: doha-zones-school-access"]`;
 const day4Ex9ResShareFlow = `flowchart TB
-  A["Select land-use classes: RULEID 1 or 2 = Residential; else Other"]
-  B["Intersect classified land use with doha-zones"]
-  C["Summary Statistics: SUM Shape_Area by ZONE_NO and LU_Class"]
-  D["Pivot or two summaries → Res_Area and Other_Area"]
-  E["Res_Share = Res_Area / (Res_Area + Other_Area)"]
+  A["Classify: RULEID 1 or 2 = Residential; else Other"]
+  B["Intersect with doha-zones"]
+  C["Select Residential → Summary Statistics → Res_Area by ZONE_NO"]
+  D["Select Other → Summary Statistics → Other_Area by ZONE_NO"]
+  E["Join both tables; Res_Share = Res_Area / (Res_Area + Other_Area)"]
   F["Keep zone if Res_Share greater than 0.30"]
   G["Definition Query on access map"]
   A --> B --> C --> D --> E --> F --> G`;
@@ -832,7 +832,7 @@ const day4Ex9ResShareFlow = `flowchart TB
 
         <MermaidDiagram
           diagram={day4Ex9ResShareFlow}
-          caption="Classify land use, Intersect with zones, Summary Statistics by ZONE_NO × LU_Class, Res_Share = Res_Area / (Res_Area + Other_Area), keep above 30%."
+          caption="Classify land use, Intersect with zones, two Summary Statistics runs (Residential / Other) by ZONE_NO, join, Res_Share, keep above 30%."
         />
 
         <p>
@@ -847,14 +847,17 @@ const day4Ex9ResShareFlow = `flowchart TB
         </p>
         <p class="meta">
           Licence note: this rebuild uses <strong>Intersect</strong> (or Pairwise Intersect) and
-          <strong>Summary Statistics</strong> — Basic/Standard. Skip
-          <strong>Tabulate Intersection</strong> (Advanced only).
+          <strong>Summary Statistics</strong> only — Basic/Standard. Do
+          <strong>not</strong> use <strong>Pivot Table</strong> (licence-locked on many classroom
+          installs) or <strong>Tabulate Intersection</strong> (Advanced only).
         </p>
 
         <p>
-          <strong>Class path A (rebuild).</strong> Run Intersect + Summary Statistics on
-          <code>Doha_Landuse</code> and <code>doha-zones</code> (or your access layer). Write
-          outputs to the project geodatabase. Use the shipped CSV (path B) to check your numbers.
+          <strong>Class path A (rebuild).</strong> Intersect classified land use with zones, then
+          run <strong>Summary Statistics twice</strong> (Residential selection →
+          <code>Res_Area</code>; Other selection → <code>Other_Area</code>). Join both tables to
+          the access layer and calculate <code>Res_Share</code>. Write outputs to the project
+          geodatabase. Use the shipped CSV (path B) to check your numbers or as a time-saver.
         </p>
 
         <p>Step 1 — classify land use into two buckets before any zone join:</p>
@@ -916,56 +919,86 @@ const day4Ex9ResShareFlow = `flowchart TB
           </ExerciseStep>
         </ol>
 
-        <p>Step 3 — sum area by zone and class:</p>
+        <p>Step 3 — sum residential area by zone (first of two Summary Statistics runs):</p>
         <p>
-          Where to run this: Analysis → Tools → search <strong>Summary Statistics</strong>.
-          Case fields group the rows; the statistics field is the area to sum.
+          Where to run this: open the <code>Zone_LU_Intersect</code> attribute table →
+          <strong>Select By Attributes</strong> →
+          <code>LU_Class = 'Residential'</code>. Then Analysis → Tools → search
+          <strong>Summary Statistics</strong>. Case field groups by zone; the statistics field is
+          the area to sum. Only selected rows are summarized.
         </p>
         <table class="tool-params">
           <thead>
             <tr><th>Param</th><th>Value</th></tr>
           </thead>
           <tbody>
+            <tr><td>Selection</td><td><code>LU_Class = 'Residential'</code> on <code>Zone_LU_Intersect</code></td></tr>
             <tr><td>Tool</td><td><strong>Summary Statistics</strong></td></tr>
-            <tr><td>Input Table</td><td><code>Zone_LU_Intersect</code></td></tr>
+            <tr><td>Input Table</td><td><code>Zone_LU_Intersect</code> (with Residential selection active)</td></tr>
             <tr><td>Statistics Field</td><td><code>Shape_Area</code> → Statistic Type <strong>Sum</strong></td></tr>
-            <tr><td>Case Field</td><td><code>ZONE_NO</code>, <code>LU_Class</code></td></tr>
-            <tr><td>Output Table</td><td><code>Zone_LU_By_Class</code></td></tr>
+            <tr><td>Case Field</td><td><code>ZONE_NO</code></td></tr>
+            <tr><td>Output Table</td><td><code>Res_Area</code></td></tr>
+            <tr><td>Rename field</td><td>In the <code>Res_Area</code> table, rename <code>SUM_Shape_Area</code> → <code>Res_Area</code> (right-click field heading → Fields view, or Alter Field)</td></tr>
           </tbody>
         </table>
         <ol class="exercise-checklist" start={3}>
           <ExerciseStep id="d4-ex9-3">
-            Run Summary Statistics. You should get one row per <code>ZONE_NO</code> ×
-            <code>LU_Class</code> with <code>SUM_Shape_Area</code> (name may vary slightly).
-            Optional alternative: <strong>Dissolve</strong> on <code>ZONE_NO</code> +
-            <code>LU_Class</code> with Statistics Field <code>Shape_Area</code> Sum — same totals.
+            Select <code>LU_Class = 'Residential'</code> on <code>Zone_LU_Intersect</code>. Run
+            Summary Statistics with Case Field <code>ZONE_NO</code> only. Output
+            <code>Res_Area</code>. Rename <code>SUM_Shape_Area</code> to <code>Res_Area</code>.
+            Confirm one row per zone that has residential land use.
           </ExerciseStep>
         </ol>
 
-        <p>Step 4 — get <code>Res_Area</code> and <code>Other_Area</code> per zone, then calculate share:</p>
+        <p>Step 4 — sum other land-use area by zone (second Summary Statistics run):</p>
         <p>
-          Where to run this: Analysis → Tools → search <strong>Pivot Table</strong>, or run
-          Summary Statistics twice with a selection / definition query on <code>LU_Class</code>.
-          Then Add Join and Calculate Field on the access layer.
+          Where to run this: same attribute table → <strong>Clear</strong> the selection →
+          <strong>Select By Attributes</strong> → <code>LU_Class = 'Other'</code> →
+          <strong>Summary Statistics</strong> again (same tool search as Step 3).
         </p>
         <table class="tool-params">
           <thead>
             <tr><th>Param</th><th>Value</th></tr>
           </thead>
           <tbody>
-            <tr><td>Tool (option A)</td><td><strong>Pivot Table</strong></td></tr>
-            <tr><td>Input Table</td><td><code>Zone_LU_By_Class</code></td></tr>
-            <tr><td>Input Field</td><td><code>ZONE_NO</code></td></tr>
-            <tr><td>Pivot Field</td><td><code>LU_Class</code></td></tr>
-            <tr><td>Value Field</td><td><code>SUM_Shape_Area</code></td></tr>
-            <tr><td>Output Table</td><td><code>Zone_LU_Pivot</code> (columns Residential → rename <code>Res_Area</code>; Other → <code>Other_Area</code>)</td></tr>
-            <tr><td>Tool (option B)</td><td>Two <strong>Summary Statistics</strong> runs: select <code>LU_Class = 'Residential'</code> → SUM by <code>ZONE_NO</code>; same for Other; join both tables</td></tr>
-            <tr><td>Join</td><td><code>Zone_LU_Pivot</code> → <code>Doha_Zones_School_Access</code> on <code>ZONE_NO</code></td></tr>
+            <tr><td>Selection</td><td>Clear, then <code>LU_Class = 'Other'</code> on <code>Zone_LU_Intersect</code></td></tr>
+            <tr><td>Tool</td><td><strong>Summary Statistics</strong></td></tr>
+            <tr><td>Input Table</td><td><code>Zone_LU_Intersect</code> (with Other selection active)</td></tr>
+            <tr><td>Statistics Field</td><td><code>Shape_Area</code> → Statistic Type <strong>Sum</strong></td></tr>
+            <tr><td>Case Field</td><td><code>ZONE_NO</code></td></tr>
+            <tr><td>Output Table</td><td><code>Other_Area</code></td></tr>
+            <tr><td>Rename field</td><td>In the <code>Other_Area</code> table, rename <code>SUM_Shape_Area</code> → <code>Other_Area</code></td></tr>
+          </tbody>
+        </table>
+        <ol class="exercise-checklist" start={4}>
+          <ExerciseStep id="d4-ex9-4">
+            Clear the Residential selection. Select <code>LU_Class = 'Other'</code>. Run Summary
+            Statistics again → output <code>Other_Area</code>. Rename
+            <code>SUM_Shape_Area</code> to <code>Other_Area</code>. You now have two tables, both
+            keyed by <code>ZONE_NO</code>. Do not use Pivot Table.
+          </ExerciseStep>
+        </ol>
+
+        <p>Step 5 — join both area tables and calculate share:</p>
+        <p>
+          Where to run this: right-click <code>Doha_Zones_School_Access</code> → Joins and Relates
+          → <strong>Add Join</strong> (twice), then open the attribute table →
+          <strong>Add</strong> field / <strong>Calculate Field</strong> (Python 3). Or Analysis →
+          Tools → search <strong>Add Join</strong> / <strong>Calculate Field</strong>.
+        </p>
+        <table class="tool-params">
+          <thead>
+            <tr><th>Param</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Join 1</td><td><code>Res_Area</code> → <code>Doha_Zones_School_Access</code> on <code>ZONE_NO</code></td></tr>
+            <tr><td>Join 2</td><td><code>Other_Area</code> → <code>Doha_Zones_School_Access</code> on <code>ZONE_NO</code></td></tr>
             <tr><td>Add Field</td><td><code>Res_Share</code> (Double)</td></tr>
             <tr>
               <td>Calculate Field (Python)</td>
               <td><code>(!Res_Area! or 0) / ((!Res_Area! or 0) + (!Other_Area! or 0)) if ((!Res_Area! or 0) + (!Other_Area! or 0)) &gt; 0 else 0</code></td>
             </tr>
+            <tr><td>Null handling</td><td>A zone missing from one summary table has a null after join — the <code>or 0</code> terms treat null as 0</td></tr>
             <tr><td>Denominator</td><td>Sum of selected class areas (<code>Res_Area + Other_Area</code>), not zone <code>Shape_Area</code></td></tr>
             <tr><td>Optional Add Field</td><td><code>Res_Class</code> (Text)</td></tr>
             <tr>
@@ -974,13 +1007,12 @@ const day4Ex9ResShareFlow = `flowchart TB
             </tr>
           </tbody>
         </table>
-        <ol class="exercise-checklist" start={4}>
-          <ExerciseStep id="d4-ex9-4">
-            Pivot (or two summaries) so each <code>ZONE_NO</code> has <code>Res_Area</code> and
-            <code>Other_Area</code>. Null residential area means 0 for the share math. Join to
+        <ol class="exercise-checklist" start={5}>
+          <ExerciseStep id="d4-ex9-5">
+            Join <code>Res_Area</code> and <code>Other_Area</code> to
             <code>Doha_Zones_School_Access</code> on <code>ZONE_NO</code>. Calculate
-            <code>Res_Share = Res_Area / (Res_Area + Other_Area)</code>. Do not use zone polygon
-            area. Optionally calculate <code>Res_Class</code>. Check a few zones against the
+            <code>Res_Share</code> with the null-safe expression above. Do not use zone polygon
+            area. Optionally calculate <code>Res_Class</code>. Spot-check a few zones against the
             shipped CSV (path B).
           </ExerciseStep>
         </ol>
@@ -999,15 +1031,16 @@ const day4Ex9ResShareFlow = `flowchart TB
             <tr><td>Fields transferred</td><td><code>Res_Share</code>, <code>Res_Class</code> (and area fields if useful)</td></tr>
           </tbody>
         </table>
-        <ol class="exercise-checklist" start={5}>
-          <ExerciseStep id="d4-ex9-5">
+        <ol class="exercise-checklist" start={6}>
+          <ExerciseStep id="d4-ex9-6">
             Add Data → <code>Data\zones\zone-residential-share.csv</code>. Join to
-            <code>Doha_Zones_School_Access</code> on <code>ZONE_NO</code>. Confirm Zone 57 has a
-            near-zero <code>Res_Share</code> and Zone 50 is above 0.30. Pack check: 33 keep, 24 drop.
+            <code>Doha_Zones_School_Access</code> on <code>ZONE_NO</code> (skip path A joins if
+            you only use the CSV). Confirm Zone 57 has a near-zero <code>Res_Share</code> and Zone
+            50 is above 0.30. Pack check: 33 keep, 24 drop.
           </ExerciseStep>
         </ol>
 
-        <p>Step 5 — keep only residential-class zones on the access map:</p>
+        <p>Step 6 — keep only residential-class zones on the access map:</p>
         <table class="tool-params">
           <thead>
             <tr><th>Param</th><th>Value</th></tr>
@@ -1021,17 +1054,17 @@ const day4Ex9ResShareFlow = `flowchart TB
           Copyable expression: <code>Res_Share &gt; 0.30</code>
           (or <code>Res_Class = &apos;Residential&apos;</code> if you calculated that field).
         </p>
-        <ol class="exercise-checklist" start={6}>
-          <ExerciseStep id="d4-ex9-6">
+        <ol class="exercise-checklist" start={7}>
+          <ExerciseStep id="d4-ex9-7">
             Right-click <code>Doha_Zones_School_Access</code> → Properties → Definition Query → New
             definition query. Paste <code>Res_Share &gt; 0.30</code>. Apply.
           </ExerciseStep>
-          <ExerciseStep id="d4-ex9-7">
+          <ExerciseStep id="d4-ex9-8">
             Confirm Zone 57 and Zone 58 are off the map. Zone 50 remains. A zone with one tiny
             residential polygon and mostly Other land use should not survive this filter even when
             <code>Join_Count &gt; 0</code>.
           </ExerciseStep>
-          <ExerciseStep id="d4-ex9-8">Save the project.</ExerciseStep>
+          <ExerciseStep id="d4-ex9-9">Save the project.</ExerciseStep>
         </ol>
       </ExerciseSection>
 
@@ -1063,7 +1096,7 @@ const day4Ex9ResShareFlow = `flowchart TB
       <li>You have ANN notes (and Ripley’s K tables); Kernel Density rasters if Spatial Analyst is on.</li>
       <li>You have zone LQ fields for private, public, and all schools, and a Graduated Colors map of <code>All_LQ</code>.</li>
       <li>You built <code>Doha_Zones_School_Access</code> with mean <code>NEAR_DIST</code>.</li>
-      <li>You built or joined <code>Res_Share</code> (Intersect + Summary Statistics, or the shipped CSV), then applied <code>Res_Share &gt; 0.30</code> so zones that are not mostly residential land use (for example Zone 57 and Zone 58) are off the access map.</li>
+      <li>You built or joined <code>Res_Share</code> (Intersect + two Summary Statistics runs, or the shipped CSV), then applied <code>Res_Share &gt; 0.30</code> so zones that are not mostly residential land use (for example Zone 57 and Zone 58) are off the access map.</li>
       <li>You have read Zone 50 (kept), Zone 57 (near-zero residential share — excluded), and Zone 58 (excluded).</li>
       <li>You have three short policy bullets.</li>
     </ul>
