@@ -1,12 +1,17 @@
 import type { Slide } from './day1-slides';
 import { courseUrl, shortCourseUrl, teachingAssistantName } from './site';
 
+/**
+ * Day 4 participant deck — scene-setting arc (aligned with slides/day-04.md).
+ * Opening: policy question → pieces → workflow → what’s the point per stage,
+ * then lean concept beats and lab cues. Click-paths stay on the Exercise page.
+ */
 export const day4Slides: Slide[] = [
   {
     id: 'title',
-    title: 'How close are Doha neighbourhoods to schools',
+    title: 'How close are Doha neighbourhoods to schools?',
     body: [
-      'Day 4: nearest-school distance, zone averages, and one readable access map.',
+      'Nearest-school distance, zone averages, and one readable access map.',
       'HBKU College of Public Policy · Decision Labs',
     ],
     image: {
@@ -17,6 +22,9 @@ export const day4Slides: Slide[] = [
     notes: [
       'Today the unit shifts from all of Qatar to Doha Municipality.',
       'The question is how residential areas sit relative to the nearest mapped school.',
+      'Keep click-paths on the Exercise page. Teach the measure before each lab block.',
+      'Students build zone access. The precomputed access shapefile is a check, not the only path.',
+      'Kernel Density needs Spatial Analyst. Flag machines that lack it.',
     ],
   },
   {
@@ -30,27 +38,10 @@ export const day4Slides: Slide[] = [
     image: {
       src: 'slides/day-01/course-site-qr.png',
       alt: 'QR code for the course site',
-      caption: 'Keep the course site open for slides, exercise, and data. Glossary, Takeaways, and Readings are in the top nav.',
+      caption: 'Keep the course site open for slides, exercise, and data.',
     },
     notes: [
       'Use this as the quick reset before the day starts.',
-    ],
-  },
-  {
-    id: 'day-flow',
-    title: 'Today’s flow',
-    emphasis: 'title',
-    body: [
-      '1. Concepts: ANN, Kernel Density, Ripley’s K, LQ, Near, Res_Share',
-      '2. Lab A–C: add layers; clustering tools; zone LQ',
-      '3. Lab D–E: residential Near and zone mean access',
-      '4. Lab F: symbolize access, Res_Share > 0.30, three bullets',
-    ],
-    notes: [
-      'Keep the click-paths on the Exercise page.',
-      'Teach the measure before each lab block. Do not demo every click in the slides.',
-      'Students build zone access. The precomputed access shapefile is a check, not the only path.',
-      'Kernel Density needs Spatial Analyst. Flag machines that lack it.',
     ],
   },
   {
@@ -59,99 +50,63 @@ export const day4Slides: Slide[] = [
     body: [
       'Which Doha zones have longer straight-line distance to the nearest mapped school?',
       'A high mean NEAR_DIST on few residential points is a thinner sample than the same mean on many.',
-      'Does Join_Count change how we read the map?',
+      'Join_Count is the sample behind each zone mean.',
     ],
     notes: [
       'Keep the day about interpretation, not only the NEAR_DIST field name.',
-      'Join_Count is the sample size behind each zone mean.',
+      'Students will rebuild zone access, then decide which zones belong on the map.',
     ],
   },
   {
-    id: 'schools',
-    title: '65 public schools and 76 private schools',
+    id: 'what-we-have',
+    title: 'What we have',
     body: [
-      '141 schools in Doha Municipality. Red is public. Blue is private.',
+      '141 schools — 65 public (red), 76 private (blue).',
+      '57 zones — Doha Municipality, QND95, metres.',
+      '35,221 residential points — land-use proxies, not households.',
+      'Straight-line Near distance; 400 m is a case threshold, not a national standard.',
     ],
     image: {
       src: 'slides/day-04/public-private-schools-doha.jpg',
       alt: 'Public and private schools in Doha Municipality',
-      caption: 'The left-hand map in the source deck: red public, blue private.',
+      caption: 'Red public, blue private, Doha zones.',
     },
     notes: [
-      'The red points are Doha_Public_Schools. The blue points are Doha_Private_Schools.',
-      'The outlines are Doha zones.',
       'School points are Qatar GISnet POIs, from the GIS Center, Ministry of Municipality.',
-      'The legend on this export reads Public Schools, Private Schools, and Doha_Zones.',
-    ],
-  },
-  {
-    id: 'zones',
-    title: '57 zones',
-    body: [
-      'Doha Municipality.',
-      'Qatar National Grid (QND95). Distance is in metres.',
-    ],
-    notes: [
-      'The study area is Doha Municipality, 57 zones.',
-      'QND95 is the coordinate system on this project. A distance measured on it is in metres.',
-      'The zone layer in the project is Doha_Zones. The coloured distance layer is Doha_Zones_School_Access.',
-    ],
-  },
-  {
-    id: 'residential-points',
-    title: '35,221 residential points',
-    body: [
-      'Each point comes from a residential land-use polygon, through Feature To Point.',
-      'The points approximate residential locations. They are not households.',
-    ],
-    notes: [
-      'The layer is Doha_Residential_Points.',
       'Residential land use is from the Ministry of Municipality.',
-      'A point stands in for a polygon. It is not a household.',
-    ],
-  },
-  {
-    id: 'distance-rule',
-    title: 'Straight line, in metres',
-    body: [
-      'The Near tool measured planar distance on QND95.',
-      '400 m is an analytical threshold in this case.',
-    ],
-    notes: [
-      'The distance is a straight line from each residential point to the nearest of the 141 schools.',
+      'A point stands in for a residential polygon after Feature To Point.',
       'Road distance and walking distance are separate measures.',
-      'The case deck does not present 400 m as a national standard.',
     ],
   },
   {
-    id: 'layers',
-    title: "Today's layers",
+    id: 'workflow',
+    title: 'Today’s workflow',
     body: [
-      'Schools: public, private, and combined 141',
-      'Zones, municipality, study area; population 2019 by zone',
-      'Land use GDB: residential polygons (and source land use)',
-      'Petrol stations (42)',
-      'Check layer: `doha-zones-school-access` (compare after you build)',
+      'Pattern tools first. Then relative supply. Then distance from homes. Then a keep rule for the map.',
     ],
+    pre: `ANN → Kernel Density → Ripley’s K → LQ → Near → Res_Share exclude`,
     notes: [
-      'The start pack opens with a blank project. Outputs go in the project geodatabase.',
-      'RULEID in the pack is integer: residential after clip is RULEID IN (1, 2).',
-      'Precomputed zone access remains for QA, not as the only student path.',
-    ],
-  },
-  {
-    id: 'measures-today',
-    title: 'Three jobs today',
-    body: [
-      'School pattern: do schools bunch or scatter?',
-      'Relative supply: which zones have more schools per person than the city average?',
-      'Access: how far are residential locations from the nearest school?',
-    ],
-    notes: [
-      'ANN, Kernel Density, and Ripley’s K speak to pattern.',
-      'LQ speaks to relative supply against population.',
-      'Near and zone mean NEAR_DIST speak to access from homes.',
+      'This is the lab chain. Do not invent a shorter path.',
+      'ANN, Kernel Density, and Ripley’s K speak to school pattern.',
+      'LQ speaks to schools per person versus the Doha-wide average used here.',
+      'Near and zone mean NEAR_DIST speak to access from residential points.',
       'Res_Share decides which zones belong on the access map.',
+    ],
+  },
+  {
+    id: 'whats-the-point',
+    title: 'What’s the point of each stage',
+    body: [
+      'Pattern (ANN → Kernel Density → Ripley’s K): do schools bunch or leave gaps? One number, then a map, then many distances.',
+      'Supply (Location Quotient): schools per person vs the city average — counts alone mislead.',
+      'Access (Near → zone mean → Res_Share): how far from homes? Which zones earn a place on the map?',
+    ],
+    notes: [
+      'Pattern asks where supply sits relative to itself.',
+      'LQ asks whether that supply is high or low relative to people in the zone.',
+      'Near asks how far residential locations sit from the nearest school.',
+      'A high-LQ zone can still sit far from residential pockets — Near answers that later.',
+      'Res_Share is a keep rule, not a classic spatial statistic.',
     ],
   },
   {
@@ -159,11 +114,13 @@ export const day4Slides: Slide[] = [
     title: 'Lab A — your turn',
     emphasis: 'title',
     body: [
-      'Open the Day 4 Exercise page.',
-      'Add schools, zones, population, residential land use, and petrol from the pack.',
+      'Open the Day 4 Exercise page. Add schools, zones, population, residential land use, and petrol from the pack.',
       'Confirm counts: 65 / 76 / 141 schools; 57 zones; 42 petrol.',
     ],
     notes: [
+      'Start pack opens with a blank project. Outputs go in the project geodatabase.',
+      'RULEID in the pack is integer: residential after clip is RULEID IN (1, 2).',
+      'Precomputed doha-zones-school-access is for QA after you build.',
       'Walk the room on Add Data paths. Do not start from a finished .aprx.',
     ],
   },
@@ -183,11 +140,11 @@ export const day4Slides: Slide[] = [
   },
   {
     id: 'ann-read',
-    title: 'ANN: what to look for',
+    title: 'Ratio under 1 → clustered',
     body: [
+      'Public run: about 0.71.',
       'Nearest Neighbor Ratio under 1 → closer together than random → clustered.',
       'Ratio near 1 → hard to tell from random. Ratio over 1 → more spaced out.',
-      'Public schools in the class run: ratio about 0.71; pattern labelled Clustered.',
     ],
     image: {
       src: 'slides/day-04/doha-public-schools-ann.png',
@@ -211,7 +168,8 @@ export const day4Slides: Slide[] = [
     notes: [
       'Needs Spatial Analyst. If a machine lacks it, skip and continue.',
       'Run public, private, and combined so students can see different hotspots.',
-      'Stress: density of schools ≠ access from residential land.',
+      'Stress: density of schools is not the same as access from residential land.',
+      'ANN gave one summary. Kernel Density shows where.',
     ],
   },
   {
@@ -220,7 +178,7 @@ export const day4Slides: Slide[] = [
     body: [
       'Asks whether clustering (or dispersion) holds across many distances, not one nearest-neighbour scale.',
       'Look for: Observed K above the confidence envelope → clustered at that distance.',
-      'Policy use: report at which distances the pattern is clustered vs random — more informative than a single yes/no.',
+      'Policy use: report at which distances the pattern is clustered vs random.',
     ],
     image: {
       src: 'slides/day-04/doha-public-schools-ripley-k.png',
@@ -231,20 +189,6 @@ export const day4Slides: Slide[] = [
       'Use the dissolved doha-study-area as the study-area feature class.',
       'ANN is one summary. Ripley’s K is a curve over distance.',
       'Students skim the chart; they do not need to recite the formula.',
-    ],
-  },
-  {
-    id: 'location-quotient',
-    title: 'Location Quotient',
-    body: [
-      'Compares schools per person in a zone to the Doha-wide average used here.',
-      'LQ > 1: relatively more schools per people than that average.',
-      'LQ < 1: relatively fewer. Raw counts mislead when populations differ.',
-    ],
-    notes: [
-      'Denominators use pack totals only: 76, 65, and 141 schools over 977,009 population.',
-      'LQ is relative supply, not travel distance.',
-      'A high-LQ zone can still sit far from residential pockets — Near answers that later.',
     ],
   },
   {
@@ -263,15 +207,29 @@ export const day4Slides: Slide[] = [
     ],
   },
   {
-    id: 'near-what',
-    title: 'Near and NEAR_DIST',
+    id: 'location-quotient',
+    title: 'Location Quotient',
     body: [
-      'Near writes the straight-line distance from each residential point to the nearest school.',
-      'Units are metres on QND95. Road distance and walking time are separate.',
-      '400 m is an analytical threshold in this case, not a national standard.',
+      'Compares schools per person in a zone to the Doha-wide average used here.',
+      'LQ > 1: relatively more schools per people than that average.',
+      'LQ < 1: relatively fewer. Raw counts mislead when populations differ.',
     ],
     notes: [
-      'Feature To Point first: one point per residential polygon, not a household.',
+      'Denominators use pack totals only: 76, 65, and 141 schools over 977,009 population.',
+      'LQ is relative supply, not travel distance.',
+      'A high-LQ zone can still sit far from residential pockets — Near answers that next.',
+    ],
+  },
+  {
+    id: 'near-what',
+    title: 'Near writes NEAR_DIST',
+    body: [
+      'Feature To Point first: one point per residential polygon.',
+      'Near writes the straight-line distance from each residential point to the nearest of the 141 schools.',
+      'Units are metres on QND95. Road distance and walking time are separate.',
+    ],
+    notes: [
+      '400 m is an analytical threshold in this case, not a national standard.',
       'NEAR_DIST on the points is the access measure you average by zone next.',
     ],
   },
@@ -291,6 +249,7 @@ export const day4Slides: Slide[] = [
     notes: [
       'This is the access map students rebuild in Lab D.',
       'Flag Zone 57 (Join_Count 1) vs Zone 50 (Join_Count 3,320) before the Res_Share filter.',
+      'Read ZONE_NO in the table before you name a dark polygon.',
     ],
   },
   {
@@ -311,83 +270,41 @@ export const day4Slides: Slide[] = [
     id: 'read-your-table',
     title: 'Read the numbers from your table',
     body: [
-      'After Near, open the residential points table. Mean, min, median, and max of `NEAR_DIST` are yours to compute.',
-      'Select `NEAR_DIST <= 400` and report the share within vs beyond. 400 m is a discussion threshold, not a national standard.',
+      'After Near, open the residential points table. Mean, min, median, and max of NEAR_DIST are yours to compute.',
+      'Select NEAR_DIST <= 400 and report the share within vs beyond.',
+      'Do not invent a city mean on the slide.',
     ],
     notes: [
-      'Do not put published case means or 400 m shares on the slide.',
+      '400 m is a discussion threshold, not a national standard.',
       'Students quote what their attribute table and selection count show.',
     ],
   },
   {
-    id: 'zone-map',
-    title: 'Mean distance by zone',
+    id: 'interpretation-traps',
+    title: 'Two averages · Join_Count · Zone 58',
     body: [
-      '`Doha_Zones_School_Access`, field `NEAR_DIST`.',
-      'Darker zones sit farther, on average, from the nearest mapped school.',
-    ],
-    image: {
-      src: 'slides/day-04/mean-nearest-school-distance-doha.jpg',
-      alt: 'Mean nearest-school distance by zone in Doha Municipality',
-      caption: 'Zone-level mean nearest-school distance in metres.',
-    },
-    notes: [
-      'The legend title on the export is "Mean distance to nearest school (m)".',
-      'Read ZONE_NO in the table before you name a dark polygon.',
-      'The small type at the bottom of the JPEG is the basemap credit. The data source is separate.',
-    ],
-  },
-  {
-    id: 'zone-stats',
-    title: 'Two different averages',
-    body: [
-      'Point mean: average `NEAR_DIST` across all residential points.',
-      'Mean of zone means: each zone enters once, whatever its Join_Count.',
-      'Those answer different questions. Do not swap them.',
+      'Point mean averages every residential point. Mean of zone means lets each zone enter once.',
+      'Spot-check Zones 50, 57, and 58. Read NEAR_DIST and Join_Count before you interpret a dark polygon.',
+      'Zone 58: null, not zero — no residential points to measure.',
     ],
     notes: [
+      'Those two averages answer different questions. Do not swap them.',
       'Colouring zones uses mean per zone, not the national point mean.',
-      'Ask students to find min and max zone means in their own access table.',
-    ],
-  },
-  {
-    id: 'zone-50',
-    title: 'Join_Count changes the story',
-    body: [
-      'Spot-check Zone 50, 57, and 58 in your access table.',
-      'Read `NEAR_DIST` and `Join_Count` before you interpret a dark polygon.',
       'A mean from 1 point is a weak comparison with a mean from thousands.',
-    ],
-    notes: [
-      'Students find the values in their Spatial Join output.',
-      'Zone 57 is typically a thin sample; Zone 58 has no residential points (null, not zero).',
-      'Quote a zone only after you have seen ZONE_NO and NEAR_DIST in the table.',
-    ],
-  },
-  {
-    id: 'zone-58',
-    title: 'Zone 58',
-    body: [
-      'No residential points.',
-      '`NEAR_DIST` is null, not zero.',
-    ],
-    notes: [
-      'Null is empty. There is no residential point in Zone 58 to measure.',
       'Zero metres would mean a point at a school. That is a different result.',
     ],
   },
   {
     id: 'other-measures',
-    title: 'Other measures',
+    title: 'What this measure is not',
     body: [
-      'Road distance and walking distance',
-      'School capacity and seats',
-      'Households',
+      'Road distance or walking distance.',
+      'School capacity or seats.',
+      'Households — the 35,221 points approximate residential land use.',
     ],
     notes: [
       'The distance in this case is the straight line to the nearest of 141 schools.',
-      'School capacity and seats are not in the table.',
-      'The 35,221 points approximate residential land use. They are not households.',
+      'Say the limits out loud before the keep-rule slide.',
     ],
   },
   {
@@ -407,28 +324,27 @@ export const day4Slides: Slide[] = [
     ],
   },
   {
-    id: 'lab-b',
+    id: 'lab-f',
     title: 'Lab F — your turn',
     emphasis: 'title',
     body: [
-      'Symbolize mean `NEAR_DIST` on the zone-access layer you built.',
-      'Definition Query: `Res_Share > 0.30`.',
+      'Symbolize mean NEAR_DIST on the zone-access layer you built.',
+      'Definition Query: Res_Share > 0.30.',
       'Write three bullets: pattern, limit, and why the share filter (and thin samples) matter.',
     ],
     notes: [
       'Close by reminding them that a tiny residential pocket must not keep an otherwise non-residential zone on the access map.',
+      'Deliverable is one map and three bullets.',
     ],
   },
   {
     id: 'schools-and-distance',
-    title: 'Schools and mean distance',
+    title: 'Schools · mean distance',
     body: [
-      'Which map shows the schools, and which shows mean nearest-school distance?',
-      'Left: schools. Right: mean nearest-school distance by zone.',
+      'Which map is which?',
+      'Left: schools (red public, blue private). Right: mean nearest-school distance by zone.',
     ],
     notes: [
-      'In this pair, the left map is the schools. Red is public, 65. Blue is private, 76.',
-      'The right map is mean nearest-school distance by zone.',
       'Ask which dark zones have large vs tiny Join_Count — they answer from the table.',
     ],
   },
