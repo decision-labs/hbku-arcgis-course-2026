@@ -321,12 +321,11 @@ const day4Ex9ResShareFlow = `flowchart TB
         <WhatsThePoint>
           <p>
             <strong>Ripley’s K</strong> asks whether clustering (or dispersion) holds across many
-            distances, not one nearest-neighbour scale. Schools might look clustered at short ranges
-            and less so farther out, or the reverse.
+            distances. Schools might look clustered at short ranges and less so farther out, or the
+            reverse.
           </p>
           <p>
-            Policy use: report at which distances the pattern is clustered vs random — more
-            informative than a single yes/no.
+            Policy use: report at which distances the pattern is clustered vs random.
           </p>
         </WhatsThePoint>
         <p>Tool: <strong>Multi-Distance Spatial Cluster Analysis (Ripley’s K Function)</strong>.</p>
@@ -643,8 +642,7 @@ const day4Ex9ResShareFlow = `flowchart TB
           <ExerciseStep id="d4-ex6-3">
             Optional check: Select By Attributes on the points,
             <code>NEAR_DIST &lt;= 400</code>. Note the selected count and the share within vs
-            beyond 400 m from your table — 400 m is a discussion threshold, not a national
-            standard.
+            beyond 400 m from your table — 400 m is a discussion threshold for this lab.
           </ExerciseStep>
         </ol>
 
@@ -700,7 +698,7 @@ const day4Ex9ResShareFlow = `flowchart TB
         </WhatsThePoint>
         <p>
           First copy the schools layer with <strong>Export Features</strong> so Near writes into
-          your project geodatabase, not the shapefile in the start pack.
+          your project geodatabase.
         </p>
         <video
           class="ui-video"
@@ -819,10 +817,10 @@ const day4Ex9ResShareFlow = `flowchart TB
             Join_Count filter keeps the zone and skews the school-access map. Keep a zone only when
             residential land-use area is <strong>more than 30%</strong> of the
             <em>selected land-use class areas</em> in that zone. Denominator =
-            Residential area + Other area from the land-use polygons you classified — not the whole
-            zone polygon. Empty space outside land-use polygons is excluded. In this pack,
-            residential means <code>RULEID</code> 1 or 2 only. Other RULEID values are unlabeled —
-            treat them as Other for this filter, not as named industrial or commercial classes.
+            Residential area + Other area from the land-use polygons you classified. Empty space
+            outside land-use polygons is excluded. In this pack, residential means
+            <code>RULEID</code> 1 or 2 only. Other RULEID values are unlabeled — treat them as Other
+            for this filter.
           </p>
         </WhatsThePoint>
 
@@ -1009,7 +1007,7 @@ const day4Ex9ResShareFlow = `flowchart TB
               <td><code>(!Res_Area! or 0) / ((!Res_Area! or 0) + (!Other_Area! or 0)) if ((!Res_Area! or 0) + (!Other_Area! or 0)) &gt; 0 else 0</code></td>
             </tr>
             <tr><td>Null handling</td><td>A zone missing from one summary table has a null after join — the <code>or 0</code> terms treat null as 0</td></tr>
-            <tr><td>Denominator</td><td>Sum of selected class areas (<code>Res_Area + Other_Area</code>), not zone <code>Shape_Area</code></td></tr>
+            <tr><td>Denominator</td><td>Sum of selected class areas (<code>Res_Area + Other_Area</code>)</td></tr>
             <tr><td>Optional Add Field</td><td><code>Res_Class</code> (Text)</td></tr>
             <tr>
               <td>Optional Calculate</td>

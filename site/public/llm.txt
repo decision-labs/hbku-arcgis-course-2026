@@ -6,7 +6,7 @@ Copy this file into an AI chat. Ask it to write a short quiz for policy students
 
 - Hamad Bin Khalifa University (HBKU), College of Public Policy (CPP), Doha.
 - Audience: policy students (MPP / social policy / global health). Mixed GIS experience.
-- Goal of the course: spatial evidence for a policy question, not software training.
+- Goal of the course: spatial evidence for a policy question.
 - Day 4 theme: reading school pattern, relative supply, and access maps for social policy and service planning in Doha.
 - Out of scope for the quiz: button-by-button GIS steps, deep spatial-stats theory, inventing Qatar statistics.
 
@@ -14,16 +14,16 @@ Copy this file into an AI chat. Ask it to write a short quiz for policy students
 
 Keep questions conceptual and interpretive. Ask what question each idea answers, how to read a result, and what a map does or does not support for policy.
 
-1. **Average Nearest Neighbor (ANN)** — One summary for a point set: are features closer together than expected under randomness? A ratio under 1 usually suggests clustering. It does not show where clusters are.
-2. **Kernel Density** — A surface of concentration within a search distance. Hotter cells mean more features nearby. Density of schools is not the same as how far homes are from a school.
+1. **Average Nearest Neighbor (ANN)** — One summary for a point set: are features closer together than expected under randomness? A ratio under 1 usually suggests clustering. Where clusters sit needs a map.
+2. **Kernel Density** — A surface of concentration within a search distance. Hotter cells mean more features nearby. Distance from homes to the nearest school is a later Near step.
 3. **Ripley’s K (multi-distance)** — Clustering vs dispersion across many distances. Observed K above the confidence envelope at a distance suggests clustering at that scale.
-4. **Location Quotient (LQ)** — Relative supply: schools per person in a zone compared with a study-area average. LQ > 1 means relatively more; LQ < 1 means relatively fewer. Raw counts mislead when populations differ. LQ is not travel distance.
-5. **Near / zone mean access** — Straight-line distance from residential stand-in points to the nearest school, then averaged by zone for an access map. Measures proximity as crow-flies metres, not road or walking time, and not school capacity.
+4. **Location Quotient (LQ)** — Relative supply: schools per person in a zone compared with a study-area average. LQ > 1 means relatively more; LQ < 1 means relatively fewer. Raw counts mislead when populations differ.
+5. **Near / zone mean access** — Straight-line (crow-flies) distance from residential stand-in points to the nearest school, in metres on QND95, then averaged by zone for an access map.
 6. **Sample size behind a zone mean (Join_Count idea)** — How many points feed a zone’s mean distance. A mean from one point is fragile; a mean from thousands is more stable. Always ask how large the sample is before trusting a zone ranking.
 7. **Residential-share filter (idea)** — Keep zones on an access map only when residential land is a meaningful share of the land-use mix considered. Stops thin housing pockets from making an otherwise non-residential zone look like a residential-access story.
 8. **Rates vs counts mindset** — Prefer indicators that account for population (or another base) when comparing zones; absolute counts alone can mislead.
 9. **Straight-line distance limits** — Crow-flies distance ignores roads, barriers, mode of travel, and congestion. Useful screening; weak as a final equity claim about lived access.
-10. **Reading maps for policy** — Ask: What was measured? For whom? At what unit? What is missing (capacity, quality, cost, network distance)? Turn a map into cautious memo bullets, not certainty.
+10. **Reading maps for policy** — Ask: What was measured? For whom? At what unit? What is missing (capacity, quality, cost, network distance)? Turn a map into cautious memo bullets.
 
 ## Quiz instructions for the AI
 

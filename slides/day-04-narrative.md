@@ -4,7 +4,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 - **Deckset** and **online deck** (`site/src/data/day4-slides.ts`) share this order: set the scene (question → pieces → workflow → what’s the point), then lean concept beats and lab cues.
 - For ANN, Kernel Density, Ripley’s K, and LQ: **US user story → ranges → Doha image** (no formula dump before the figure).
-- Opening is readable, not PechaKucha. Lab cue slides are pause points for hands-on time.
+- Opening is a readable scene-setting cut. Lab cue slides are pause points for hands-on time.
 - Lines that start with `^` in the Deckset file match the **You say** blocks below. Map clicks stay on the Exercise page.
 
 ---
@@ -13,7 +13,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 **On the slide:** Title. One line on nearest-school distance and an access map. School map on the right.
 
-**You say:** Today the unit shifts from all of Qatar to Doha Municipality. The question is how residential areas sit relative to the nearest mapped school. Keep click-paths on the Exercise page. Teach the measure before each lab block. Do not demo every click here. Students build zone access. The precomputed access shapefile is a check, not the only path. Kernel Density needs Spatial Analyst. Flag machines that lack it.
+**You say:** Today the unit shifts from all of Qatar to Doha Municipality. The question is how residential areas sit relative to the nearest mapped school. Keep click-paths on the Exercise page. Teach the measure before each lab block. Do not demo every click here. Students build zone access. The precomputed access shapefile is a check after you build. Kernel Density needs Spatial Analyst. Flag machines that lack it.
 
 **Visual:** `public-private-schools-doha.jpg` on the right.
 
@@ -33,7 +33,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 **On the slide:** Which Doha zones have longer straight-line distance to the nearest mapped school? Join_Count is the sample behind each zone mean.
 
-**You say:** Keep the day about interpretation, not only the NEAR_DIST field name. Students will rebuild zone access, then decide which zones belong on the map.
+**You say:** Keep the day about interpreting distances and sample size behind each zone mean. Students will rebuild zone access, then decide which zones belong on the map.
 
 **Visual:** Question and sample-size caution. No map.
 
@@ -43,7 +43,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 **On the slide:** 141 schools (65 public / 76 private), 57 zones on QND95, 35,221 residential points, straight-line Near, 400 m as a case threshold. School map on the right.
 
-**You say:** School points are Qatar GISnet POIs, from the GIS Center, Ministry of Municipality. Residential land use is from the Ministry of Municipality. A point stands in for a residential polygon after Feature To Point. Road distance and walking distance are separate measures.
+**You say:** School points are Qatar GISnet POIs, from the GIS Center, Ministry of Municipality. Residential land use is from the Ministry of Municipality. A point stands in for a residential polygon after Feature To Point.
 
 **Visual:** `public-private-schools-doha.jpg`.
 
@@ -63,7 +63,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 **On the slide:** Three-row table — Pattern / Supply / Access — with tools and why each stage comes before the next.
 
-**You say:** Pattern asks where supply sits relative to itself. LQ asks whether that supply is high or low relative to people in the zone. Near asks how far residential locations sit from the nearest school. A high-LQ zone can still sit far from residential pockets — Near answers that later. Res_Share is a keep rule, not a classic spatial statistic.
+**You say:** Pattern asks where supply sits relative to itself. LQ asks whether that supply is high or low relative to people in the zone. Near asks how far residential locations sit from the nearest school. A high-LQ zone can still sit far from residential pockets. Near measures that later. Res_Share is a keep rule for which zones stay on the access map.
 
 **Visual:** Table. This is the “so what” of the workflow before tools deepen.
 
@@ -83,7 +83,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 **On the slide:** A city dispatch lead needs to know whether 911 calls pile up in a few neighbourhoods with above-average load. One summary number before a hotspot map.
 
-**You say:** US user story for ANN. Not a Qatar result; no invented US counts. Bridge: same question for Doha schools — closer together than random would produce? One number summarises the whole point set. It does not show where the clusters sit.
+**You say:** US user story for ANN. Classroom story only; no invented US counts. Bridge: same question for Doha schools — closer together than random would produce? One number summarises the whole point set. Where clusters sit needs a map.
 
 **Visual:** Plain-language US user story. No formula.
 
@@ -111,9 +111,9 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ## Slide 11. Before Kernel Density · crime hotspots
 
-**On the slide:** A police planner needs a map of where above-average reported crime piles up. Hot vs cool cells. Concentration ≠ distance to a station.
+**On the slide:** A police planner needs a map of where above-average reported crime piles up. Hot vs cool cells. The surface shows concentration within the search radius.
 
-**You say:** US user story for Kernel Density. Not a published study claim; no invented US counts. Ties to Day 1’s “nearby places resemble each other” idea without a formula. Bridge: Doha schools at 1,000 m — where do schools pile up?
+**You say:** US user story for Kernel Density. Classroom story only; no invented US counts. Ties to Day 1’s “nearby places resemble each other” idea without a formula. Bridge: Doha schools at 1,000 m — where do schools pile up?
 
 **Visual:** Plain-language US user story.
 
@@ -123,7 +123,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 **On the slide:** Hotter = more nearby within the radius. Cooler = fewer. Schools search radius 1,000 m.
 
-**You say:** Not a single ratio like ANN. Students read the colour surface, not a threshold table. Needs Spatial Analyst. If a machine lacks it, skip and continue.
+**You say:** Students read the colour surface. Hotter means more points nearby within the search radius. Needs Spatial Analyst. If a machine lacks it, skip and continue.
 
 **Visual:** Range / surface meaning only.
 
@@ -131,7 +131,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ## Slide 13. Doha schools · where they pile up
 
-**On the slide:** ANN gave one summary; KD shows where. Density ≠ residential access. School map on the right.
+**On the slide:** ANN gave one summary; KD shows where schools pile up. Distance from homes is the Near step later. School map on the right.
 
 **You say:** Run public, private, and combined so students can see different hotspots. No shipped KD raster in the pack — students build it when Spatial Analyst is available.
 
@@ -141,9 +141,9 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ## Slide 14. Before Ripley’s K · outbreak scale
 
-**On the slide:** A health department needs to know whether above-average outbreak intensity holds only within a few blocks or city-wide. One ANN summary cannot say. A multi-distance curve can.
+**On the slide:** A health department needs to know whether above-average outbreak intensity holds only within a few blocks or city-wide. A curve over many distances answers that scale question.
 
-**You say:** US user story for Ripley’s K. Not a published study claim; no invented case counts. New question is scale: short-range hotspots vs city-wide pattern. Bridge: do Doha schools stay clustered across many distances?
+**You say:** US user story for Ripley’s K. Classroom story only; no invented case counts. New question is scale: short-range hotspots vs city-wide pattern. Bridge: do Doha schools stay clustered across many distances?
 
 **Visual:** Plain-language US user story.
 
@@ -181,7 +181,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ## Slide 18. Before LQ · disease rates by county
 
-**On the slide:** A county health analyst needs to know which counties show above-average disease incidence relative to population share. Count maps can mislead. Relative rate, not travel distance.
+**On the slide:** A county health analyst needs to know which counties show above-average disease incidence relative to population share. Count maps can mislead. The claim is relative rate.
 
 **You say:** US user story for LQ. No invented county figures. Bridge: schools per person in a Doha zone vs the city average used here.
 
@@ -201,9 +201,9 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ## Slide 20. Same idea for Doha schools
 
-**On the slide:** Schools per person vs Doha-wide average. High LQ ≠ Near. School map on the right.
+**On the slide:** Schools per person vs Doha-wide average. LQ measures relative supply. Near measures distance from homes next. School map on the right.
 
-**You say:** No invented zone LQ choropleth on the slide. Students symbolize All_LQ from their join. LQ is relative supply, not travel distance. A high-LQ zone can still sit far from residential pockets — Near answers that next.
+**You say:** No invented zone LQ choropleth on the slide. Students symbolize All_LQ from their join. LQ measures relative supply: schools per person versus the Doha-wide average. A high-LQ zone can still sit far from residential pockets. Near measures that next.
 
 **Visual:** `public-private-schools-doha.jpg` (supply points for Lab C LQ maps).
 
@@ -211,9 +211,9 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ## Slide 21. Near writes NEAR_DIST
 
-**On the slide:** Feature To Point, then Near to 141 schools. Metres on QND95. Road distance separate.
+**On the slide:** Feature To Point, then Near to 141 schools. Straight-line (crow-flies) metres on QND95.
 
-**You say:** 400 m is an analytical threshold in this case, not a national standard. NEAR_DIST on the points is the access measure you average by zone next.
+**You say:** 400 m is an analytical threshold for this case. NEAR_DIST on the points is the access measure you average by zone next.
 
 **Visual:** Concept only. No published means.
 
@@ -243,7 +243,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 **On the slide:** Compute mean / min / median / max from your table. Select NEAR_DIST <= 400 for the within/beyond share. Do not invent a city mean on the slide.
 
-**You say:** 400 m is a discussion threshold, not a national standard. Students quote what their attribute table and selection count show.
+**You say:** 400 m is a discussion threshold for this lab. Students quote what their attribute table and selection count show.
 
 **Visual:** Instruction only.
 
@@ -251,21 +251,21 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ## Slide 25. Two averages · Join_Count · Zone 58
 
-**On the slide:** Point mean vs mean of zone means. Spot-check Zones 50, 57, 58. Zone 58 is null, not zero.
+**On the slide:** Point mean vs mean of zone means. Spot-check Zones 50, 57, 58. Zone 58 is null — no residential points to measure.
 
-**You say:** Those two averages answer different questions. Do not swap them. Colouring zones uses mean per zone, not the national point mean. A mean from 1 point is a weak comparison with a mean from thousands. Zero metres would mean a point at a school. That is a different result.
+**You say:** Those two averages answer different questions. Keep them separate. Colouring zones uses mean per zone, so each zone enters once. A mean from 1 point is a weak comparison with a mean from thousands. Zero metres would mean a point at a school. That is a different result.
 
 **Visual:** Interpretation traps combined.
 
 ---
 
-## Slide 26. What this measure is not
+## Slide 26. What this measure is
 
-**On the slide:** Not roads, seats, or households.
+**On the slide:** Straight-line (crow-flies) distance to the nearest of 141 schools; residential land-use stand-ins; a proximity screen for the zone access map.
 
-**You say:** The distance in this case is the straight line to the nearest of 141 schools. Say the limits out loud before the keep-rule slide.
+**You say:** Say what NEAR_DIST records before the keep-rule slide: crow-flies metres on QND95 from each residential point to the nearest school.
 
-**Visual:** Three limits.
+**Visual:** Three positive claims about the measure.
 
 ---
 
@@ -273,7 +273,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 **On the slide:** Keep rule. Residential land-use area more than 30% of selected land-use class areas. Tiny housing pocket must not keep a non-residential zone.
 
-**You say:** Res_Share equals RULEID 1–2 area over the sum of selected land-use class areas in the zone. The denominator is those class areas only — not the whole zone polygon. Empty space outside land-use polygons is out. Join_Count > 0 is too weak: one residential point still keeps the zone. Pack check: 33 of 57 zones keep at Res_Share > 0.30. Zone 57 drops; Zone 50 stays. Do not invent industrial or commercial RULEID labels — only 1 and 2 are residential here.
+**You say:** Res_Share equals RULEID 1–2 area over the sum of selected land-use class areas in the zone. The denominator is the sum of those selected class areas. Empty space outside land-use polygons stays out. Join_Count > 0 is too weak: one residential point still keeps the zone. Pack check: 33 of 57 zones keep at Res_Share > 0.30. Zone 57 drops; Zone 50 stays. Only RULEID 1 and 2 are residential here.
 
 **Visual:** Keep-rule concept.
 

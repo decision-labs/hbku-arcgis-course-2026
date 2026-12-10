@@ -85,7 +85,7 @@ export const glossaryGroups: GlossaryGroup[] = [
       {
         term: 'Isochrone',
         definition:
-          'An isochrone is a polygon of places reachable within a set travel time on the road network. It describes reach by time rather than by a fixed straight-line distance.',
+          'An isochrone is a polygon of places reachable within a set travel time on the road network. It describes reach by drive time along roads.',
       },
       {
         term: 'Overlay',
@@ -101,17 +101,17 @@ export const glossaryGroups: GlossaryGroup[] = [
       {
         term: 'ANN (Average Nearest Neighbor)',
         definition:
-          'Average Nearest Neighbor summarizes whether a whole set of points tends to cluster or disperse. A ratio under 1 usually points to clustering. The statistic is one global number for that set, so it does not show where clusters sit on the map.',
+          'Average Nearest Neighbor summarizes whether a whole set of points tends to cluster or disperse. A ratio under 1 usually points to clustering. The statistic is one global number for that set. Where clusters sit needs a map.',
       },
       {
         term: 'Kernel Density',
         definition:
-          'Kernel Density builds a surface that shows where points pile up inside a search radius. Hotter cells mean more facilities nearby. The surface describes concentration of facilities, which is a different claim from how far homes sit from the nearest site.',
+          'Kernel Density builds a surface that shows where points pile up inside a search radius. Hotter cells mean more facilities nearby. The surface describes concentration of facilities within that search radius.',
       },
       {
         term: 'Location Quotient (LQ)',
         definition:
-          'A location quotient compares supply per person in a zone with a wider reference average. It answers relative supply questions rather than travel-distance questions.',
+          'A location quotient compares supply per person in a zone with a wider reference average. It answers relative supply questions: schools per person versus that reference average.',
       },
       {
         term: 'LQ > 1',
@@ -152,7 +152,7 @@ export const glossaryGroups: GlossaryGroup[] = [
       {
         term: 'Near / NEAR_DIST',
         definition:
-          'Near writes the straight-line distance from each input feature to the nearest feature in another layer. NEAR_DIST stores that distance in metres when the map is on QND95. Road or walking distance is a separate measure.',
+          'Near writes the straight-line (crow-flies) distance from each input feature to the nearest feature in another layer. NEAR_DIST stores that distance in metres when the map is on QND95.',
       },
       {
         term: 'Spatial Join',
@@ -178,7 +178,7 @@ export const glossaryGroups: GlossaryGroup[] = [
       {
         term: 'RULEID',
         definition:
-          'RULEID is an integer land-use class code in the course land-use layer. Residential classes use specific codes in the pack; keep those codes as given rather than inventing labels for other values.',
+          'RULEID is an integer land-use class code in the course land-use layer. Residential classes use specific codes in the pack; keep those codes as given.',
       },
     ],
   },
