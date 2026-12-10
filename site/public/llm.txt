@@ -23,7 +23,7 @@ Keep questions conceptual and interpretive. Ask what question each idea answers,
 7. **Residential-share filter (idea)** — Keep zones on an access map only when residential land is a meaningful share of the land-use mix considered. Stops thin housing pockets from making an otherwise non-residential zone look like a residential-access story.
 8. **Rates vs counts mindset** — Prefer indicators that account for population (or another base) when comparing zones; absolute counts alone can mislead.
 9. **Straight-line distance limits** — Crow-flies distance ignores roads, barriers, mode of travel, and congestion. Useful screening; weak as a final equity claim about lived access.
-10. **Reading maps for policy** — Ask: What was measured? For whom? At what unit? What is missing (capacity, quality, cost, network distance)? Turn a map into cautious memo bullets.
+10. **Reading maps for policy** — Ask: What was measured? For whom? At what unit? What is missing (capacity, quality, cost, network distance)? Turn a map into three cautious policy bullets.
 
 ## Quiz instructions for the AI
 

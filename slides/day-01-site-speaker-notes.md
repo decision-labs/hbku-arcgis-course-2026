@@ -94,7 +94,7 @@ If anyone shared, thank them. Then walk the slide words. These come back all wee
 
 ## 14. Geography turns into a policy question
 
-Turn the laws into questions a ministry memo could ask. Geography helps when it becomes a question you can check.
+Turn the laws into checkable policy questions. Geography helps when it becomes a question you can check.
 
 ---
 

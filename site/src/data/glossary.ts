@@ -44,7 +44,7 @@ export const glossaryGroups: GlossaryGroup[] = [
       {
         term: 'Layout',
         definition:
-          'A layout is the page you export for a memo or briefing. It holds the map frame plus legend, title, north arrow, scale bar, and a source note so a reader can trust the figure.',
+          'A layout is the page you export with your finished map. It holds the map frame plus legend, title, north arrow, scale bar, and a source note so a reader can trust the figure.',
       },
       {
         term: 'QND95',

@@ -259,7 +259,7 @@ export const day1Slides: Slide[] = [
       'Comparable places: Which zones are alike enough that a comparison is fair?',
     ],
     notes: [
-      'Translate each idea into a question a ministry memo could ask.',
+      'Translate each idea into a checkable policy question.',
     ],
   },
   {

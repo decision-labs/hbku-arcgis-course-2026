@@ -178,7 +178,7 @@ Optional: share one example with the room.
 - Spatial heterogeneity: Which zones differ in density or housing?
 - Comparable places: Which zones are alike enough that a comparison is fair?
 
-^ Turn the laws into questions a ministry memo could ask. Geography helps when it becomes a question you can check.
+^ Turn the laws into checkable policy questions. Geography helps when it becomes a question you can check.
 
 ---
 
