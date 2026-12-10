@@ -3,6 +3,7 @@
 Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 - **Deckset** and **online deck** (`site/src/data/day4-slides.ts`) share this order: set the scene (question → pieces → workflow → what’s the point), then lean concept beats and lab cues.
+- For ANN, Kernel Density, Ripley’s K, and LQ: **US teaching vignette → ranges → Doha image** (no formula dump before the figure).
 - Opening is readable, not PechaKucha. Lab cue slides are pause points for hands-on time.
 - Lines that start with `^` in the Deckset file match the **You say** blocks below. Map clicks stay on the Exercise page.
 
@@ -78,19 +79,29 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ---
 
-## Slide 8. Average Nearest Neighbor
+## Slide 8. Before ANN · 911 calls (US vignette)
 
-**On the slide:** Asks whether schools are closer than random. Bunched options vs gaps. Compare public and private separately.
+**On the slide:** Emergency-call points. Bunch vs random scatter. One summary number before a hotspot map.
 
-**You say:** One number summarises the whole point set. It does not show where the clusters sit. Observed mean distance vs expected mean distance is the heart of the test. Click-path stays on the Exercise page.
+**You say:** Teaching vignette — classic ANN classroom frame. Not a Qatar result; no invented US counts. Bridge: same question for Doha schools — closer together than random would produce? One number summarises the whole point set. It does not show where the clusters sit.
 
-**Visual:** Concept only.
+**Visual:** Plain-language US vignette. No formula.
 
 ---
 
-## Slide 9. Ratio under 1 → clustered
+## Slide 9. ANN ratio · what the ranges mean
 
-**On the slide:** Public run about 0.71. Ratio rules. ANN chart on the left.
+**On the slide:** Under 1 clustered. Near 1 random-like. Over 1 dispersed.
+
+**You say:** Say the three bands once. No formula. Observed vs expected mean distance is the heart of the test. Click-path stays on the Exercise page.
+
+**Visual:** Range legend only.
+
+---
+
+## Slide 10. Doha public schools · ANN
+
+**On the slide:** Public run about 0.71 → clustered. Compare public and private. ANN chart on the left.
 
 **You say:** Point at the Clustered box and the left tail of the curve. z-score far left and p-value near zero mean the clustering is unlikely under random placement. Students record Observed, Expected, and Ratio for public and private.
 
@@ -98,27 +109,67 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ---
 
-## Slide 10. Kernel Density
+## Slide 11. Before Kernel Density · US hotspots (vignette)
 
-**On the slide:** 1,000 m search radius. Hotter = more schools nearby. Does not measure how far homes are.
+**On the slide:** Emergency or crime points as a surface. Hot vs cool cells. Concentration ≠ distance to a station.
 
-**You say:** Needs Spatial Analyst. If a machine lacks it, skip and continue. Run public, private, and combined so students can see different hotspots. Stress: density of schools is not the same as access from residential land. ANN gave one summary. Kernel Density shows where.
+**You say:** Teaching vignette. Ties to Day 1’s “nearby places resemble each other” idea without a formula. Bridge: Doha schools at 1,000 m — where do schools pile up?
 
-**Visual:** Concept only.
+**Visual:** Plain-language US vignette.
 
 ---
 
-## Slide 11. Ripley’s K
+## Slide 12. Kernel Density · what the surface means
 
-**On the slide:** Clustering across many distances. Observed K above the envelope. Ripley chart on the left.
+**On the slide:** Hotter = more nearby within the radius. Cooler = fewer. Schools search radius 1,000 m.
 
-**You say:** Use the dissolved doha-study-area as the study-area feature class. ANN is one summary. Ripley’s K is a curve over distance. Students skim the chart; they do not need to recite the formula.
+**You say:** Not a single ratio like ANN. Students read the colour surface, not a threshold table. Needs Spatial Analyst. If a machine lacks it, skip and continue.
+
+**Visual:** Range / surface meaning only.
+
+---
+
+## Slide 13. Doha schools · where they pile up
+
+**On the slide:** ANN gave one summary; KD shows where. Density ≠ residential access. School map on the right.
+
+**You say:** Run public, private, and combined so students can see different hotspots. No shipped KD raster in the pack — students build it when Spatial Analyst is available.
+
+**Visual:** `public-private-schools-doha.jpg` (point pattern to densify).
+
+---
+
+## Slide 14. Before Ripley’s K · many distances (US vignette)
+
+**On the slide:** Does call clustering hold only at short distances or city-wide? One ANN summary cannot say. A multi-distance curve can.
+
+**You say:** Teaching vignette. Same point family as the ANN and hotspot stories; new question is scale. Bridge: do Doha schools stay clustered across many distances?
+
+**Visual:** Plain-language US vignette.
+
+---
+
+## Slide 15. Ripley’s K · what the ranges mean
+
+**On the slide:** Above envelope → clustered. Near expected → random-like. Below → dispersed at that distance.
+
+**You say:** Students skim the chart. They do not recite the formula. Policy use: report at which distances the pattern is clustered vs random.
+
+**Visual:** Range legend only.
+
+---
+
+## Slide 16. Doha public schools · Ripley’s K
+
+**On the slide:** Curve over distance. Dissolved study-area boundary. Ripley chart on the left.
+
+**You say:** Use the dissolved doha-study-area as the study-area feature class. If the figure also shows a heatmap, point at the K chart for this beat.
 
 **Visual:** `doha-public-schools-ripley-k.png`.
 
 ---
 
-## Slide 12. Lab B and C — your turn
+## Slide 17. Lab B and C — your turn
 
 **On the slide:** ANN, Kernel Density, Ripley’s K, then Spatial Join + LQ fields.
 
@@ -128,17 +179,37 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ---
 
-## Slide 13. Location Quotient
+## Slide 18. Before LQ · jobs by US county (vignette)
 
-**On the slide:** Schools per person vs the Doha-wide average. LQ > 1 / LQ < 1. Raw counts mislead when populations differ.
+**On the slide:** County manufacturing share vs national share. Count maps can mislead. Relative concentration, not travel distance.
 
-**You say:** Denominators use pack totals only: 76, 65, and 141 schools over 977,009 population. LQ is relative supply, not travel distance. A high-LQ zone can still sit far from residential pockets — Near answers that next.
+**You say:** Teaching vignette — classic location-quotient classroom frame. No invented county LQ figures. Bridge: schools per person in a Doha zone vs the city average used here.
 
-**Visual:** Concept only. No invented zone LQ figures.
+**Visual:** Plain-language US vignette.
 
 ---
 
-## Slide 14. Near writes NEAR_DIST
+## Slide 19. Location Quotient · what the ranges mean
+
+**On the slide:** LQ > 1 / = 1 / < 1. Raw counts mislead when populations differ.
+
+**You say:** Denominators use pack totals only: 76, 65, and 141 schools over 977,009 population. Say the three bands once. Formula stays on the Exercise page.
+
+**Visual:** Range legend only.
+
+---
+
+## Slide 20. Same idea for Doha schools
+
+**On the slide:** Schools per person vs Doha-wide average. High LQ ≠ Near. School map on the right.
+
+**You say:** No invented zone LQ choropleth on the slide. Students symbolize All_LQ from their join. LQ is relative supply, not travel distance. A high-LQ zone can still sit far from residential pockets — Near answers that next.
+
+**Visual:** `public-private-schools-doha.jpg` (supply points for Lab C LQ maps).
+
+---
+
+## Slide 21. Near writes NEAR_DIST
 
 **On the slide:** Feature To Point, then Near to 141 schools. Metres on QND95. Road distance separate.
 
@@ -148,7 +219,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ---
 
-## Slide 15. Mean NEAR_DIST by zone
+## Slide 22. Mean NEAR_DIST by zone
 
 **On the slide:** Darker → farther on average. Join_Count is sample size. Access map on the left.
 
@@ -158,7 +229,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ---
 
-## Slide 16. Lab D and E — your turn
+## Slide 23. Lab D and E — your turn
 
 **On the slide:** Feature To Point → Near → zone mean. Optional school→residential and petrol Near checks.
 
@@ -168,7 +239,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ---
 
-## Slide 17. Read the numbers from your table
+## Slide 24. Read the numbers from your table
 
 **On the slide:** Compute mean / min / median / max from your table. Select NEAR_DIST <= 400 for the within/beyond share. Do not invent a city mean on the slide.
 
@@ -178,7 +249,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ---
 
-## Slide 18. Two averages · Join_Count · Zone 58
+## Slide 25. Two averages · Join_Count · Zone 58
 
 **On the slide:** Point mean vs mean of zone means. Spot-check Zones 50, 57, 58. Zone 58 is null, not zero.
 
@@ -188,7 +259,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ---
 
-## Slide 19. What this measure is not
+## Slide 26. What this measure is not
 
 **On the slide:** Not roads, seats, or households.
 
@@ -198,7 +269,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ---
 
-## Slide 20. Res_Share > 0.30
+## Slide 27. Res_Share > 0.30
 
 **On the slide:** Keep rule. Residential land-use area more than 30% of selected land-use class areas. Tiny housing pocket must not keep a non-residential zone.
 
@@ -208,7 +279,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ---
 
-## Slide 21. Lab F — your turn
+## Slide 28. Lab F — your turn
 
 **On the slide:** Symbolize mean NEAR_DIST. Definition Query Res_Share > 0.30. Three bullets: pattern, limit, share filter / thin samples.
 
@@ -218,7 +289,7 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ---
 
-## Slide 22. Schools · mean distance
+## Slide 29. Schools · mean distance
 
 **On the slide:** Both maps side by side. Which map is which?
 

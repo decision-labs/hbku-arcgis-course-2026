@@ -2,6 +2,7 @@
   Day 4 Deckset — scene-setting cut (not PechaKucha).
   Opening: policy question → pieces → workflow → what's the point per stage.
   Then lean concept beats that support the lab. Click-paths stay on the Exercise page.
+  ANN / Kernel Density / Ripley’s K / LQ: US vignette → ranges → Doha image.
   Online source of truth: site/src/data/day4-slides.ts (aligned with this order).
   Rehearse from slides/day-04-narrative.md.
 -->
@@ -122,29 +123,38 @@ Open the Day 4 Exercise page. Confirm **65 / 76 / 141** schools, **57** zones, *
 
 ---
 
-## Average Nearest Neighbor
+## Before ANN · 911 calls (US vignette)
 
-Asks: are schools closer to each other than random placement would produce?
+A city maps emergency-call points and asks: do they bunch, or look like random scatter?
 
-For Doha schools: bunched options in some places, gaps elsewhere.
+Bunching means some neighbourhoods generate repeated demand while others stay quiet.
 
-Compare public and private separately — they need not match.
+One summary number answers that before anyone draws a hotspot map.
 
+^ Teaching vignette — classic ANN classroom frame. Not a Qatar result; no invented US counts.
+^ Bridge: same question for Doha schools — closer together than random would produce?
 ^ One number summarises the whole point set. It does not show where the clusters sit.
-^ Observed mean distance vs expected mean distance is the heart of the test.
+
+---
+
+## ANN ratio · what the ranges mean
+
+- **Under 1** → closer than random → clustered
+- **Near 1** → hard to tell from random
+- **Over 1** → more spaced out than random → dispersed
+
+^ Say the three bands once. No formula. Observed vs expected mean distance is the heart of the test.
 ^ Click-path stays on the Exercise page.
 
 ---
 
 ![left fit](day-04/doha-public-schools-ann.png)
 
-## Ratio under 1 → clustered
+## Doha public schools · ANN
 
-Public run: about **0.71**.
+Public run: about **0.71** → clustered.
 
-Nearest Neighbor Ratio under 1 → closer together than random → clustered.
-
-Ratio near 1 → hard to tell from random. Ratio over 1 → more spaced out.
+Compare public and private — they need not match.
 
 ^ Point at the Clustered box and the left tail of the curve.
 ^ z-score far left and p-value near zero mean the clustering is unlikely under random placement.
@@ -152,34 +162,77 @@ Ratio near 1 → hard to tell from random. Ratio over 1 → more spaced out.
 
 ---
 
-## Kernel Density
+## Before Kernel Density · US hotspots (vignette)
 
-A surface of school concentration inside a search radius (here **1,000 m**).
+Same emergency or crime points, now as a surface: where do events pile up inside a search radius?
 
-Hotter cells: more schools nearby. Cooler cells: fewer.
+Hot cells guide where responders look first. Cool cells mark quieter ground.
 
-Shows where schools pile up. It does **not** measure how far homes are.
+The surface shows concentration. It does **not** measure how far a home sits from a station.
 
+^ Teaching vignette. Ties to Day 1’s “nearby places resemble each other” idea without a formula.
+^ Bridge: Doha schools at 1,000 m — where do schools pile up?
+
+---
+
+## Kernel Density · what the surface means
+
+- **Hotter cells** → more points nearby within the search radius
+- **Cooler cells** → fewer
+- Search radius for today’s schools run: **1,000 m**
+
+^ Not a single ratio like ANN. Students read the colour surface, not a threshold table.
 ^ Needs Spatial Analyst. If a machine lacks it, skip and continue.
+
+---
+
+![right fit](day-04/public-private-schools-doha.jpg)
+
+## Doha schools · where they pile up
+
+ANN gave one summary. Kernel Density shows where.
+
+Density of schools is **not** access from residential land.
+
 ^ Run public, private, and combined so students can see different hotspots.
-^ Stress: density of schools is not the same as access from residential land.
-^ ANN gave one summary. Kernel Density shows where.
+^ No shipped KD raster in the pack — students build it when Spatial Analyst is available.
+
+---
+
+## Before Ripley’s K · many distances (US vignette)
+
+Planners ask whether call clustering holds only at short distances or across the whole city.
+
+One nearest-neighbour summary cannot say that.
+
+A curve over many distances can — and that is the policy “so what.”
+
+^ Teaching vignette. Same point family as the ANN and hotspot stories; new question is scale.
+^ Bridge: do Doha schools stay clustered across many distances?
+
+---
+
+## Ripley’s K · what the ranges mean
+
+- **Above the envelope** → clustered at that distance
+- **Near the expected line** → hard to tell from random
+- **Below the envelope** → more spaced out at that distance
+
+^ Students skim the chart. They do not recite the formula.
+^ Policy use: report at which distances the pattern is clustered vs random.
 
 ---
 
 ![left fit](day-04/doha-public-schools-ripley-k.png)
 
-## Ripley’s K
+## Doha public schools · Ripley’s K
 
-Asks whether clustering (or dispersion) holds across **many distances**, not one nearest-neighbour scale.
+ANN is one summary. Ripley’s K is a curve over distance.
 
-Look for: Observed K above the confidence envelope → clustered at that distance.
-
-Policy use: report at which distances the pattern is clustered vs random.
+Use the dissolved study-area boundary for the run.
 
 ^ Use the dissolved doha-study-area as the study-area feature class.
-^ ANN is one summary. Ripley’s K is a curve over distance.
-^ Students skim the chart; they do not need to recite the formula.
+^ If the figure also shows a heatmap, point at the K chart for this beat.
 
 ---
 
@@ -195,17 +248,40 @@ Policy use: report at which distances the pattern is clustered vs random.
 
 ---
 
-## Location Quotient
+## Before LQ · jobs by US county (vignette)
 
-Compares schools per person in a zone to the Doha-wide average used here.
+Economists compare a county’s share of manufacturing jobs with the national share.
 
-LQ > 1: relatively more schools per people than that average.
+A county can look “full of factories” on a count map and still sit near the national average once you account for how many jobs it has overall.
 
-LQ < 1: relatively fewer. Raw counts mislead when populations differ.
+Relative concentration is the claim — not travel distance.
+
+^ Teaching vignette — classic location-quotient classroom frame. No invented county LQ figures.
+^ Bridge: schools per person in a Doha zone vs the city average used here.
+
+---
+
+## Location Quotient · what the ranges mean
+
+- **LQ > 1** → relatively more than the reference average
+- **LQ = 1** → about the same as that average
+- **LQ < 1** → relatively fewer. Raw counts mislead when populations differ
 
 ^ Denominators use pack totals only: 76, 65, and 141 schools over 977,009 population.
+^ Say the three bands once. Formula stays on the Exercise page.
+
+---
+
+![right fit](day-04/public-private-schools-doha.jpg)
+
+## Same idea for Doha schools
+
+Schools per person in a zone vs the Doha-wide average used here.
+
+A high-LQ zone can still sit far from residential pockets — Near answers that next.
+
+^ No invented zone LQ choropleth on the slide. Students symbolize All_LQ from their join.
 ^ LQ is relative supply, not travel distance.
-^ A high-LQ zone can still sit far from residential pockets — Near answers that next.
 
 ---
 

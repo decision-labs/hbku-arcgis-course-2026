@@ -5,6 +5,7 @@ import { courseUrl, shortCourseUrl, teachingAssistantName } from './site';
  * Day 4 participant deck — scene-setting arc (aligned with slides/day-04.md).
  * Opening: policy question → pieces → workflow → what’s the point per stage,
  * then lean concept beats and lab cues. Click-paths stay on the Exercise page.
+ * ANN / Kernel Density / Ripley’s K / LQ each use: US vignette → ranges → Doha image.
  */
 export const day4Slides: Slide[] = [
   {
@@ -125,26 +126,38 @@ export const day4Slides: Slide[] = [
     ],
   },
   {
-    id: 'ann-what',
-    title: 'Average Nearest Neighbor',
+    id: 'ann-us-case',
+    title: 'Before ANN · 911 calls (US vignette)',
     body: [
-      'Asks: are schools closer to each other than random placement would produce?',
-      'For Doha schools: bunched options in some places, gaps elsewhere.',
-      'Compare public and private separately — they need not match.',
+      'A city maps emergency-call points and asks: do they bunch, or look like random scatter?',
+      'Bunching means some neighbourhoods generate repeated demand while others stay quiet.',
+      'One summary number answers that before anyone draws a hotspot map.',
     ],
     notes: [
+      'Teaching vignette — classic ANN classroom frame. Not a Qatar result; no invented US counts.',
+      'Bridge: same question for Doha schools — closer together than random would produce?',
       'One number summarises the whole point set. It does not show where the clusters sit.',
-      'Observed mean distance vs expected mean distance is the heart of the test.',
+    ],
+  },
+  {
+    id: 'ann-ranges',
+    title: 'ANN ratio · what the ranges mean',
+    body: [
+      'Under 1 → closer than random → clustered.',
+      'Near 1 → hard to tell from random.',
+      'Over 1 → more spaced out than random → dispersed.',
+    ],
+    notes: [
+      'Say the three bands once. No formula. Observed vs expected mean distance is the heart of the test.',
       'Click-path stays on the Exercise page.',
     ],
   },
   {
-    id: 'ann-read',
-    title: 'Ratio under 1 → clustered',
+    id: 'ann-image',
+    title: 'Doha public schools · ANN',
     body: [
-      'Public run: about 0.71.',
-      'Nearest Neighbor Ratio under 1 → closer together than random → clustered.',
-      'Ratio near 1 → hard to tell from random. Ratio over 1 → more spaced out.',
+      'Public run: about 0.71 → clustered.',
+      'Compare public and private — they need not match.',
     ],
     image: {
       src: 'slides/day-04/doha-public-schools-ann.png',
@@ -158,27 +171,80 @@ export const day4Slides: Slide[] = [
     ],
   },
   {
-    id: 'kernel-density',
-    title: 'Kernel Density',
+    id: 'kd-us-case',
+    title: 'Before Kernel Density · US hotspots (vignette)',
     body: [
-      'A surface of school concentration inside a search radius (here 1,000 m).',
-      'Hotter cells: more schools nearby. Cooler cells: fewer.',
-      'Shows where schools pile up. It does not measure how far homes are.',
+      'Same emergency or crime points, now as a surface: where do events pile up inside a search radius?',
+      'Hot cells guide where responders look first. Cool cells mark quieter ground.',
+      'The surface shows concentration. It does not measure how far a home sits from a station.',
     ],
     notes: [
-      'Needs Spatial Analyst. If a machine lacks it, skip and continue.',
-      'Run public, private, and combined so students can see different hotspots.',
-      'Stress: density of schools is not the same as access from residential land.',
-      'ANN gave one summary. Kernel Density shows where.',
+      'Teaching vignette. Ties to Day 1’s “nearby places resemble each other” idea without a formula.',
+      'Bridge: Doha schools at 1,000 m — where do schools pile up?',
     ],
   },
   {
-    id: 'ripley-k',
-    title: 'Ripley’s K',
+    id: 'kd-ranges',
+    title: 'Kernel Density · what the surface means',
     body: [
-      'Asks whether clustering (or dispersion) holds across many distances, not one nearest-neighbour scale.',
-      'Look for: Observed K above the confidence envelope → clustered at that distance.',
+      'Hotter cells → more points nearby within the search radius.',
+      'Cooler cells → fewer.',
+      'Search radius for today’s schools run: 1,000 m.',
+    ],
+    notes: [
+      'Not a single ratio like ANN. Students read the colour surface, not a threshold table.',
+      'Needs Spatial Analyst. If a machine lacks it, skip and continue.',
+    ],
+  },
+  {
+    id: 'kd-image',
+    title: 'Doha schools · where they pile up',
+    body: [
+      'ANN gave one summary. Kernel Density shows where.',
+      'Density of schools is not access from residential land.',
+    ],
+    image: {
+      src: 'slides/day-04/public-private-schools-doha.jpg',
+      alt: 'Public and private schools in Doha Municipality',
+      caption: 'Point pattern you densify at 1,000 m. The KD surface is built in Lab B.',
+    },
+    notes: [
+      'Run public, private, and combined so students can see different hotspots.',
+      'No shipped KD raster in the pack — students build it when Spatial Analyst is available.',
+    ],
+  },
+  {
+    id: 'ripley-us-case',
+    title: 'Before Ripley’s K · many distances (US vignette)',
+    body: [
+      'Planners ask whether call clustering holds only at short distances or across the whole city.',
+      'One nearest-neighbour summary cannot say that.',
+      'A curve over many distances can — and that is the policy “so what.”',
+    ],
+    notes: [
+      'Teaching vignette. Same point family as the ANN and hotspot stories; new question is scale.',
+      'Bridge: do Doha schools stay clustered across many distances?',
+    ],
+  },
+  {
+    id: 'ripley-ranges',
+    title: 'Ripley’s K · what the ranges mean',
+    body: [
+      'Observed K above the envelope → clustered at that distance.',
+      'Near the expected line → hard to tell from random.',
+      'Below the envelope → more spaced out at that distance.',
+    ],
+    notes: [
+      'Students skim the chart. They do not recite the formula.',
       'Policy use: report at which distances the pattern is clustered vs random.',
+    ],
+  },
+  {
+    id: 'ripley-image',
+    title: 'Doha public schools · Ripley’s K',
+    body: [
+      'ANN is one summary. Ripley’s K is a curve over distance.',
+      'Use the dissolved study-area boundary for the run.',
     ],
     image: {
       src: 'slides/day-04/doha-public-schools-ripley-k.png',
@@ -187,8 +253,7 @@ export const day4Slides: Slide[] = [
     },
     notes: [
       'Use the dissolved doha-study-area as the study-area feature class.',
-      'ANN is one summary. Ripley’s K is a curve over distance.',
-      'Students skim the chart; they do not need to recite the formula.',
+      'If the figure also shows a heatmap, point at the K chart for this beat.',
     ],
   },
   {
@@ -207,17 +272,46 @@ export const day4Slides: Slide[] = [
     ],
   },
   {
-    id: 'location-quotient',
-    title: 'Location Quotient',
+    id: 'lq-us-case',
+    title: 'Before LQ · jobs by US county (vignette)',
     body: [
-      'Compares schools per person in a zone to the Doha-wide average used here.',
-      'LQ > 1: relatively more schools per people than that average.',
-      'LQ < 1: relatively fewer. Raw counts mislead when populations differ.',
+      'Economists compare a county’s share of manufacturing jobs with the national share.',
+      'A county can look “full of factories” on a count map and still sit near the national average once you account for how many jobs it has overall.',
+      'Relative concentration is the claim — not travel distance.',
+    ],
+    notes: [
+      'Teaching vignette — classic location-quotient classroom frame. No invented county LQ figures.',
+      'Bridge: schools per person in a Doha zone vs the city average used here.',
+    ],
+  },
+  {
+    id: 'lq-ranges',
+    title: 'Location Quotient · what the ranges mean',
+    body: [
+      'LQ > 1 → relatively more than the reference average.',
+      'LQ = 1 → about the same as that average.',
+      'LQ < 1 → relatively fewer. Raw counts mislead when populations differ.',
     ],
     notes: [
       'Denominators use pack totals only: 76, 65, and 141 schools over 977,009 population.',
-      'LQ is relative supply, not travel distance.',
+      'Say the three bands once. Formula stays on the Exercise page.',
+    ],
+  },
+  {
+    id: 'lq-image',
+    title: 'Same idea for Doha schools',
+    body: [
+      'Schools per person in a zone vs the Doha-wide average used here.',
       'A high-LQ zone can still sit far from residential pockets — Near answers that next.',
+    ],
+    image: {
+      src: 'slides/day-04/public-private-schools-doha.jpg',
+      alt: 'Public and private schools in Doha Municipality',
+      caption: 'Supply points for the LQ maps you build in Lab C (All_LQ, Pub_LQ, Priv_LQ).',
+    },
+    notes: [
+      'No invented zone LQ choropleth on the slide. Students symbolize All_LQ from their join.',
+      'LQ is relative supply, not travel distance.',
     ],
   },
   {
