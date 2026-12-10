@@ -2,7 +2,7 @@
   Day 4 Deckset — scene-setting cut (not PechaKucha).
   Opening: policy question → pieces → workflow → what's the point per stage.
   Then lean concept beats that support the lab. Click-paths stay on the Exercise page.
-  ANN / Kernel Density / Ripley’s K / LQ: US vignette → ranges → Doha image.
+  ANN / Kernel Density / Ripley’s K / LQ: US user story → ranges → Doha image.
   Online source of truth: site/src/data/day4-slides.ts (aligned with this order).
   Rehearse from slides/day-04-narrative.md.
 -->
@@ -123,15 +123,15 @@ Open the Day 4 Exercise page. Confirm **65 / 76 / 141** schools, **57** zones, *
 
 ---
 
-## Before ANN · 911 overload (US vignette)
+## Before ANN · 911 overload
 
-Dispatch maps 911 call points and asks: is demand concentrated in a few neighbourhoods with above-average load?
+A city dispatch lead needs to know whether 911 calls pile up in a few neighbourhoods with above-average load.
 
-If yes, some areas generate repeated overload while others stay quiet.
+Some areas may generate repeated overload while others stay quiet.
 
 One summary number answers that before anyone draws a hotspot map.
 
-^ Teaching vignette — ops framing for ANN. Not a Qatar result; no invented US counts.
+^ US user story for ANN. Not a Qatar result; no invented US counts.
 ^ Bridge: same question for Doha schools — closer together than random would produce?
 ^ One number summarises the whole point set. It does not show where the clusters sit.
 
@@ -162,15 +162,15 @@ Compare public and private — they need not match.
 
 ---
 
-## Before Kernel Density · crime hotspots (US vignette)
+## Before Kernel Density · crime hotspots
 
-Police map reported incidents and ask where above-average crime piles up inside a search radius.
+A police planner needs a map of where above-average reported crime piles up inside a search radius.
 
 Hot cells guide where patrols look first. Cool cells mark quieter ground.
 
 The surface shows concentration. It does **not** measure how far a home sits from a station.
 
-^ Teaching vignette — hotspot map as the ops question. Not a published study claim; no invented US counts.
+^ US user story for Kernel Density. Not a published study claim; no invented US counts.
 ^ Ties to Day 1’s “nearby places resemble each other” idea without a formula.
 ^ Bridge: Doha schools at 1,000 m — where do schools pile up?
 
@@ -200,15 +200,15 @@ Density of schools is **not** access from residential land.
 
 ---
 
-## Before Ripley’s K · outbreak scale (US vignette)
+## Before Ripley’s K · outbreak scale
 
-Public health maps case points and asks: does above-average outbreak intensity hold only within a few blocks, or across the whole city?
+A health department needs to know whether above-average outbreak intensity holds only within a few blocks, or across the whole city.
 
 One nearest-neighbour summary cannot say that.
 
 A curve over many distances can — and that is the policy “so what.”
 
-^ Teaching vignette — multi-distance outbreak question. Not a published study claim; no invented case counts.
+^ US user story for Ripley’s K. Not a published study claim; no invented case counts.
 ^ New question is scale: short-range hotspots vs city-wide pattern.
 ^ Bridge: do Doha schools stay clustered across many distances?
 
@@ -250,15 +250,15 @@ Use the dissolved study-area boundary for the run.
 
 ---
 
-## Before LQ · disease rates by US county (vignette)
+## Before LQ · disease rates by county
 
-Public health asks which counties show above-average disease incidence relative to their population share.
+A county health analyst needs to know which counties show above-average disease incidence relative to their population share.
 
 A county can look “full of cases” on a count map and still sit near the national average once you account for how many people live there.
 
 Above-average relative rate is the claim — not travel distance.
 
-^ Teaching vignette — LQ as relative rate vs a reference average. No invented county LQ figures.
+^ US user story for LQ. No invented county figures.
 ^ Bridge: schools per person in a Doha zone vs the city average used here.
 
 ---

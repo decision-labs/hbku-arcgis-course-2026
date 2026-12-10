@@ -3,7 +3,7 @@
 Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 - **Deckset** and **online deck** (`site/src/data/day4-slides.ts`) share this order: set the scene (question → pieces → workflow → what’s the point), then lean concept beats and lab cues.
-- For ANN, Kernel Density, Ripley’s K, and LQ: **US teaching vignette → ranges → Doha image** (no formula dump before the figure).
+- For ANN, Kernel Density, Ripley’s K, and LQ: **US user story → ranges → Doha image** (no formula dump before the figure).
 - Opening is readable, not PechaKucha. Lab cue slides are pause points for hands-on time.
 - Lines that start with `^` in the Deckset file match the **You say** blocks below. Map clicks stay on the Exercise page.
 
@@ -79,13 +79,13 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ---
 
-## Slide 8. Before ANN · 911 overload (US vignette)
+## Slide 8. Before ANN · 911 overload
 
-**On the slide:** Dispatch maps 911 calls. Above-average neighbourhood overload vs quiet areas. One summary number before a hotspot map.
+**On the slide:** A city dispatch lead needs to know whether 911 calls pile up in a few neighbourhoods with above-average load. One summary number before a hotspot map.
 
-**You say:** Teaching vignette — ops framing for ANN. Not a Qatar result; no invented US counts. Bridge: same question for Doha schools — closer together than random would produce? One number summarises the whole point set. It does not show where the clusters sit.
+**You say:** US user story for ANN. Not a Qatar result; no invented US counts. Bridge: same question for Doha schools — closer together than random would produce? One number summarises the whole point set. It does not show where the clusters sit.
 
-**Visual:** Plain-language US vignette. No formula.
+**Visual:** Plain-language US user story. No formula.
 
 ---
 
@@ -109,13 +109,13 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ---
 
-## Slide 11. Before Kernel Density · crime hotspots (US vignette)
+## Slide 11. Before Kernel Density · crime hotspots
 
-**On the slide:** Reported crime as a surface. Where above-average incidents pile up. Hot vs cool cells. Concentration ≠ distance to a station.
+**On the slide:** A police planner needs a map of where above-average reported crime piles up. Hot vs cool cells. Concentration ≠ distance to a station.
 
-**You say:** Teaching vignette — hotspot map as the ops question. Not a published study claim; no invented US counts. Ties to Day 1’s “nearby places resemble each other” idea without a formula. Bridge: Doha schools at 1,000 m — where do schools pile up?
+**You say:** US user story for Kernel Density. Not a published study claim; no invented US counts. Ties to Day 1’s “nearby places resemble each other” idea without a formula. Bridge: Doha schools at 1,000 m — where do schools pile up?
 
-**Visual:** Plain-language US vignette.
+**Visual:** Plain-language US user story.
 
 ---
 
@@ -139,13 +139,13 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ---
 
-## Slide 14. Before Ripley’s K · outbreak scale (US vignette)
+## Slide 14. Before Ripley’s K · outbreak scale
 
-**On the slide:** Does above-average outbreak intensity hold only within a few blocks or city-wide? One ANN summary cannot say. A multi-distance curve can.
+**On the slide:** A health department needs to know whether above-average outbreak intensity holds only within a few blocks or city-wide. One ANN summary cannot say. A multi-distance curve can.
 
-**You say:** Teaching vignette — multi-distance outbreak question. Not a published study claim; no invented case counts. New question is scale: short-range hotspots vs city-wide pattern. Bridge: do Doha schools stay clustered across many distances?
+**You say:** US user story for Ripley’s K. Not a published study claim; no invented case counts. New question is scale: short-range hotspots vs city-wide pattern. Bridge: do Doha schools stay clustered across many distances?
 
-**Visual:** Plain-language US vignette.
+**Visual:** Plain-language US user story.
 
 ---
 
@@ -179,13 +179,13 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ---
 
-## Slide 18. Before LQ · disease rates by US county (vignette)
+## Slide 18. Before LQ · disease rates by county
 
-**On the slide:** Which counties show above-average disease incidence relative to population share. Count maps can mislead. Relative rate, not travel distance.
+**On the slide:** A county health analyst needs to know which counties show above-average disease incidence relative to population share. Count maps can mislead. Relative rate, not travel distance.
 
-**You say:** Teaching vignette — LQ as relative rate vs a reference average. No invented county LQ figures. Bridge: schools per person in a Doha zone vs the city average used here.
+**You say:** US user story for LQ. No invented county figures. Bridge: schools per person in a Doha zone vs the city average used here.
 
-**Visual:** Plain-language US vignette.
+**Visual:** Plain-language US user story.
 
 ---
 
