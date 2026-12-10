@@ -17,7 +17,22 @@ const { diagram, caption } = Astro.props;
 
   mermaid.initialize({
     startOnLoad: false,
-    theme: 'neutral',
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#e8f0fe',
+      primaryTextColor: '#1a1a1a',
+      primaryBorderColor: '#1c3d40',
+      lineColor: '#555555',
+      secondaryColor: '#f7f8fa',
+      tertiaryColor: '#ffffff',
+      background: '#ffffff',
+      mainBkg: '#e8f0fe',
+      nodeBorder: '#1c3d40',
+      clusterBkg: '#f7f8fa',
+      titleColor: '#1a1a1a',
+      edgeLabelBackground: '#ffffff',
+      fontFamily: 'Helvetica Neue, Helvetica, Arial, sans-serif',
+    },
     securityLevel: 'loose',
     flowchart: {
       curve: 'basis',

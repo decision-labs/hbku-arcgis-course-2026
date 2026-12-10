@@ -69,11 +69,12 @@ Join_Count is the sample behind each zone mean.
 ---
 
 [.autoscale: true]
-[.graph: #1a1a1a, #e8f0fe, #0b57d0, dark-mode(false)]
+[.graph: #e8f0fe, #f7f8fa, #1a1a1a, dark-mode(false)]
 
 ## Today's workflow
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#e8f0fe", "primaryTextColor": "#1a1a1a", "primaryBorderColor": "#1c3d40", "lineColor": "#555555", "secondaryColor": "#f7f8fa", "tertiaryColor": "#ffffff", "background": "#ffffff"}}}%%
 flowchart LR
   ANN[ANN] --> KD[Kernel Density]
   KD --> RK[Ripley's K]

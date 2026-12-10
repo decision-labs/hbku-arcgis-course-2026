@@ -493,6 +493,7 @@ ul.clean {
   border: 1px solid var(--line);
   border-radius: 2px;
   background: #f7f8fa;
+  color: var(--ink);
   font-family: "SFMono-Regular", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   font-size: clamp(0.98rem, 1.55vw, 1.35rem);
   line-height: 1.38;
@@ -501,6 +502,8 @@ ul.clean {
 
 .slide-stage .slide-body--pre code {
   font: inherit;
+  color: inherit;
+  background: transparent;
 }
 
 .slide-stage .slide-body ul.clean {
