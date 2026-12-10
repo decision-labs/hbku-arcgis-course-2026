@@ -51,9 +51,9 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ## Slide 5. Today's workflow
 
-**On the slide:** Mermaid flow: ANN → Kernel Density → Ripley’s K → LQ → Near → <Res_Share> exclude. One line: pattern tools first, then relative supply, then distance from homes, then a keep rule.
+**On the slide:** Mermaid flow: ANN → Kernel Density → Ripley’s K → LQ → Near → zone mean / access map. One line: pattern tools first, then relative supply, then distance from homes and a zone access map.
 
-**You say:** This is the lab chain. Do not invent a shorter path. ANN, Kernel Density, and Ripley’s K speak to school pattern. LQ speaks to schools per person versus the Doha-wide average used here. Near and zone mean <NEAR_DIST> speak to access from residential points. <Res_Share> decides which zones belong on the access map.
+**You say:** This is the lab chain students build toward today. ANN, Kernel Density, and Ripley’s K speak to school pattern. LQ speaks to schools per person versus the Doha-wide average used here. Near and zone mean <NEAR_DIST> speak to access from residential points. Hold the <Res_Share> keep-rule talk for Lab F and the closing question — do not preview exclude here.
 
 **Visual:** Mermaid flowchart (Deckset). Online slides use a matching `pre` ASCII pipeline.
 
@@ -61,9 +61,9 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 
 ## Slide 6. What's the point of each stage
 
-**On the slide:** Three-row table — Pattern / Supply / Access — with tools and why each stage comes before the next.
+**On the slide:** Three-row table — Pattern / Supply / Access — with tools and why each stage comes before the next. Access row is Near → zone mean only (no <Res_Share> yet).
 
-**You say:** Pattern asks where supply sits relative to itself. LQ asks whether that supply is high or low relative to people in the zone. Near asks how far residential locations sit from the nearest school. A high-LQ zone can still sit far from residential pockets. Near measures that later. <Res_Share> is a keep rule for which zones stay on the access map.
+**You say:** Pattern asks where supply sits relative to itself. LQ asks whether that supply is high or low relative to people in the zone. Near asks how far residential locations sit from the nearest school. A high-LQ zone can still sit far from residential pockets. Near measures that later.
 
 **Visual:** Table. This is the “so what” of the workflow before tools deepen.
 
@@ -296,3 +296,33 @@ Rehearse from this page with `slides/day-04.md` open in Deckset.
 **You say:** Ask which dark zones have large vs tiny <Join_Count> — they answer from the table.
 
 **Visual:** Both JPEGs: schools, then mean distance.
+
+---
+
+## Slide 30. We filtered after measuring
+
+**On the slide:** Mermaid (or ASCII) flow: Near → zone mean → <Res_Share> exclude. One line: Near and zone means first; then keep zones with <Res_Share> > 0.30.
+
+**You say:** This is the path the lab just took. Put it on screen without calling it best practice yet. Leave silence for the next two questions.
+
+**Visual:** Short late-filter flowchart. Deliberate reveal — not the opening pipeline.
+
+---
+
+## Slide 31. What's wrong with this?
+
+**On the slide:** Look at the order: measure, then exclude.
+
+**You say:** Let the room answer before you fill in. Thin non-residential samples already entered the Near table and the zone means. Filtering the map at the end cleans the picture after the averages were already shaped by those points. The keep rule still matters. The timing is the problem.
+
+**Visual:** Instructor question. Minimal text.
+
+---
+
+## Slide 32. What can we learn from this mistake?
+
+**On the slide:** Where should the <Res_Share> keep rule have sat in the chain?
+
+**You say:** The learning point: filter non-residential zones earlier — before Near and the zone means — so thin samples never enter the access measure. Lab F showed the exclude-at-the-end path on purpose. Closing question makes that order a teaching reveal, not a workflow to copy next time.
+
+**Visual:** Closing question. Leave room for answers.

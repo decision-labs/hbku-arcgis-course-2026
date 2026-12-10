@@ -82,15 +82,15 @@ export const day4Slides: Slide[] = [
     id: 'workflow',
     title: 'Today’s workflow',
     body: [
-      'Pattern tools first. Then relative supply. Then distance from homes. Then a keep rule for the map.',
+      'Pattern tools first. Then relative supply. Then distance from homes and a zone access map.',
     ],
-    pre: `ANN → Kernel Density → Ripley’s K → LQ → Near → <Res_Share> exclude`,
+    pre: `ANN → Kernel Density → Ripley’s K → LQ → Near → zone mean / access map`,
     notes: [
-      'This is the lab chain. Do not invent a shorter path.',
+      'This is the lab chain students build toward today.',
       'ANN, Kernel Density, and Ripley’s K speak to school pattern.',
       'LQ speaks to schools per person versus the Doha-wide average used here.',
       'Near and zone mean <NEAR_DIST> speak to access from residential points.',
-      '<Res_Share> decides which zones belong on the access map.',
+      'Hold the <Res_Share> keep-rule talk for Lab F and the closing question — do not preview exclude here.',
     ],
   },
   {
@@ -99,14 +99,13 @@ export const day4Slides: Slide[] = [
     body: [
       'Pattern (ANN → Kernel Density → Ripley’s K): are schools concentrated or sparse relative to chance? One number, then a map, then many distances.',
       'Supply (Location Quotient): schools per person vs the city average — counts alone mislead.',
-      'Access (Near → zone mean → <Res_Share>): how far from homes? Which zones earn a place on the map?',
+      'Access (Near → zone mean): how far from homes? What does the zone access map show?',
     ],
     notes: [
       'Pattern asks where supply sits relative to itself.',
       'LQ asks whether that supply is high or low relative to people in the zone.',
       'Near asks how far residential locations sit from the nearest school.',
       'A high-LQ zone can still sit far from residential pockets. Near measures that later.',
-      '<Res_Share> is a keep rule for which zones stay on the access map.',
     ],
   },
   {
@@ -440,6 +439,42 @@ export const day4Slides: Slide[] = [
     ],
     notes: [
       'Ask which dark zones have large vs tiny <Join_Count> — they answer from the table.',
+    ],
+  },
+  {
+    id: 'filtered-after-measuring',
+    title: 'We filtered after measuring',
+    body: [
+      'Near and zone means first. Then keep zones with <Res_Share> > 0.30.',
+    ],
+    pre: `Near → zone mean → <Res_Share> exclude`,
+    notes: [
+      'This is the path the lab just took. Put it on screen without calling it best practice yet.',
+      'Leave silence for the next two questions.',
+    ],
+  },
+  {
+    id: 'whats-wrong',
+    title: 'What’s wrong with this?',
+    body: [
+      'Look at the order: measure, then exclude.',
+    ],
+    notes: [
+      'Let the room answer before you fill in.',
+      'Thin non-residential samples already entered the Near table and the zone means.',
+      'Filtering the map at the end cleans the picture after the averages were already shaped by those points.',
+      'The keep rule still matters. The timing is the problem.',
+    ],
+  },
+  {
+    id: 'learn-from-mistake',
+    title: 'What can we learn from this mistake?',
+    body: [
+      'Where should the <Res_Share> keep rule have sat in the chain?',
+    ],
+    notes: [
+      'The learning point: filter non-residential zones earlier — before Near and the zone means — so thin samples never enter the access measure.',
+      'Lab F showed the exclude-at-the-end path on purpose. Closing question makes that order a teaching reveal, not a workflow to copy next time.',
     ],
   },
 ];
