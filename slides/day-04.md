@@ -98,7 +98,7 @@ Pattern tools first. Then relative supply. Then distance from homes. Then a keep
 
 | Stage | Tools | Why before the next |
 | --- | --- | --- |
-| Pattern | ANN → KD → Ripley’s K | Do schools bunch or leave gaps? One number, then a map, then many distances. |
+| Pattern | ANN → KD → Ripley’s K | Are schools concentrated or sparse relative to chance? One number, then a map, then many distances. |
 | Supply | Location Quotient | Schools per person vs the city average — counts alone mislead. |
 | Access | Near → zone mean → Res_Share | How far from homes? Which zones earn a place on the map? |
 
@@ -123,15 +123,15 @@ Open the Day 4 Exercise page. Confirm **65 / 76 / 141** schools, **57** zones, *
 
 ---
 
-## Before ANN · 911 calls (US vignette)
+## Before ANN · 911 overload (US vignette)
 
-A city maps emergency-call points and asks: do they bunch, or look like random scatter?
+Dispatch maps 911 call points and asks: is demand concentrated in a few neighbourhoods with above-average load?
 
-Bunching means some neighbourhoods generate repeated demand while others stay quiet.
+If yes, some areas generate repeated overload while others stay quiet.
 
 One summary number answers that before anyone draws a hotspot map.
 
-^ Teaching vignette — classic ANN classroom frame. Not a Qatar result; no invented US counts.
+^ Teaching vignette — ops framing for ANN. Not a Qatar result; no invented US counts.
 ^ Bridge: same question for Doha schools — closer together than random would produce?
 ^ One number summarises the whole point set. It does not show where the clusters sit.
 
@@ -162,15 +162,16 @@ Compare public and private — they need not match.
 
 ---
 
-## Before Kernel Density · US hotspots (vignette)
+## Before Kernel Density · crime hotspots (US vignette)
 
-Same emergency or crime points, now as a surface: where do events pile up inside a search radius?
+Police map reported incidents and ask where above-average crime piles up inside a search radius.
 
-Hot cells guide where responders look first. Cool cells mark quieter ground.
+Hot cells guide where patrols look first. Cool cells mark quieter ground.
 
 The surface shows concentration. It does **not** measure how far a home sits from a station.
 
-^ Teaching vignette. Ties to Day 1’s “nearby places resemble each other” idea without a formula.
+^ Teaching vignette — hotspot map as the ops question. Not a published study claim; no invented US counts.
+^ Ties to Day 1’s “nearby places resemble each other” idea without a formula.
 ^ Bridge: Doha schools at 1,000 m — where do schools pile up?
 
 ---
@@ -199,15 +200,16 @@ Density of schools is **not** access from residential land.
 
 ---
 
-## Before Ripley’s K · many distances (US vignette)
+## Before Ripley’s K · outbreak scale (US vignette)
 
-Planners ask whether call clustering holds only at short distances or across the whole city.
+Public health maps case points and asks: does above-average outbreak intensity hold only within a few blocks, or across the whole city?
 
 One nearest-neighbour summary cannot say that.
 
 A curve over many distances can — and that is the policy “so what.”
 
-^ Teaching vignette. Same point family as the ANN and hotspot stories; new question is scale.
+^ Teaching vignette — multi-distance outbreak question. Not a published study claim; no invented case counts.
+^ New question is scale: short-range hotspots vs city-wide pattern.
 ^ Bridge: do Doha schools stay clustered across many distances?
 
 ---
@@ -248,15 +250,15 @@ Use the dissolved study-area boundary for the run.
 
 ---
 
-## Before LQ · jobs by US county (vignette)
+## Before LQ · disease rates by US county (vignette)
 
-Economists compare a county’s share of manufacturing jobs with the national share.
+Public health asks which counties show above-average disease incidence relative to their population share.
 
-A county can look “full of factories” on a count map and still sit near the national average once you account for how many jobs it has overall.
+A county can look “full of cases” on a count map and still sit near the national average once you account for how many people live there.
 
-Relative concentration is the claim — not travel distance.
+Above-average relative rate is the claim — not travel distance.
 
-^ Teaching vignette — classic location-quotient classroom frame. No invented county LQ figures.
+^ Teaching vignette — LQ as relative rate vs a reference average. No invented county LQ figures.
 ^ Bridge: schools per person in a Doha zone vs the city average used here.
 
 ---
