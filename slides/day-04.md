@@ -5,15 +5,68 @@ autoscale: true
 
 ![right fit](day-04/public-private-schools-doha.jpg)
 
+## How close are Doha neighbourhoods to schools
+
+Day 4: nearest-school distance, zone averages, and one readable access map.
+
+HBKU College of Public Policy · Decision Labs
+
+^ Today the unit shifts from all of Qatar to Doha Municipality.
+^ The question is how residential areas sit relative to the nearest mapped school.
+
+---
+
+![right fit](day-01/course-site-qr.png)
+
+## Start here
+
+Course site: https://decision-labs.github.io/hbku-arcgis-course-2026/
+
+Short link: https://tinyurl.com/25txvfvc
+
+Hassan is available during the course.
+
+^ Use this as the quick reset before the day starts.
+
+---
+
+## Today’s flow
+
+1. Concepts: ANN, Kernel Density, Ripley’s K, LQ, Near, Res_Share
+2. Lab A–C: add layers; clustering tools; zone LQ
+3. Lab D–E: residential Near and zone mean access
+4. Lab F: symbolize access, Res_Share > 0.30, three bullets
+
+^ Keep the click-paths on the Exercise page.
+^ Teach the measure before each lab block. Do not demo every click in the slides.
+^ Students build zone access. The precomputed access shapefile is a check, not the only path.
+^ Kernel Density needs Spatial Analyst. Flag machines that lack it.
+
+---
+
+## Today’s policy question
+
+Which Doha zones have longer straight-line distance to the nearest mapped school?
+
+A high mean NEAR_DIST on few residential points is a thinner sample than the same mean on many.
+
+Does Join_Count change how we read the map?
+
+^ Keep the day about interpretation, not only the NEAR_DIST field name.
+^ Join_Count is the sample size behind each zone mean.
+
+---
+
+![right fit](day-04/public-private-schools-doha.jpg)
+
 ## 65 public schools and 76 private schools
 
 141 schools in Doha Municipality. Red is public. Blue is private.
 
 ^ The red points are Doha_Public_Schools. The blue points are Doha_Private_Schools.
 ^ The outlines are Doha zones.
-^ School points are Qatar GISnet POIs, from the GIS Center, Ministry of Municipality. The zones are from the same office.
-^ The legend on this export reads Public Schools, Private Schools, and Doha_Zones. Red is public. Blue is private.
-^ 65 and 76 are the case counts. Do not count the dots off the picture.
+^ School points are Qatar GISnet POIs, from the GIS Center, Ministry of Municipality.
+^ The legend on this export reads Public Schools, Private Schools, and Doha_Zones.
 
 ---
 
@@ -36,7 +89,6 @@ Each point comes from a residential land-use polygon, through Feature To Point.
 The points approximate residential locations. They are not households.
 
 ^ The layer is Doha_Residential_Points.
-^ Feature To Point already ran. Leave it closed.
 ^ Residential land use is from the Ministry of Municipality.
 ^ A point stands in for a polygon. It is not a household.
 
@@ -50,32 +102,193 @@ The Near tool measured planar distance on QND95.
 
 ^ The distance is a straight line from each residential point to the nearest of the 141 schools.
 ^ Road distance and walking distance are separate measures.
-^ 400 m is the threshold this case used. The case deck does not present it as a national standard.
-^ Leave the Near tool closed. The distances are already on the points and on the zones.
+^ The case deck does not present 400 m as a national standard.
 
 ---
 
-## 545.30 m
+## Today's layers
 
-Minimum 1.47 m. Median 412.66 m. Maximum 10,941.88 m.
+Schools: public, private, and combined 141
 
-That figure is the mean for 35,221 residential points.
+Zones, municipality, study area; population 2019 by zone
 
-^ These four figures are nearest-school distance on the points.
-^ The maximum, 10,941.88 m, is one residential point. Zone 57 on a later slide is that same distance, with a count of 1.
-^ The median is 412.66 m, just past the 400 m threshold.
+Land use GDB: residential polygons (and source land use)
+
+Petrol stations (42)
+
+Check layer: `doha-zones-school-access` (compare after you build)
+
+^ The start pack opens with a blank project. Outputs go in the project geodatabase.
+^ RULEID in the pack is integer: residential after clip is RULEID IN (1, 2).
+^ Precomputed zone access remains for QA, not as the only student path.
 
 ---
 
-## 16,913 points within 400 m
+## Three jobs today
 
-48.02% of the residential points.
+School pattern: do schools bunch or scatter?
 
-Beyond 400 m: 18,308 points, 51.98%.
+Relative supply: which zones have more schools per person than the city average?
 
-^ 16,913 plus 18,308 is 35,221.
-^ Slightly more than half the points sit beyond 400 m.
-^ 400 m is the case threshold from the previous slide.
+Access: how far are residential locations from the nearest school?
+
+^ ANN, Kernel Density, and Ripley’s K speak to pattern.
+^ LQ speaks to relative supply against population.
+^ Near and zone mean NEAR_DIST speak to access from homes.
+^ Res_Share decides which zones belong on the access map.
+
+---
+
+## Lab A — your turn
+
+Open the Day 4 Exercise page.
+
+Add schools, zones, population, residential land use, and petrol from the pack.
+
+Confirm counts: 65 / 76 / 141 schools; 57 zones; 42 petrol.
+
+^ Walk the room on Add Data paths. Do not start from a finished .aprx.
+
+---
+
+## Average Nearest Neighbor
+
+Asks: are schools closer to each other than random placement would produce?
+
+For Doha schools: bunched options in some places, gaps elsewhere.
+
+Compare public and private separately — they need not match.
+
+^ One number summarises the whole point set. It does not show where the clusters sit.
+^ Observed mean distance vs expected mean distance is the heart of the test.
+^ Click-path stays on the Exercise page.
+
+---
+
+![left fit](day-04/doha-public-schools-ann.png)
+
+## ANN: what to look for
+
+Nearest Neighbor Ratio under 1 → closer together than random → clustered.
+
+Ratio near 1 → hard to tell from random. Ratio over 1 → more spaced out.
+
+Public schools in the class run: ratio about 0.71; pattern labelled Clustered.
+
+^ Point at the Clustered box and the left tail of the curve.
+^ z-score far left and p-value near zero mean the clustering is unlikely under random placement.
+^ Students record Observed, Expected, and Ratio for public and private.
+
+---
+
+## Kernel Density
+
+A surface of school concentration inside a search radius (here 1,000 m).
+
+Hotter cells: more schools nearby. Cooler cells: fewer.
+
+Shows where schools pile up. It does not measure how far homes are.
+
+^ Needs Spatial Analyst. If a machine lacks it, skip and continue.
+^ Run public, private, and combined so students can see different hotspots.
+^ Stress: density of schools ≠ access from residential land.
+
+---
+
+![left fit](day-04/doha-public-schools-ripley-k.png)
+
+## Ripley’s K
+
+Asks whether clustering (or dispersion) holds across many distances, not one nearest-neighbour scale.
+
+Look for: Observed K above the confidence envelope → clustered at that distance.
+
+Policy use: report at which distances the pattern is clustered vs random — more informative than a single yes/no.
+
+^ Use the dissolved doha-study-area as the study-area feature class.
+^ ANN is one summary. Ripley’s K is a curve over distance.
+^ Students skim the chart; they do not need to recite the formula.
+
+---
+
+## Location Quotient
+
+Compares schools per person in a zone to the Doha-wide average used here.
+
+LQ > 1: relatively more schools per people than that average.
+
+LQ < 1: relatively fewer. Raw counts mislead when populations differ.
+
+^ Denominators use pack totals only: 76, 65, and 141 schools over 977,009 population.
+^ LQ is relative supply, not travel distance.
+^ A high-LQ zone can still sit far from residential pockets — Near answers that later.
+
+---
+
+## Lab B and C — your turn
+
+ANN on public and private schools.
+
+Kernel Density at 1,000 m (Spatial Analyst).
+
+Ripley’s K with the study-area boundary.
+
+Spatial Join school counts to 2019 population zones; calculate LQ fields.
+
+^ LQ denominators use 76, 65, and 141 over 977,009 — published pack totals only.
+^ If Spatial Analyst is missing, skip Kernel Density and continue.
+
+---
+
+## Near and NEAR_DIST
+
+Near writes the straight-line distance from each residential point to the nearest school.
+
+Units are metres on QND95. Road distance and walking time are separate.
+
+400 m is an analytical threshold in this case, not a national standard.
+
+^ Feature To Point first: one point per residential polygon, not a household.
+^ NEAR_DIST on the points is the access measure you average by zone next.
+
+---
+
+![left fit](day-04/mean-nearest-school-distance-doha.jpg)
+
+## Mean NEAR_DIST by zone
+
+Average the point distances inside each zone.
+
+Darker zones sit farther, on average, from the nearest mapped school.
+
+Join_Count is the sample size. A high mean on 1 point is thinner evidence than the same mean on thousands.
+
+^ This is the access map students rebuild in Lab D.
+^ Flag Zone 57 (Join_Count 1) vs Zone 50 (Join_Count 3,320) before the Res_Share filter.
+
+---
+
+## Lab D and E — your turn
+
+Feature To Point on residential land use.
+
+Near to 141 schools; Spatial Join mean NEAR_DIST by zone.
+
+Optional Near checks: schools to residential (400 m); schools to petrol (75 m).
+
+^ This is the rebuild students own. Compare to doha-zones-school-access if time allows.
+^ Optional petrol Near: students select NEAR_DIST <= 75 and read the count from their table.
+
+---
+
+## Read the numbers from your table
+
+After Near, open the residential points table. Mean, min, median, and max of `NEAR_DIST` are yours to compute.
+
+Select `NEAR_DIST <= 400` and report the share within vs beyond. 400 m is a discussion threshold, not a national standard.
+
+^ Do not put published case means or 400 m shares on the slide.
+^ Students quote what their attribute table and selection count show.
 
 ---
 
@@ -85,43 +298,38 @@ Beyond 400 m: 18,308 points, 51.98%.
 
 `Doha_Zones_School_Access`, field `NEAR_DIST`.
 
-The darkest class on this export runs from 4,243.16 m to 10,941.88 m.
+Darker zones sit farther, on average, from the nearest mapped school.
 
 ^ The legend title on the export is "Mean distance to nearest school (m)".
-^ The five classes read 234.93 to 502.76, 502.77 to 910.49, 910.50 to 1522.53, 1522.54 to 4243.15, and 4243.16 to 10941.88.
-^ Those class bounds match the case figures.
-^ Zone numbers are not printed on this export. Read ZONE_NO in the table before you name a dark polygon.
+^ Read ZONE_NO in the table before you name a dark polygon.
 ^ The small type at the bottom of the JPEG is the basemap credit. The data source is separate.
 
 ---
 
-## 234.93 m to 10,941.88 m
+## Two different averages
 
-Those two figures are the lowest zone mean and the highest zone mean.
+Point mean: average `NEAR_DIST` across all residential points.
 
-Median of the zone means: 428.88 m. Mean of the zone means: 858.36 m.
+Mean of zone means: each zone enters once, whatever its Join_Count.
 
-^ 234.93 m is the minimum zone mean. 10,941.88 m is the maximum zone mean.
-^ 428.88 m is the median of those zone means. 858.36 m is the mean of the zone means.
-^ 545.30 m, from the earlier slide, is the mean of the 35,221 points. 858.36 m is the mean of the zone means, so each zone enters once.
-^ The maximum zone mean is Zone 57. The next slide gives the count: one residential point.
+Those answer different questions. Do not swap them.
+
+^ Colouring zones uses mean per zone, not the national point mean.
+^ Ask students to find min and max zone means in their own access table.
 
 ---
 
-## Zone 50 has 3,320 points
+## Join_Count changes the story
 
-The mean nearest-school distance there is 1,522.53 m.
+Spot-check Zone 50, 57, and 58 in your access table.
 
-- Zone 57: 10,941.88 m, 1 point
-- Zone 49: 4,243.15 m, 4 points
-- Zone 28: 1,355.22 m, 58 points
-- Zone 61: 1,292.51 m, 48 points
+Read `NEAR_DIST` and `Join_Count` before you interpret a dark polygon.
 
-A mean from 1 point is a weak comparison with a mean from 3,320 points.
+A mean from 1 point is a weak comparison with a mean from thousands.
 
-^ Zone 50 is the large sample among these higher-distance zones.
-^ Zone 57's 10,941.88 m is one residential point. Zone 49 has 4 points. Zone 28 has 58. Zone 61 has 48.
-^ Quote a zone from this list only after you have seen ZONE_NO and NEAR_DIST in the table.
+^ Students find the values in their Spatial Join output.
+^ Zone 57 is typically a thin sample; Zone 58 has no residential points (null, not zero).
+^ Quote a zone only after you have seen ZONE_NO and NEAR_DIST in the table.
 
 ---
 
@@ -133,7 +341,6 @@ No residential points.
 
 ^ Null is empty. There is no residential point in Zone 58 to measure.
 ^ Zero metres would mean a point at a school. That is a different result.
-^ On the map, Zone 58 may have no colour. Read the table.
 
 ---
 
@@ -144,24 +351,36 @@ No residential points.
 - Households
 
 ^ The distance in this case is the straight line to the nearest of 141 schools.
-^ Road distance and walking distance were not measured.
 ^ School capacity and seats are not in the table.
 ^ The 35,221 points approximate residential land use. They are not households.
 
 ---
 
-## On the map page
+## Res_Share > 0.30
 
-- Title
-- Legend in metres
-- Source: Qatar GISnet, GIS Center, Ministry of Municipality. Residential land use: Ministry of Municipality.
-- The distance is a straight line
+Not a classic spatial statistic. A keep rule for the access map.
 
-^ The title names mean nearest-school distance and Doha.
-^ If the legend still says NEAR_DIST, label it mean distance to the nearest school, in metres.
-^ Write the source as that full line. Residential land use is from the Ministry of Municipality.
-^ Add a line that the distance is a straight line.
-^ Do not add a census source. This case does not cite one.
+Keep a zone only when residential land-use area is more than 30% of the selected land-use class areas in that zone.
+
+A tiny housing pocket must not keep an otherwise non-residential zone on the map.
+
+^ Res_Share = RULEID 1–2 area / sum of selected land-use class areas in the zone.
+^ Denominator is those class areas only — not the whole zone polygon. Empty space outside land-use polygons is out.
+^ Join_Count > 0 is too weak: one residential point still keeps the zone.
+^ Pack check: 33 of 57 zones keep at Res_Share > 0.30. Zone 57 drops; Zone 50 stays.
+^ Do not invent industrial or commercial RULEID labels — only 1 and 2 are residential here.
+
+---
+
+## Lab F — your turn
+
+Symbolize mean `NEAR_DIST` on the zone-access layer you built.
+
+Definition Query: `Res_Share > 0.30`.
+
+Write three bullets: pattern, limit, and why the share filter (and thin samples) matter.
+
+^ Close by reminding them that a tiny residential pocket must not keep an otherwise non-residential zone on the access map.
 
 ---
 
@@ -171,7 +390,8 @@ No residential points.
 
 Which map shows the schools, and which shows mean nearest-school distance?
 
+Left: schools. Right: mean nearest-school distance by zone.
+
 ^ In this pair, the left map is the schools. Red is public, 65. Blue is private, 76.
-^ The right map is mean nearest-school distance by zone. The darkest class runs from 4,243.16 m to 10,941.88 m.
-^ Let them say which pattern is which.
-^ Then ask which dark zone has 3,320 points. The answer is Zone 50, after they read it in the table: mean 1,522.53 m.
+^ The right map is mean nearest-school distance by zone.
+^ Ask which dark zones have large vs tiny Join_Count — they answer from the table.
