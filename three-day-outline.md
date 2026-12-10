@@ -4,7 +4,7 @@
 
 Hamad Bin Khalifa University, College of Public Policy (CPP) 
 
-This is the outline of a three-day course organised by the HBKU CPP for faculty to learn GIS and geospatial analysis for their research. The course uses Qatar census data. The three days show how to state a research hypothesis that requires geospatial data and analysis techniques, and how to check it.
+This is the outline of a three-day course organised by the HBKU CPP for faculty to learn GIS and geospatial analysis for their research. The course uses Qatar census data. Over the course of the 3–4 days of lessons we show how to state a research hypothesis that requires geospatial data and analysis techniques.
 
 Each day includes a lunch break. Lunch is provided.
 

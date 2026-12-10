@@ -209,7 +209,7 @@ Optional: share one example with the room.
 
 # A hypothesis that needs geography
 
-State a research hypothesis that requires geospatial data and analysis techniques, and check it.
+State a research hypothesis that requires geospatial data and analysis techniques.
 
 Worked example: Qatar census zones, where people lived in 2020, and whether that pattern is uneven across space.
 
