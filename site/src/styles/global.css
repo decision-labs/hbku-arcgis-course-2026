@@ -1164,3 +1164,87 @@ ul.clean {
   color: var(--muted);
   vertical-align: middle;
 }
+
+.feedback-form {
+  margin-top: 1.25rem;
+}
+
+.feedback-form label {
+  display: block;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.feedback-form input[type="text"],
+.feedback-form input[type="email"],
+.feedback-form select,
+.feedback-form textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.feedback-form textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+}
+
+.feedback-form .btn {
+  cursor: pointer;
+}
+
+.feedback-form .btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.feedback-fieldset {
+  margin: 1.5rem 0;
+  padding: 1rem 1.1rem 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #fff;
+}
+
+.feedback-fieldset legend {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--teal);
+  padding: 0 0.35rem;
+}
+
+.feedback-radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.feedback-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.feedback-radio input {
+  width: auto;
+  margin: 0;
+}
+
+.feedback-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

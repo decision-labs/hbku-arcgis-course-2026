@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+const formspreeEndpoint = 'https://formspree.io/f/mwlboqon';
+---
+
+<BaseLayout
+  title="Feedback"
+  description="Two-minute retrospective for the HBKU CPP ArcGIS Pro week."
+>
+  <div class="wrap">
+    <p class="meta"><a href={base}>Home</a></p>
+    <h1>ArcGIS week feedback</h1>
+    <p class="lede">
+      Two minutes if you have them. Name, role, and email are optional. Replies go to Shoaib.
+    </p>
+
+    <form
+      id="week-feedback"
+      class="feedback-form"
+      action={formspreeEndpoint}
+      method="POST"
+    >
+      <input type="hidden" name="_subject" value="HBKU ArcGIS week feedback" />
+      <input class="feedback-honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+
+      <fieldset class="feedback-fieldset">
+        <legend>About you (optional)</legend>
+        <p>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" />
+        </p>
+        <p>
+          <label for="role">Role</label>
+          <select id="role" name="role">
+            <option value="">Prefer not to say</option>
+            <option value="student">Student</option>
+            <option value="faculty">Faculty</option>
+            <option value="other">Other</option>
+          </select>
+        </p>
+        <p>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" />
+        </p>
+      </fieldset>
+
+      <p>
+        <label for="liked">What did you like?</label>
+        <textarea id="liked" name="liked" rows="4" required></textarea>
+      </p>
+
+      <p>
+        <label for="better">What could be better?</label>
+        <textarea id="better" name="better" rows="4" required></textarea>
+        <span class="meta">Pace, labs, data, room, anything.</span>
+      </p>
+
+      <fieldset class="feedback-fieldset">
+        <legend>Monthly paper-reading circle</legend>
+        <p>
+          Light, about 90 minutes. Grounded in Qatar’s Third National Development Strategy (NDS3)
+          and public-policy themes. Interest only, not a hard commit.
+        </p>
+        <div class="feedback-radios" role="radiogroup" aria-label="Interest in a monthly reading circle">
+          <label class="feedback-radio">
+            <input type="radio" name="reading_circle" value="yes" required />
+            Yes
+          </label>
+          <label class="feedback-radio">
+            <input type="radio" name="reading_circle" value="maybe" />
+            Maybe
+          </label>
+          <label class="feedback-radio">
+            <input type="radio" name="reading_circle" value="no" />
+            No
+          </label>
+        </div>
+        <p>
+          <label for="reading_circle_comment">Comment (optional)</label>
+          <textarea id="reading_circle_comment" name="reading_circle_comment" rows="3"></textarea>
+        </p>
+      </fieldset>
+
+      <p class="btn-row">
+        <button class="btn" type="submit">Send feedback</button>
+      </p>
+      <p id="feedback-status" class="meta" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('week-feedback');
+  const statusEl = document.getElementById('feedback-status');
+
+  if (form instanceof HTMLFormElement && statusEl) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = form.querySelector('button[type="submit"]');
+      if (button instanceof HTMLButtonElement) button.disabled = true;
+      statusEl.textContent = 'Sending…';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+
+        if (response.ok) {
+          form.reset();
+          statusEl.textContent = 'Thanks. Got it.';
+        } else {
+          statusEl.textContent =
+            'Could not send. Try again, or email shoaib@decision-labs.com.';
+        }
+      } catch {
+        statusEl.textContent =
+          'Could not send. Try again, or email shoaib@decision-labs.com.';
+      } finally {
+        if (button instanceof HTMLButtonElement) button.disabled = false;
+      }
+    });
+  }
+</script>

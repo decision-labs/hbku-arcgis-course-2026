@@ -28,6 +28,7 @@ npm run preview  # preview the build
 | Day 1 exercise | adapted from `labs/day-01-first-map.md` |
 | Data links | `site/src/data/drive-links.json` → Google Drive shares |
 | Drive folder tree | `gdrive/` |
+| Week feedback | `site/src/pages/feedback/index.astro` → Formspree `mwlboqon` |
 
 ## Google Drive links
 
