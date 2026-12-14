@@ -342,7 +342,7 @@ It is a place on the Earth, and the facts about that place. Hardware, software, 
 
 ---
 
-![right fit](day-01-v2/satellite-doha.png)
+![right fit](day-01-v2/satellite-doha.jpg)
 
 # Vector or raster
 

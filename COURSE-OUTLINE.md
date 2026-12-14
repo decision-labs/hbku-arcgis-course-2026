@@ -1,6 +1,6 @@
 # ArcGIS Pro for public policy
 
-![Doha. Source: ESA.](slides/day-01-v2/satellite-doha.png)
+![Doha. Source: ESA.](slides/day-01-v2/satellite-doha.jpg)
 
 Hamad Bin Khalifa University, College of Public Policy
 

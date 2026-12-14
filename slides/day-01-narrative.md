@@ -273,7 +273,7 @@ Raster is a grid of cells. In the start pack the DEM lives under Data dem. Today
 
 Zones for census work are vector. A satellite image is a raster. Choose the model that matches the question.
 
-**Visual:** ![right fit](day-01-v2/satellite-doha.png)
+**Visual:** ![right fit](day-01-v2/satellite-doha.jpg)
 
 ---
 

@@ -12,11 +12,23 @@ const base = import.meta.env.BASE_URL;
 
 <BaseLayout description="HBKU CPP ArcGIS intensive on GIS and geospatial analysis for research.">
   <div class="wrap">
-    <img
-      class="banner"
-      src={`${base}slides/day-01-v2/satellite-doha.png`}
-      alt="Satellite view of Doha"
-    />
+    <picture>
+      <source
+        type="image/webp"
+        srcset={`${base}slides/day-01-v2/satellite-doha-800.webp 800w, ${base}slides/day-01-v2/satellite-doha.webp 1600w`}
+        sizes="(max-width: 52rem) 100vw, 52rem"
+      />
+      <img
+        class="banner"
+        src={`${base}slides/day-01-v2/satellite-doha.jpg`}
+        alt="Satellite view of Doha"
+        width="1600"
+        height="900"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </picture>
     <p class="caption">Doha. Source: ESA.</p>
 
     <h1>Short Intro to ArcGIS Pro for public policy</h1>

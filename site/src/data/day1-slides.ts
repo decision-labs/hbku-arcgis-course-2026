@@ -482,7 +482,7 @@ export const day1Slides: Slide[] = [
       'Choose the model that matches the question.',
     ],
     image: {
-      src: 'slides/day-01-v2/satellite-doha.png',
+      src: 'slides/day-01-v2/satellite-doha.jpg',
       alt: 'Satellite image of Doha as a raster example',
       caption: 'A satellite image is a raster. Source: ESA.',
     },
