@@ -98,6 +98,19 @@ img {
   color: var(--teal);
 }
 
+.nav > a.nav-feedback {
+  font-weight: 600;
+  color: var(--teal);
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--teal);
+  border-radius: 2px;
+}
+
+.nav > a.nav-feedback:hover {
+  background: var(--teal);
+  color: #fff;
+}
+
 .nav-secondary {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1247,4 +1260,32 @@ ul.clean {
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+.feedback-banner {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1rem;
+  border-radius: 2px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.feedback-banner-success {
+  border: 1px solid var(--teal);
+  background: #e8f0f0;
+  color: var(--ink);
+}
+
+.feedback-banner-success strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--teal);
+  font-size: 1.05rem;
+}
+
+.feedback-banner-error {
+  border: 1px solid #a94442;
+  background: #f8e8e8;
+  color: #5c2b2b;
 }

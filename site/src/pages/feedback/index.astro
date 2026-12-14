@@ -16,6 +16,16 @@ const formspreeEndpoint = 'https://formspree.io/f/mwlboqon';
       Two minutes if you have them. Name, role, and email are optional. Replies go to Shoaib.
     </p>
 
+    <div
+      id="feedback-success"
+      class="feedback-banner feedback-banner-success"
+      hidden
+      role="status"
+      aria-live="polite"
+    >
+      <strong>Message sent.</strong> Thanks. You can close this page.
+    </div>
+
     <form
       id="week-feedback"
       class="feedback-form"
@@ -87,7 +97,13 @@ const formspreeEndpoint = 'https://formspree.io/f/mwlboqon';
       <p class="btn-row">
         <button class="btn" type="submit">Send feedback</button>
       </p>
-      <p id="feedback-status" class="meta" role="status" aria-live="polite"></p>
+      <p
+        id="feedback-status"
+        class="feedback-banner feedback-banner-error"
+        hidden
+        role="alert"
+        aria-live="assertive"
+      ></p>
     </form>
   </div>
 </BaseLayout>
@@ -95,13 +111,17 @@ const formspreeEndpoint = 'https://formspree.io/f/mwlboqon';
 <script>
   const form = document.getElementById('week-feedback');
   const statusEl = document.getElementById('feedback-status');
+  const successEl = document.getElementById('feedback-success');
 
-  if (form instanceof HTMLFormElement && statusEl) {
+  if (form instanceof HTMLFormElement && statusEl && successEl) {
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const button = form.querySelector('button[type="submit"]');
       if (button instanceof HTMLButtonElement) button.disabled = true;
-      statusEl.textContent = 'Sending…';
+
+      statusEl.hidden = true;
+      statusEl.textContent = '';
+      successEl.hidden = true;
 
       try {
         const response = await fetch(form.action, {
@@ -111,15 +131,18 @@ const formspreeEndpoint = 'https://formspree.io/f/mwlboqon';
         });
 
         if (response.ok) {
-          form.reset();
-          statusEl.textContent = 'Thanks. Got it.';
+          form.hidden = true;
+          successEl.hidden = false;
+          successEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } else {
           statusEl.textContent =
             'Could not send. Try again, or email shoaib@decision-labs.com.';
+          statusEl.hidden = false;
         }
       } catch {
         statusEl.textContent =
-          'Could not send. Try again, or email shoaib@decision-labs.com.';
+          'Could not send. Check your connection and try again, or email shoaib@decision-labs.com.';
+        statusEl.hidden = false;
       } finally {
         if (button instanceof HTMLButtonElement) button.disabled = false;
       }
