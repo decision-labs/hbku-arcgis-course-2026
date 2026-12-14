@@ -94,6 +94,28 @@ const formspreeEndpoint = 'https://formspree.io/f/xpprdowr';
         </p>
       </fieldset>
 
+      <fieldset class="feedback-fieldset">
+        <legend>AI chatbots</legend>
+        <p>
+          Would you like an introduction to how to use AI chatbots during this course and in
+          your learning?
+        </p>
+        <div class="feedback-radios" role="radiogroup" aria-label="Interest in an AI chatbot introduction">
+          <label class="feedback-radio">
+            <input type="radio" name="ai_chatbots" value="yes" required />
+            Yes
+          </label>
+          <label class="feedback-radio">
+            <input type="radio" name="ai_chatbots" value="maybe" />
+            Maybe
+          </label>
+          <label class="feedback-radio">
+            <input type="radio" name="ai_chatbots" value="no" />
+            No
+          </label>
+        </div>
+      </fieldset>
+
       <p class="btn-row">
         <button class="btn" type="submit">Send feedback</button>
       </p>
